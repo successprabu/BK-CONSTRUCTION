@@ -43,7 +43,7 @@ const notFound = await get("/en/projects/does-not-exist");
 ok("unknown project is 404", notFound.status === 404, `${notFound.status}`);
 const home = await (await get("/en")).text();
 ok("home has JSON-LD + hreflang + OG", home.includes("application/ld+json") && home.includes('hrefLang="ta"') && home.includes("og:image"), "");
-for (const p of ["/sitemap.xml", "/robots.txt", "/images/placeholders/hero.webp", "/icon.svg"]) {
+for (const p of ["/sitemap.xml", "/robots.txt", "/images/placeholders/hero.webp", "/icon.png", "/brand/lockup.png"]) {
   const r = await get(p);
   ok(`GET ${p}`, r.status === 200, `${r.status} ${r.headers.get("content-type")}`);
 }
