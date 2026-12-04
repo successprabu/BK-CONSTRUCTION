@@ -34,7 +34,12 @@ jobs:
         run: npm run typecheck
 
       - name: Build
-        run: npm run build
+        run: |
+          set -o pipefail
+          if ! npm run build 2>&1 | tee "$RUNNER_TEMP/build.log"; then
+            tail -n 30 "$RUNNER_TEMP/build.log" | while IFS= read -r line; do echo "::warning title=build log::$line"; done
+            exit 1
+          fi
 
       - name: Assemble standalone server
         run: |
