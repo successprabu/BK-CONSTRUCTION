@@ -92,8 +92,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
 
           {/* a small card that sits across the photo's edge and ties the two halves together */}
-          <div className="lg:flex lg:h-full lg:items-end lg:justify-start">
-            <Reveal delay={0.35} className="w-full max-w-sm lg:-ml-10 lg:mb-4">
+          <div className="lg:absolute lg:bottom-12 lg:left-[44%] lg:z-10">
+            <Reveal delay={0.35} className="w-full max-w-sm lg:w-[19rem]">
               <div className="rounded-xl border border-white/60 bg-white/85 p-5 shadow-[0_24px_60px_-24px_rgb(11_36_71/.45)] backdrop-blur-md">
                 <span className="gold-bar" />
                 <ul className="mt-4 divide-y divide-line">
