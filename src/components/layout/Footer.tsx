@@ -5,6 +5,7 @@ import { href, tr, type Dictionary, type Locale } from "@/lib/i18n";
 import { telHref, whatsappHref } from "@/lib/site";
 import { Logo } from "./Logo";
 import PointButton from "../ui/PointButton";
+import { InstagramIcon } from "../ui/InstagramIcon";
 import { WhatsAppIcon } from "../ui/WhatsAppIcon";
 
 export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
@@ -70,8 +71,9 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
                 <ul className="mt-3 flex gap-4">
                   {social.map(([name, url]) => (
                     <li key={name}>
-                      <a href={url} target="_blank" rel="noopener noreferrer" className="capitalize text-fg/80 hover:text-accent">
-                        {name}
+                      <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 capitalize text-fg/80 hover:text-accent">
+                        {name === "instagram" && <InstagramIcon className="h-4 w-4 text-accent" />}
+                        {name === "instagram" ? "Instagram" : name}
                       </a>
                     </li>
                   ))}

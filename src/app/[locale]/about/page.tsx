@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/PageHero";
-import { Reveal, ImageReveal } from "@/components/ui/Reveal";
+import { Reveal } from "@/components/ui/Reveal";
+import { BlendSection } from "@/components/ui/BlendSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import PointButton from "@/components/ui/PointButton";
 import { company } from "@/lib/content";
@@ -50,32 +50,19 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </div>
       </section>
 
-      <section className="bg-alt py-24 md:py-32">
-        <div className="container-bk grid items-center gap-16 lg:grid-cols-2">
-          <ImageReveal className="aspect-[5/4] rounded-sm">
-            <Image
-              src={expertiseImg?.src ?? "/images/placeholders/building-works-1.webp"}
-              alt={expertiseImg?.alt ?? ""}
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              placeholder={expertiseImg?.blur ? "blur" : "empty"}
-              blurDataURL={expertiseImg?.blur}
-              className="object-cover"
-            />
-          </ImageReveal>
-          <div className="space-y-12">
-            {pillars.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.08}>
-                <h2 className="display-md flex items-baseline gap-4">
-                  <span className="font-display text-lg text-accent">0{i + 1}</span>
-                  {p.title}
-                </h2>
-                <p className="mt-4 max-w-xl text-lg text-muted/80">{p.body}</p>
-              </Reveal>
-            ))}
-          </div>
+      <BlendSection image={expertiseImg ?? { src: "/images/placeholders/building-works-1.webp" }} alt={a.expertiseTitle} side="left" tone="alt">
+        <div className="space-y-12">
+          {pillars.map((p, i) => (
+            <Reveal key={p.title} delay={i * 0.08}>
+              <h2 className="display-md flex items-baseline gap-4">
+                <span className="font-display text-lg text-accent">0{i + 1}</span>
+                {p.title}
+              </h2>
+              <p className="mt-4 max-w-xl text-lg text-muted/80">{p.body}</p>
+            </Reveal>
+          ))}
         </div>
-      </section>
+      </BlendSection>
 
       <section className="py-24 md:py-32">
         <div className="container-bk">

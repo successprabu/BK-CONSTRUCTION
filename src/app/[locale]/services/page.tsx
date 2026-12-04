@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
-import { Reveal, RevealText, ImageReveal } from "@/components/ui/Reveal";
+import { Reveal, RevealText } from "@/components/ui/Reveal";
+import { BlendSection } from "@/components/ui/BlendSection";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import PointButton from "@/components/ui/PointButton";
 import { services } from "@/lib/content";
@@ -34,23 +34,19 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
   return (
     <>
       <PageHero image={await bannerOf("services")} eyebrow={t.home.servicesEyebrow} title={t.services.title} intro={t.services.intro} />
-      <div className="pb-24">
+      <div>
         {services.map((s, i) => {
           const img = images[i] ?? { src: s.image };
           return (
-          <section key={s.slug} id={s.slug} className="scroll-mt-28 border-t hairline py-20 md:py-28">
-            <div className={`container-bk grid items-center gap-12 lg:grid-cols-2 lg:gap-20 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
-              <ImageReveal className="aspect-[4/3] rounded-sm">
-                <Image
-                  src={img.src}
-                  alt={img.alt ?? tr(s.title, locale)}
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  {...(img.blur ? { placeholder: "blur" as const, blurDataURL: img.blur } : {})}
-                  className="object-cover"
-                />
-              </ImageReveal>
-              <div>
+          <BlendSection
+            key={s.slug}
+            id={s.slug}
+            image={img}
+            alt={tr(s.title, locale)}
+            side={i % 2 ? "right" : "left"}
+            tone={i % 2 ? "alt" : "page"}
+            className="scroll-mt-28"
+          >
                 <Reveal className="flex items-center gap-4">
                   <span className="flex h-14 w-14 items-center justify-center rounded-full border border-brand/50">
                     <ServiceIcon name={s.icon} className="h-6 w-6 text-accent" />
@@ -73,9 +69,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
                     </PointButton>
                   </div>
                 </Reveal>
-              </div>
-            </div>
-          </section>
+          </BlendSection>
           );
         })}
       </div>

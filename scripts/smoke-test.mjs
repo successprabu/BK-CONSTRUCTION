@@ -134,6 +134,10 @@ ok("admin uploads About expertise photo", r.status === 200 && aboutUp.items?.len
 let aboutHtml = "";
 for (let i = 0; i < 5 && !aboutHtml.includes(aboutUp.items?.[0]?.file ?? "@@"); i++) { aboutHtml = await (await get("/en/about")).text(); if (!aboutHtml.includes(aboutUp.items?.[0]?.file ?? "@@")) await new Promise((res) => setTimeout(res, 800)); }
 ok("About page shows the uploaded expertise photo", aboutHtml.includes(aboutUp.items?.[0]?.file ?? "@@"), "");
+{
+  const c = await (await get("/en/contact")).text();
+  ok("contact page links Instagram", c.includes("instagram.com/bk_constructionn"), "");
+}
 ok("unknown project still 404 after uploads", (await get("/en/projects/no-such-project")).status === 404, "");
 r = await fetch(`${BASE}/api/admin/media`, { method: "POST", body: mediaForm("not.a.place"), headers: { cookie, Origin: BASE } });
 ok("unknown image place rejected", r.status === 400, `${r.status}`);
