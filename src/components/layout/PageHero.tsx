@@ -16,14 +16,15 @@ export function PageHero({
   image?: { src: string; blur?: string };
 }) {
   return (
-    <section className="theme-dark relative overflow-hidden bg-[#12305a] pb-28 pt-[calc(var(--header-h)+4.5rem)] md:pb-36">
+    <section className="theme-dark relative overflow-hidden bg-[#0a62d0] pb-28 pt-[calc(var(--header-h)+4.5rem)] md:pb-36">
       {image?.blur ? (
         <Image src={image.src} alt="" fill priority placeholder="blur" blurDataURL={image.blur} sizes="100vw" className="object-cover" />
       ) : (
         <Image src={heroImage} alt="" fill priority placeholder="blur" sizes="100vw" className="object-cover" />
       )}
-      <div aria-hidden="true" className="absolute inset-0 bg-[#0a1f3d]/55" />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#0a1f3d]/70 to-transparent" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[#0a62d0]/45 mix-blend-multiply" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#0540b0]/85 via-[#0a62d0]/50 to-[#83b7e6]/15" />
+      <div aria-hidden="true" className="absolute right-0 top-0 h-full w-1/2 bg-[radial-gradient(ellipse_at_top_right,rgb(183_216_250/.3),transparent_70%)]" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white" />
       <div className="container-bk relative">
         <Reveal>

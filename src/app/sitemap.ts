@@ -1,9 +1,12 @@
 import type { MetadataRoute } from "next";
-import { projects, properties } from "@/lib/content";
+import { getProjects, getProperties } from "@/lib/catalog";
 import { locales } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 300;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [projects, properties] = await Promise.all([getProjects(), getProperties()]);
   const paths = [
     { path: "", priority: 1 },
     { path: "/about", priority: 0.7 },

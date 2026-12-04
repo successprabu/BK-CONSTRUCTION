@@ -142,7 +142,8 @@ function SlotCard({ slot, items, onChange }: { slot: MediaSlot; items: MediaItem
   const uploaded = items.length > 0;
   return (
     <article
-      className={`rounded-xl border bg-white p-5 transition-colors md:p-6 ${drag ? "border-brand bg-brand/5" : "border-line"}`}
+      id={`slot-${slot.id}`}
+      className={`scroll-mt-28 rounded-xl border bg-white p-5 transition-colors md:p-6 ${drag ? "border-brand bg-brand/5" : "border-line"}`}
       onDragOver={(e) => {
         e.preventDefault();
         setDrag(true);

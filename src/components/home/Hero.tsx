@@ -40,7 +40,7 @@ export function Hero({
   const ease = [0.16, 1, 0.3, 1] as const;
 
   return (
-    <section ref={ref} className="theme-dark relative flex min-h-[100svh] items-center overflow-hidden bg-[#12305a]">
+    <section ref={ref} className="theme-dark relative flex min-h-[100svh] items-center overflow-hidden bg-[#0a62d0]">
       <motion.div className="absolute inset-0" style={{ y: imgY, scale: imgScale }}>
         {image?.blur ? (
           <Image src={image.src} alt={image.alt ?? ""} fill priority placeholder="blur" blurDataURL={image.blur} sizes="100vw" className="object-cover" />
@@ -49,9 +49,11 @@ export function Hero({
         )}
       </motion.div>
       {/* legibility: overall dim + stronger on the left, then fade into the white page */}
-      <div aria-hidden="true" className="absolute inset-0 bg-[#0a1f3d]/20" />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#0a1f3d]/70 via-[#0a1f3d]/30 to-transparent" />
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#0a1f3d]/60 to-transparent" />
+      {/* sky-and-ocean blue grade: deep ocean on the left for legible text, open sky towards the top right */}
+      <div aria-hidden="true" className="absolute inset-0 bg-[#0a62d0]/30 mix-blend-multiply" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#0540b0]/85 via-[#0a62d0]/45 to-[#83b7e6]/10" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-[#0540b0]/55 to-transparent" />
+      <div aria-hidden="true" className="absolute right-0 top-0 h-2/3 w-1/2 bg-[radial-gradient(ellipse_at_top_right,rgb(183_216_250/.35),transparent_70%)]" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[22vh] bg-gradient-to-b from-transparent via-white/40 to-white" />
 
       <motion.div style={{ y: contentY, opacity: fade }} className="container-bk relative pb-[14vh] pt-[calc(var(--header-h)+3rem)]">

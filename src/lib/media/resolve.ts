@@ -11,7 +11,7 @@ export async function siteImages(slotId: string, fallback?: string[]): Promise<S
   const media = await readMedia().catch(() => ({}) as Awaited<ReturnType<typeof readMedia>>);
   const items = media[slotId];
   if (items?.length) return items.map((i) => ({ src: `/media/${i.file}`, blur: i.blur, alt: i.alt }));
-  return (fallback ?? findSlot(slotId)?.defaults ?? []).map((src) => ({ src }));
+  return (fallback ?? (await findSlot(slotId))?.defaults ?? []).map((src) => ({ src }));
 }
 
 export async function siteImage(slotId: string, fallback?: string): Promise<SiteImage | undefined> {

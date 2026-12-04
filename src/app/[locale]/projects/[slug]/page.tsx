@@ -7,21 +7,22 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 import { PlaceholderBadge } from "@/components/ui/PlaceholderBadge";
 import { Reveal, RevealText } from "@/components/ui/Reveal";
 import PointButton from "@/components/ui/PointButton";
-import { getProject, projects } from "@/lib/content";
+import { getProject, getProjects } from "@/lib/catalog";
 import { getDictionary, href, isLocale, locales, tr } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { coverMap, siteImages } from "@/lib/media/resolve";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const projects = await getProjects();
   return locales.flatMap((locale) => projects.map((p) => ({ locale, slug: p.slug })));
 }
 // Unknown slugs fall through to notFound() below. (dynamicParams=false breaks on-demand revalidation after image uploads.)
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const project = getProject(slug);
+  const project = await getProject(slug);
   if (!isLocale(locale) || !project) return {};
   const [cover] = await siteImages(`project.${slug}`, project.gallery);
   return pageMeta(locale, `/projects/${slug}`, tr(project.title, locale), tr(project.summary, locale), cover?.src ?? project.cover);
@@ -29,12 +30,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function ProjectPage({ params }: { params: Params }) {
   const { locale, slug } = await params;
-  const project = getProject(slug);
+  const project = await getProject(slug);
   if (!isLocale(locale) || !project) notFound();
   const t = getDictionary(locale);
   const p = t.projects;
   const title = tr(project.title, locale);
-  const related = projects.filter((x) => x.slug !== slug && x.type === project.type).slice(0, 2);
+  const related = (await getProjects()).filter((x) => x.slug !== slug && x.type === project.type).slice(0, 2);
   const [gallery, relatedCovers] = await Promise.all([
     siteImages(`project.${slug}`, project.gallery),
     coverMap("project", Object.fromEntries(related.map((r) => [r.slug, r.cover]))),

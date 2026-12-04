@@ -27,6 +27,8 @@ export type Project = {
   purpose: ProjectPurpose;
   status: ProjectStatus;
   featured?: boolean;
+  /** hidden from the website (draft) — set in /admin */
+  hidden?: boolean;
   title: LocalizedText;
   location: LocalizedText;
   summary: LocalizedText;
@@ -43,6 +45,8 @@ export type Property = {
   type: PropertyType;
   /** a home BK built and is selling */
   builtByBK?: boolean;
+  /** hidden from the website (draft) — set in /admin */
+  hidden?: boolean;
   title: LocalizedText;
   location: LocalizedText;
   price: LocalizedText;
@@ -59,11 +63,9 @@ export type Company = Omit<typeof companyJson, "stats"> & { stats: Stat[] };
 
 export const company = companyJson as Company;
 export const services = servicesJson as Service[];
-export const projects = projectsJson as Project[];
-export const properties = propertiesJson as Property[];
+/** Defaults shipped with the code. The live list is in lib/catalog.ts (editable in /admin). */
+export const defaultProjects = projectsJson as Project[];
+export const defaultProperties = propertiesJson as Property[];
 /** Only verified testimonials are ever shown */
 export const testimonials = (testimonialsJson as Testimonial[]).filter((t) => t.verified);
 
-export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
-export const getProperty = (slug: string) => properties.find((p) => p.slug === slug);
-export const featuredProjects = () => projects.filter((p) => p.featured).slice(0, 3);

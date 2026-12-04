@@ -11,7 +11,8 @@ import { ContactBlock } from "@/components/enquiry/ContactBlock";
 import PointButton from "@/components/ui/PointButton";
 import { Reveal, RevealText, ImageReveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { company, featuredProjects, services, testimonials } from "@/lib/content";
+import { company, services, testimonials } from "@/lib/content";
+import { featuredProjects } from "@/lib/catalog";
 import { getDictionary, href, isLocale, tr } from "@/lib/i18n";
 import Image from "next/image";
 import { coverMap, siteImage } from "@/lib/media/resolve";
@@ -31,7 +32,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
-  const featured = featuredProjects();
+  const featured = await featuredProjects();
   const [hero, intro, build, buy, covers, serviceImgs] = await Promise.all([
     siteImage("home.hero"),
     siteImage("home.intro"),

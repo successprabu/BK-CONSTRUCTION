@@ -44,6 +44,9 @@ anything written inside it is lost. Enquiries are therefore stored **outside** i
 
 If the storage folder is ever inside the app folder, `/admin` shows a red warning.
 
+**Projects and listings** edited in `/admin/projects` and `/admin/listings` are stored there too
+(`catalog/projects.json`, `catalog/properties.json`).
+
 **Website images** uploaded in `/admin/media` live in the same folder:
 `media/files/<place>/<id>.webp` plus `media/media.json` (which photo goes where). They are served at
 `/media/...` and survive deploys for the same reason. Back this folder up together with the enquiries

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/PageHero";
 import { FilterGrid } from "@/components/projects/FilterGrid";
-import { properties } from "@/lib/content";
+import { getProperties } from "@/lib/catalog";
 import { getDictionary, href, isLocale, tr } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { coverMap, siteImage } from "@/lib/media/resolve";
@@ -19,6 +19,7 @@ export default async function RealEstatePage({ params }: { params: Promise<{ loc
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
   const r = t.realEstate;
+  const properties = await getProperties();
   const covers = await coverMap("property", Object.fromEntries(properties.map((x) => [x.slug, x.cover])));
 
   return (

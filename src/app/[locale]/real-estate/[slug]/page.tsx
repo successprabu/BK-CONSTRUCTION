@@ -6,21 +6,22 @@ import { Gallery } from "@/components/projects/Gallery";
 import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
 import { PlaceholderBadge } from "@/components/ui/PlaceholderBadge";
 import { Reveal, RevealText } from "@/components/ui/Reveal";
-import { getProperty, properties } from "@/lib/content";
+import { getProperties, getProperty } from "@/lib/catalog";
 import { getDictionary, href, isLocale, locales, tr } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { siteImages } from "@/lib/media/resolve";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const properties = await getProperties();
   return locales.flatMap((locale) => properties.map((p) => ({ locale, slug: p.slug })));
 }
 // Unknown slugs fall through to notFound() below. (dynamicParams=false breaks on-demand revalidation after image uploads.)
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const property = getProperty(slug);
+  const property = await getProperty(slug);
   if (!isLocale(locale) || !property) return {};
   const [cover] = await siteImages(`property.${slug}`, property.gallery);
   return pageMeta(locale, `/real-estate/${slug}`, tr(property.title, locale), tr(property.summary, locale), cover?.src ?? property.cover);
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function PropertyPage({ params }: { params: Params }) {
   const { locale, slug } = await params;
-  const property = getProperty(slug);
+  const property = await getProperty(slug);
   if (!isLocale(locale) || !property) notFound();
   const t = getDictionary(locale);
   const r = t.realEstate;

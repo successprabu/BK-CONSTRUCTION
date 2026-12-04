@@ -6,7 +6,7 @@ import { MediaManager } from "@/components/admin/MediaManager";
 
 export default async function MediaPage() {
   const session = await requireAdmin();
-  const [slots, media] = await Promise.all([Promise.resolve(mediaSlots()), readMedia()]);
+  const [slots, media] = await Promise.all([mediaSlots(), readMedia()]);
   return (
     <>
       <AdminBar user={session.u} active="media" />

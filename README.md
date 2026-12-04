@@ -78,4 +78,6 @@ Storage is atomic (temp file + fsync + rename), serialised across requests and p
 
 **Build or buy:** projects have `type` (apartment / house / villa / commercial) and `purpose` (`client` = built on the customer's land, `sale` = built and sold by BK); properties have `type` and `builtByBK`. Enquiries record what the customer wants (`intent`: build / buy / other).
 
+**Projects & homes for sale** (`/admin/projects`, `/admin/listings`): add / edit / hide / feature / reorder / delete, English + Tamil, key facts; stored in the data folder (`catalog/*.json`), defaults from `content/`.
+
 Admin (`/admin`): scrypt-hashed password from env, signed httpOnly SameSite=Strict session cookie (8 h), login rate limit, same-origin check on writes. Dashboard counts, search and filters, detail view, status updates (New / Contacted / In Progress / Closed), internal remarks, call / WhatsApp buttons, CSV export (Excel-friendly UTF-8).

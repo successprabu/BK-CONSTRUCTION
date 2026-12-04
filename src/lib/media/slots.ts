@@ -1,4 +1,5 @@
-import { projects, properties, services } from "../content";
+import { services } from "../content";
+import { allProjects, allProperties } from "../catalog";
 
 /**
  * Every place on the website where the admin can put images.
@@ -19,7 +20,8 @@ export type MediaSlot = {
 
 const P = "/images/placeholders/";
 
-export function mediaSlots(): MediaSlot[] {
+export async function mediaSlots(): Promise<MediaSlot[]> {
+  const [projects, properties] = await Promise.all([allProjects(), allProperties()]);
   return [
     { id: "home.hero", group: "Home page", label: "Hero — large photo at the top", kind: "single", defaults: [P + "hero.webp"], page: "/", hint: "Wide landscape photo, ideally 2400 px wide. A building at dusk looks best." },
     { id: "home.intro", group: "Home page", label: "“Who we are” photo", kind: "single", defaults: [P + "residential-2.webp"], page: "/", hint: "Portrait or square works well." },
@@ -56,9 +58,9 @@ export function mediaSlots(): MediaSlot[] {
     ...projects.map((p) => ({
       id: `project.${p.slug}`,
       group: "Projects",
-      label: p.title.en,
+      label: p.title.en + (p.hidden ? " (hidden)" : ""),
       kind: "gallery" as const,
-      defaults: p.gallery,
+      defaults: p.gallery?.length ? p.gallery : [p.cover],
       page: `/projects/${p.slug}`,
       hint: "Use the arrows to choose the cover.",
     })),
@@ -66,15 +68,15 @@ export function mediaSlots(): MediaSlot[] {
     ...properties.map((p) => ({
       id: `property.${p.slug}`,
       group: "Homes & properties for sale",
-      label: p.title.en,
+      label: p.title.en + (p.hidden ? " (hidden)" : ""),
       kind: "gallery" as const,
-      defaults: p.gallery,
+      defaults: p.gallery?.length ? p.gallery : [p.cover],
       page: `/real-estate/${p.slug}`,
       hint: "Use the arrows to choose the cover.",
     })),
   ];
 }
 
-export function findSlot(id: string): MediaSlot | undefined {
-  return mediaSlots().find((s) => s.id === id);
+export async function findSlot(id: string): Promise<MediaSlot | undefined> {
+  return (await mediaSlots()).find((s) => s.id === id);
 }

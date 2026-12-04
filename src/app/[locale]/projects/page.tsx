@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/PageHero";
 import { FilterGrid } from "@/components/projects/FilterGrid";
-import { projects } from "@/lib/content";
+import { getProjects } from "@/lib/catalog";
 import { getDictionary, href, isLocale, tr } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { coverMap, siteImage } from "@/lib/media/resolve";
@@ -19,6 +19,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
   const p = t.projects;
+  const projects = await getProjects();
   const covers = await coverMap("project", Object.fromEntries(projects.map((x) => [x.slug, x.cover])));
 
   return (

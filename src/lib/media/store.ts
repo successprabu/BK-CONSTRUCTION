@@ -92,6 +92,16 @@ export async function removeImage(slot: string, id: string): Promise<MediaItem[]
   return items;
 }
 
+/** Remove every image of a place (used when a project or listing is deleted). */
+export async function clearSlot(slot: string): Promise<void> {
+  let gone: MediaItem[] = [];
+  await update((slots) => {
+    gone = slots[slot] ?? [];
+    delete slots[slot];
+  });
+  await Promise.all(gone.map((g) => fs.unlink(path.join(mediaRoot(), "files", g.file)).catch(() => {})));
+}
+
 export function reorderImages(slot: string, order: string[]): Promise<MediaItem[]> {
   return update((slots) => {
     const current = slots[slot] ?? [];

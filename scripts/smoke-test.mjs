@@ -138,6 +138,42 @@ ok("media path traversal blocked", (await get("/media/..%2F..%2Fenquiries.json")
 r = await get("/admin/media", { headers: { cookie } });
 ok("admin images page", r.status === 200 && (await r.text()).includes("Website images"), `${r.status}`);
 
+// --- projects & listings (admin catalog) ---
+const cat = (kind, method, body, auth = true) =>
+  fetch(`${BASE}/api/admin/catalog/${kind}`, { method, headers: { ...(auth ? { cookie } : {}), Origin: BASE, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+const newProject = { title: { en: "Smoke Test Villas", ta: "" }, location: { en: "Vadavalli, Coimbatore", ta: "" }, summary: { en: "Four villas built and sold by BK.", ta: "" },
+  type: "villa", purpose: "sale", status: "ongoing", featured: false, facts: [{ label: { en: "Villas", ta: "" }, value: { en: "4", ta: "" } }] };
+ok("adding a project needs login", (await cat("projects", "POST", newProject, false)).status === 401, "");
+r = await cat("projects", "POST", { ...newProject, title: { en: "", ta: "" } });
+const bad = await r.json().catch(() => ({}));
+ok("project without title rejected", r.status === 422 && bad.errors?.some((e) => e.field === "title"), `${r.status}`);
+r = await cat("projects", "POST", newProject);
+const createdP = (await r.json().catch(() => ({}))).item;
+ok("admin adds a project", r.status === 201 && createdP?.slug === "smoke-test-villas", `${r.status} ${createdP?.slug}`);
+ok("duplicate web address rejected", (await cat("projects", "POST", newProject)).status === 422, "");
+let pg = await get("/en/projects/smoke-test-villas");
+ok("new project page is live", pg.status === 200 && (await pg.text()).includes("Smoke Test Villas"), `${pg.status}`);
+ok("new project listed on Projects page", (await (await get("/en/projects")).text()).includes("Smoke Test Villas"), "");
+r = await cat("projects", "PUT", { ...newProject, slug: "smoke-test-villas", title: { en: "Smoke Test Villas Phase 2", ta: "சோதனை வில்லாக்கள்" } });
+ok("admin edits a project", r.status === 200, `${r.status}`);
+pg = await get("/ta/projects/smoke-test-villas");
+ok("edited Tamil title is live", (await pg.text()).includes("சோதனை வில்லாக்கள்"), `${pg.status}`);
+await cat("projects", "PATCH", { slug: "smoke-test-villas", hidden: true });
+ok("hidden project is not public", (await get("/en/projects/smoke-test-villas")).status === 404, "");
+r = await cat("projects", "DELETE", { slug: "smoke-test-villas" });
+ok("admin deletes a project", r.status === 200 && !(await r.json()).items.some((x) => x.slug === "smoke-test-villas"), `${r.status}`);
+r = await cat("properties", "POST", { title: { en: "Smoke 3 BHK Apartment", ta: "" }, location: { en: "Peelamedu", ta: "" }, summary: { en: "Ready 3 BHK apartment by BK.", ta: "" }, type: "apartment", builtByBK: true, price: { en: "₹78 lakh", ta: "" }, facts: [] });
+const createdL = (await r.json().catch(() => ({}))).item;
+ok("admin adds a listing", r.status === 201, `${r.status}`);
+pg = await get(`/en/real-estate/${createdL?.slug}`);
+const lhtml = await pg.text();
+ok("new listing page is live with price", pg.status === 200 && lhtml.includes("₹78 lakh"), `${pg.status}`);
+await cat("properties", "DELETE", { slug: createdL?.slug });
+for (const path of ["/admin/projects", "/admin/listings", "/admin/projects/new", "/admin/listings/sample-bk-villa"]) {
+  const ar = await get(path, { headers: { cookie } });
+  ok(`admin page ${path}`, ar.status === 200, `${ar.status}`);
+}
+
 r = await get("/api/admin/export", { headers: { cookie } });
 const csv = await r.text();
 ok("CSV export", r.status === 200 && csv.includes(created.id) && csv.includes("Contacted") && /attachment/.test(r.headers.get("content-disposition") || ""), `${r.status}, ${csv.split("\n").length} lines`);

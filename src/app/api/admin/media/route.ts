@@ -31,7 +31,7 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ error: "Upload could not be read." }, { status: 400 });
   }
-  const slot = findSlot(String(form.get("slot") || ""));
+  const slot = await findSlot(String(form.get("slot") || ""));
   if (!slot) return NextResponse.json({ error: "Unknown place." }, { status: 400 });
   const files = form.getAll("files").filter((f): f is File => typeof f === "object" && "arrayBuffer" in f);
   if (!files.length) return NextResponse.json({ error: "Choose at least one image." }, { status: 400 });
@@ -60,7 +60,7 @@ export async function PATCH(req: Request) {
   const denied = await guard(req);
   if (denied) return denied;
   const body = (await req.json().catch(() => ({}))) as { slot?: string; order?: unknown; id?: string; alt?: unknown };
-  const slot = findSlot(String(body.slot || ""));
+  const slot = await findSlot(String(body.slot || ""));
   if (!slot) return NextResponse.json({ error: "Unknown place." }, { status: 400 });
   let items;
   if (Array.isArray(body.order)) items = await reorderImages(slot.id, body.order.map(String).slice(0, MAX_GALLERY));
@@ -75,7 +75,7 @@ export async function DELETE(req: Request) {
   const denied = await guard(req);
   if (denied) return denied;
   const body = (await req.json().catch(() => ({}))) as { slot?: string; id?: string };
-  const slot = findSlot(String(body.slot || ""));
+  const slot = await findSlot(String(body.slot || ""));
   if (!slot || !body.id) return NextResponse.json({ error: "Unknown image." }, { status: 400 });
   const items = await removeImage(slot.id, String(body.id));
   refreshSite();
