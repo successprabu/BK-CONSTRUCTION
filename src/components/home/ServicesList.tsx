@@ -7,7 +7,7 @@ import { Reveal } from "../ui/Reveal";
 import { ServiceIcon } from "../ui/ServiceIcon";
 
 /** Editorial list: numbered rows; the service image slides in on hover (desktop). */
-export function ServicesList({ services, locale }: { services: Service[]; locale: Locale }) {
+export function ServicesList({ services, locale, images = {} }: { services: Service[]; locale: Locale; images?: Record<string, string> }) {
   return (
     <ul className="border-t hairline">
       {services.map((s, i) => (
@@ -30,7 +30,7 @@ export function ServicesList({ services, locale }: { services: Service[]; locale
                   aria-hidden="true"
                   className="pointer-events-none absolute left-0 top-1/2 hidden h-36 w-56 -translate-y-1/2 rotate-2 scale-90 overflow-hidden rounded-sm opacity-0 shadow-2xl transition-all duration-500 ease-[var(--ease-out-expo)] group-hover:rotate-0 group-hover:scale-100 group-hover:opacity-100 xl:block"
                 >
-                  <Image src={s.image} alt="" fill sizes="224px" className="object-cover" />
+                  <Image src={images[s.slug] ?? s.image} alt="" fill sizes="224px" className="object-cover" />
                 </span>
               </span>
               <span className="flex h-12 w-12 items-center justify-center rounded-full border border-fg/20 transition-colors duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-white">

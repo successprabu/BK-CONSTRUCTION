@@ -5,6 +5,7 @@ import { FilterGrid } from "@/components/projects/FilterGrid";
 import { properties } from "@/lib/content";
 import { getDictionary, href, isLocale, tr } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
+import { coverMap, siteImage } from "@/lib/media/resolve";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -18,20 +19,21 @@ export default async function RealEstatePage({ params }: { params: Promise<{ loc
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
   const r = t.realEstate;
+  const covers = await coverMap("property", Object.fromEntries(properties.map((x) => [x.slug, x.cover])));
 
   return (
     <>
-      <PageHero eyebrow={t.nav.realEstate} title={r.title} intro={r.intro} />
+      <PageHero image={await bannerOf("real-estate")} eyebrow={t.nav.realEstate} title={r.title} intro={r.intro} />
       <section className="pb-28">
         <div className="container-bk">
           <FilterGrid
-            label={r.title}
             emptyLabel={r.empty}
-            filters={[
-              { key: "all", label: r.all },
-              { key: "residential", label: r.residential },
-              { key: "commercial", label: r.commercial },
-              { key: "plot", label: r.plot },
+            groups={[
+              {
+                label: r.title,
+                allLabel: r.all,
+                filters: (["apartment", "house", "villa", "plot", "commercial"] as const).map((k) => ({ key: k, label: r[k] })),
+              },
             ]}
             items={properties.map((p) => ({
               keys: [p.type],
@@ -39,8 +41,9 @@ export default async function RealEstatePage({ params }: { params: Promise<{ loc
                 href: href(locale, `/real-estate/${p.slug}`),
                 title: tr(p.title, locale),
                 location: tr(p.location, locale),
-                image: p.cover,
-                tags: [r[p.type]],
+                image: covers[p.slug].src,
+                blur: covers[p.slug].blur,
+                tags: p.builtByBK ? [r[p.type], r.builtByBK] : [r[p.type]],
                 extra: tr(p.price, locale),
                 placeholder: p.placeholder,
                 placeholderLabel: t.common.placeholder,
@@ -51,4 +54,9 @@ export default async function RealEstatePage({ params }: { params: Promise<{ loc
       </section>
     </>
   );
+}
+
+async function bannerOf(key: string) {
+  const img = await siteImage(`banner.${key}`);
+  return img?.blur ? img : undefined;
 }

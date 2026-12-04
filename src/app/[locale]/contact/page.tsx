@@ -7,9 +7,11 @@ import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
 import { Reveal } from "@/components/ui/Reveal";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
+import { siteImage } from "@/lib/media/resolve";
 import { mapsEmbedSrc, mapsLink } from "@/lib/site";
 
-const TYPES = ["residential", "commercial", "building-works", "real-estate", "other"];
+const TYPES = ["apartment", "house", "villa", "commercial", "building-works", "plot", "other"];
+const INTENTS = ["build", "buy", "other"];
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -23,16 +25,16 @@ export default async function ContactPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ type?: string; ref?: string }>;
+  searchParams: Promise<{ type?: string; ref?: string; intent?: string }>;
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const { type, ref } = await searchParams;
+  const { type, ref, intent } = await searchParams;
   const t = getDictionary(locale);
 
   return (
     <>
-      <PageHero eyebrow={t.nav.contact} title={t.contact.title} intro={t.contact.intro} />
+      <PageHero image={await bannerOf("contact")} eyebrow={t.nav.contact} title={t.contact.title} intro={t.contact.intro} />
       <section className="pb-24">
         <div className="container-bk grid gap-16 lg:grid-cols-[1fr_1.4fr]">
           <Reveal>
@@ -46,6 +48,7 @@ export default async function ContactPage({
               locale={locale}
               idPrefix="contact"
               defaultProjectType={type && TYPES.includes(type) ? type : ""}
+              defaultIntent={intent && INTENTS.includes(intent) ? intent : ""}
               reference={ref}
             />
           </Reveal>
@@ -72,4 +75,9 @@ export default async function ContactPage({
       </section>
     </>
   );
+}
+
+async function bannerOf(key: string) {
+  const img = await siteImage(`banner.${key}`);
+  return img?.blur ? img : undefined;
 }

@@ -1,11 +1,11 @@
 {
   "meta": {
     "homeTitle": "BK Construction and Real Estate | Builders in Coimbatore",
-    "homeDescription": "BK Construction and Real Estate, Coimbatore: residential and commercial construction, building works and real estate. Let's build your dream project.",
+    "homeDescription": "BK Construction and Real Estate, Coimbatore: we build apartments, independent houses and villas on your land — or sell homes we build ourselves. Commercial construction and building works too.",
     "aboutDescription": "About BK Construction and Real Estate, Coimbatore — our vision, mission, quality and safety commitments.",
     "servicesDescription": "Residential construction, commercial construction, building works and real estate services in Coimbatore.",
     "projectsDescription": "Residential and commercial projects by BK Construction and Real Estate in Coimbatore.",
-    "realEstateDescription": "Residential properties, commercial spaces and plots in Coimbatore from BK Construction and Real Estate.",
+    "realEstateDescription": "Apartments, independent houses and villas built by BK for sale, plus plots and commercial spaces in Coimbatore.",
     "contactDescription": "Contact BK Construction and Real Estate, Coimbatore. Call +91 87786 54725 or +91 95007 60949, WhatsApp us or send an enquiry."
   },
   "nav": {
@@ -101,7 +101,58 @@
     "testimonialsEyebrow": "Testimonials",
     "testimonialsTitle": "What our customers say",
     "ctaEyebrow": "Start a conversation",
-    "ctaBody": "Tell us about your plot, your home or your business. We will call you back to discuss the next steps."
+    "ctaBody": "Tell us about your plot, your home or your business. We will call you back to discuss the next steps.",
+    "buildBuyEyebrow": "Two ways to work with us",
+    "buildBuyTitle": "Build on your land — or buy a home built by BK",
+    "buildBuyBody": "We build apartments, independent houses and villas for families who own their land, and we also build homes ourselves and sell them directly.",
+    "build": {
+      "tag": "For your own use",
+      "title": "Build with BK",
+      "body": "You own the land, we build your apartment block, independent house or villa — designed around your needs and budget.",
+      "points": [
+        "Plan, elevation and estimate agreed upfront",
+        "Regular site updates and quality checks",
+        "Handover with documents and support"
+      ],
+      "cta": "Plan my build"
+    },
+    "buy": {
+      "tag": "Ready & upcoming homes",
+      "title": "Buy from BK",
+      "body": "Apartments, independent houses and villas built by BK — choose a home that's ready or reserve one under construction.",
+      "points": [
+        "Homes built to BK's own standards",
+        "Buy directly from the builder",
+        "See plans, progress and photos"
+      ],
+      "cta": "See homes for sale"
+    },
+    "typesEyebrow": "What we build",
+    "typesTitle": "Homes and buildings, for you or for sale",
+    "types": [
+      {
+        "key": "apartment",
+        "title": "Apartments",
+        "body": "Apartment blocks for land owners, and BK apartments for sale."
+      },
+      {
+        "key": "house",
+        "title": "Independent houses",
+        "body": "Single-family homes on your plot, or ready houses built by BK."
+      },
+      {
+        "key": "villa",
+        "title": "Villas",
+        "body": "Spacious villas built to order, or in BK villa communities."
+      },
+      {
+        "key": "commercial",
+        "title": "Commercial",
+        "body": "Shops, offices and mixed-use buildings for businesses."
+      }
+    ],
+    "forYou": "Build for me",
+    "forSale": "Homes for sale"
   },
   "about": {
     "title": "About us",
@@ -157,18 +208,34 @@
     "openGallery": "Open full-screen gallery",
     "closeGallery": "Close gallery",
     "prev": "Previous image",
-    "next": "Next image"
+    "next": "Next image",
+    "apartment": "Apartments",
+    "house": "Independent houses",
+    "villa": "Villas",
+    "client": "Built for clients",
+    "sale": "Built & sold by BK",
+    "type": "Type",
+    "purpose": "Built for",
+    "filterType": "Type of building",
+    "filterPurpose": "Who it was built for",
+    "purposeClient": "A client, on their land",
+    "purposeSale": "Sale — built by BK",
+    "enquireSale": "Enquire about buying here"
   },
   "realEstate": {
     "title": "Real Estate",
-    "intro": "Residential properties, commercial spaces and plots in and around Coimbatore.",
+    "intro": "Apartments, independent houses and villas built by BK and ready to buy — plus plots and commercial spaces in and around Coimbatore.",
     "all": "All",
     "residential": "Residential",
     "commercial": "Commercial",
-    "plot": "Land & Plots",
+    "plot": "Plots & land",
     "price": "Price",
     "enquire": "Enquire about this property",
-    "empty": "No listings in this category yet."
+    "empty": "No listings in this category yet.",
+    "apartment": "Apartments",
+    "house": "Independent houses",
+    "villa": "Villas",
+    "builtByBK": "Built by BK"
   },
   "contact": {
     "title": "Contact us",
@@ -184,13 +251,15 @@
     "name": "Your name",
     "mobile": "Mobile number",
     "email": "Email address",
-    "projectType": "Project type",
+    "projectType": "Type of property",
     "choose": "Choose…",
     "projectTypes": {
-      "residential": "Residential construction",
-      "commercial": "Commercial construction",
-      "building-works": "Building works / renovation",
-      "real-estate": "Buy or sell property",
+      "apartment": "Apartment",
+      "house": "Independent house",
+      "villa": "Villa",
+      "commercial": "Commercial building",
+      "building-works": "Renovation / extra floor",
+      "plot": "Plot / land",
       "other": "Other"
     },
     "location": "Project location",
@@ -211,7 +280,14 @@
       "location": "Please enter the project location.",
       "requirements": "Please describe your requirements (at least 10 characters).",
       "rate": "Too many enquiries from this connection. Please try again later or call us.",
-      "generic": "Something went wrong. Please try again or call us directly."
+      "generic": "Something went wrong. Please try again or call us directly.",
+      "intent": "Please choose what you would like to do."
+    },
+    "intent": "I want to",
+    "intents": {
+      "build": "Build on my land / for my own use",
+      "buy": "Buy a home built by BK",
+      "other": "Something else"
     }
   }
 }

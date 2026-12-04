@@ -8,6 +8,7 @@ export type CardData = {
   title: string;
   location: string;
   image: string;
+  blur?: string;
   tags: string[];
   placeholder?: boolean;
   placeholderLabel: string;
@@ -19,7 +20,15 @@ export function ProjectCard({ card, aspect = "aspect-[4/5]", sizes = "(min-width
   return (
     <Link href={card.href} className="theme-dark group relative block overflow-hidden rounded-md bg-raised shadow-[0_18px_40px_-22px_rgb(16_24_40/.5)]">
       <div className={`img-zoom relative ${aspect}`}>
-        <Image src={card.image} alt={card.title} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image
+          src={card.image}
+          alt={card.title}
+          fill
+          sizes={sizes}
+          priority={priority}
+          {...(card.blur ? { placeholder: "blur" as const, blurDataURL: card.blur } : {})}
+          className="object-cover"
+        />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-page via-page/30 to-transparent" />
         <div aria-hidden="true" className="absolute inset-0 bg-brand/0 mix-blend-multiply transition-colors duration-700 group-hover:bg-brand/15" />
       </div>

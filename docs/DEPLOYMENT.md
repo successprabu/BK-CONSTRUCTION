@@ -44,6 +44,11 @@ anything written inside it is lost. Enquiries are therefore stored **outside** i
 
 If the storage folder is ever inside the app folder, `/admin` shows a red warning.
 
+**Website images** uploaded in `/admin/media` live in the same folder:
+`media/files/<place>/<id>.webp` plus `media/media.json` (which photo goes where). They are served at
+`/media/...` and survive deploys for the same reason. Back this folder up together with the enquiries
+(hPanel File Manager → download `bk-construction-data`).
+
 Files there:
 
 | File | |

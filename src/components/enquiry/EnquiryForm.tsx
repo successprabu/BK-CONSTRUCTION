@@ -7,8 +7,9 @@ import PointButton from "../ui/PointButton";
 import type { Dictionary } from "@/lib/i18n";
 
 type FormText = Dictionary["form"];
-type Field = "name" | "mobile" | "email" | "projectType" | "location" | "requirements";
-const PROJECT_TYPES = ["residential", "commercial", "building-works", "real-estate", "other"] as const;
+type Field = "name" | "mobile" | "email" | "intent" | "projectType" | "location" | "requirements";
+const PROJECT_TYPES = ["apartment", "house", "villa", "commercial", "building-works", "plot", "other"] as const;
+const INTENTS = ["build", "buy", "other"] as const;
 
 function checkClient(fd: FormData): Field[] {
   const errs: Field[] = [];
@@ -20,6 +21,7 @@ function checkClient(fd: FormData): Field[] {
   else if (m.startsWith("0") && m.length === 11) m = m.slice(1);
   if (!/^[6-9]\d{9}$/.test(m)) errs.push("mobile");
   if (v("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))) errs.push("email");
+  if (!(INTENTS as readonly string[]).includes(v("intent"))) errs.push("intent");
   if (!(PROJECT_TYPES as readonly string[]).includes(v("projectType"))) errs.push("projectType");
   if (v("location").length < 2) errs.push("location");
   if (v("requirements").length < 10) errs.push("requirements");
@@ -32,6 +34,7 @@ export function EnquiryForm({
   locale,
   reference,
   defaultProjectType = "",
+  defaultIntent = "",
   idPrefix = "enq",
 }: {
   t: FormText;
@@ -39,6 +42,7 @@ export function EnquiryForm({
   locale: "en" | "ta";
   reference?: string;
   defaultProjectType?: string;
+  defaultIntent?: string;
   idPrefix?: string;
 }) {
   const reduce = useReducedMotion();
@@ -123,6 +127,25 @@ export function EnquiryForm({
               <label htmlFor={id("website")}>Website</label>
               <input id={id("website")} name="website" type="text" tabIndex={-1} autoComplete="off" />
             </div>
+
+            <fieldset className="md:col-span-2" aria-describedby={errors.includes("intent") ? id("intent-error") : undefined}>
+              <legend className={label}>{t.intent}</legend>
+              <div className="mt-3 grid gap-2 sm:grid-cols-3">
+                {INTENTS.map((k) => (
+                  <label
+                    key={k}
+                    className="group relative flex cursor-pointer items-center gap-3 rounded-md border border-line bg-white px-4 py-3 text-[0.92rem] text-fg transition-colors has-[:checked]:border-brand has-[:checked]:bg-brand/10 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand"
+                  >
+                    <input type="radio" name="intent" value={k} defaultChecked={defaultIntent === k} className="peer sr-only" />
+                    <span aria-hidden="true" className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 border-fg/30 peer-checked:border-brand">
+                      <span className="h-2 w-2 rounded-full bg-brand opacity-0 group-has-[:checked]:opacity-100" />
+                    </span>
+                    {t.intents[k]}
+                  </label>
+                ))}
+              </div>
+              {err("intent")}
+            </fieldset>
 
             <div>
               <label htmlFor={id("name")} className={label}>{t.name}</label>

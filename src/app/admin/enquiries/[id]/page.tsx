@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Mail, Phone } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { getEnquiry } from "@/lib/enquiries/store";
-import { PROJECT_TYPE_LABELS } from "@/lib/enquiries/types";
+import { INTENT_LABELS, PROJECT_TYPE_LABELS } from "@/lib/enquiries/types";
 import { AdminBar } from "@/components/admin/AdminBar";
 import { EnquiryActions } from "@/components/admin/EnquiryActions";
 import { StatusBadge } from "@/components/admin/StatusBadge";
@@ -20,7 +20,8 @@ export default async function EnquiryDetail({ params }: { params: Promise<{ id: 
   const rows: [string, string | undefined][] = [
     ["Mobile", e.mobile],
     ["Email", e.email],
-    ["Project type", PROJECT_TYPE_LABELS[e.projectType] ?? e.projectType],
+    ["Wants to", e.intent ? INTENT_LABELS[e.intent] : undefined],
+    ["Property type", PROJECT_TYPE_LABELS[e.projectType] ?? e.projectType],
     ["Project location", e.location],
     ["Estimated budget", e.budget],
     ["Construction area", e.area],

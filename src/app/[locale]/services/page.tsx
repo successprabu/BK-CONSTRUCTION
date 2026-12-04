@@ -9,6 +9,14 @@ import PointButton from "@/components/ui/PointButton";
 import { services } from "@/lib/content";
 import { getDictionary, href, isLocale, tr, trList } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
+import { siteImage } from "@/lib/media/resolve";
+
+const SERVICE_ENQUIRY: Record<string, string> = {
+  "residential-construction": "intent=build&type=house",
+  "commercial-construction": "intent=build&type=commercial",
+  "building-works": "intent=build&type=building-works",
+  "real-estate-services": "intent=buy",
+};
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -21,16 +29,26 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
+  const images = await Promise.all(services.map((s) => siteImage(`service.${s.slug}`, s.image)));
 
   return (
     <>
-      <PageHero eyebrow={t.home.servicesEyebrow} title={t.services.title} intro={t.services.intro} />
+      <PageHero image={await bannerOf("services")} eyebrow={t.home.servicesEyebrow} title={t.services.title} intro={t.services.intro} />
       <div className="pb-24">
-        {services.map((s, i) => (
+        {services.map((s, i) => {
+          const img = images[i] ?? { src: s.image };
+          return (
           <section key={s.slug} id={s.slug} className="scroll-mt-28 border-t hairline py-20 md:py-28">
             <div className={`container-bk grid items-center gap-12 lg:grid-cols-2 lg:gap-20 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
               <ImageReveal className="aspect-[4/3] rounded-sm">
-                <Image src={s.image} alt={tr(s.title, locale)} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+                <Image
+                  src={img.src}
+                  alt={img.alt ?? tr(s.title, locale)}
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  {...(img.blur ? { placeholder: "blur" as const, blurDataURL: img.blur } : {})}
+                  className="object-cover"
+                />
               </ImageReveal>
               <div>
                 <Reveal className="flex items-center gap-4">
@@ -50,7 +68,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
                     ))}
                   </ul>
                   <div className="mt-10">
-                    <PointButton href={href(locale, `/contact?type=${s.slug === "real-estate-services" ? "real-estate" : s.slug.replace("-construction", "")}`)} variant="outline">
+                    <PointButton href={href(locale, `/contact?${SERVICE_ENQUIRY[s.slug] ?? ""}`)} variant="outline">
                       {t.hero.consult}
                     </PointButton>
                   </div>
@@ -58,8 +76,14 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
               </div>
             </div>
           </section>
-        ))}
+          );
+        })}
       </div>
     </>
   );
+}
+
+async function bannerOf(key: string) {
+  const img = await siteImage(`banner.${key}`);
+  return img?.blur ? img : undefined;
 }

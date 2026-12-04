@@ -19,7 +19,7 @@ type Msg = {
 };
 
 const STORE_KEY = "bk-chat-v1";
-const CALLBACK_TYPES = new Set(["residential", "commercial", "building-works", "real-estate"]);
+const PROPERTY_TYPES = new Set(["apartment", "house", "villa", "commercial", "building-works", "plot", "other"]);
 
 function validMobile(raw: string): string | null {
   let d = raw.replace(/[^\d+]/g, "");
@@ -39,7 +39,7 @@ export function ChatWidget({ locale }: { locale: Lang }) {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [typing, setTyping] = useState(false);
   const [input, setInput] = useState("");
-  const [topic, setTopic] = useState<string>("");
+  const [topic, setTopic] = useState<{ type: string; intent: string }>({ type: "other", intent: "other" });
   const [lastQuestion, setLastQuestion] = useState("");
   const openedAt = useRef(0);
   const nextId = useRef(1);
@@ -111,7 +111,7 @@ export function ChatWidget({ locale }: { locale: Lang }) {
         });
         return;
       }
-      if (CALLBACK_TYPES.has(faq.id)) setTopic(faq.id);
+      if (faq.enquiry) setTopic(faq.enquiry);
       push({ from: "bot", text: fill(t(faq.answer)), actions: faq.openCallback ? [] : faq.actions });
       if (faq.openCallback) push({ from: "bot", text: t(bot.callbackTitle), form: "open" });
     }, reduce ? 0 : 550);
@@ -133,7 +133,7 @@ export function ChatWidget({ locale }: { locale: Lang }) {
   const restart = () => {
     setMessages([greeting()]);
     nextId.current = 1;
-    setTopic("");
+    setTopic({ type: "other", intent: "other" });
     setLastQuestion("");
   };
 
@@ -351,7 +351,7 @@ function CallbackForm({
   sent: boolean;
   locale: Lang;
   startedAt: number;
-  topic: string;
+  topic: { type: string; intent: string };
   lastQuestion: string;
   onDone: (message: string) => void;
 }) {
@@ -379,7 +379,8 @@ function CallbackForm({
           name,
           mobile,
           location,
-          projectType: CALLBACK_TYPES.has(topic) ? topic : "other",
+          projectType: PROPERTY_TYPES.has(topic.type) ? topic.type : "other",
+          intent: ["build", "buy", "other"].includes(topic.intent) ? topic.intent : "other",
           requirements: `Call-back requested from the website chat.${lastQuestion ? ` Last question: "${lastQuestion}"` : ""}`,
           startedAt: startedAt || Date.now() - 10_000,
           locale,

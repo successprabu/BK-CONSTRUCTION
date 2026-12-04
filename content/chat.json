@@ -1,5 +1,5 @@
 {
-  "_readme": "Chat assistant knowledge. Edit this one file to change what the website chat says. Text fields are { en, ta }. Answers can use {name}, {phone1}, {phone2}, {city}, {address}, {email}, {hours} from the 'company' block below. Each FAQ is matched by its keywords (any language, lower case, words or short phrases). Actions: link (href = site path without language, e.g. /projects), call (phone1|phone2), whatsapp, callback (opens the call-me-back form). Optional 'weight' (e.g. 2) makes an FAQ win when a question also mentions other topics — used for cost and timeline. Only put verified information here.",
+  "_readme": "Chat assistant knowledge. Edit this one file to change what the website chat says. Text fields are { en, ta }. Answers can use {name}, {phone1}, {phone2}, {city}, {address}, {email}, {hours} from the 'company' block below. Each FAQ is matched by its keywords (any language, lower case, words or short phrases). Actions: link (href = site path without language, e.g. /projects), call (phone1|phone2), whatsapp, callback (opens the call-me-back form). Optional 'enquiry' { type, intent } pre-fills the call-back request (type: apartment|house|villa|commercial|building-works|plot|other; intent: build|buy|other). Optional 'weight' (e.g. 2) makes an FAQ win when a question also mentions other topics — used for cost and timeline. Only put verified information here.",
   "company": {
     "name": {
       "en": "BK Construction and Real Estate",
@@ -98,9 +98,11 @@
   },
   "quickReplies": [
     "services",
-    "free-consultation",
-    "projects",
+    "residential",
     "real-estate",
+    "apartments",
+    "free-consultation",
+    "cost",
     "contact",
     "callback"
   ],
@@ -123,8 +125,8 @@
         "என்ன செய்கிறீர்கள்"
       ],
       "answer": {
-        "en": "We offer four services in and around {city}:\n• Residential construction — independent houses and villas\n• Commercial construction — shops, offices and mixed-use buildings\n• Building works — extensions, additional floors, renovation\n• Real estate — buying and selling homes, commercial spaces and plots",
-        "ta": "{city} மற்றும் சுற்றுப்புறங்களில் நான்கு சேவைகள்:\n• குடியிருப்பு கட்டுமானம் — தனி வீடுகள், வில்லாக்கள்\n• வணிக கட்டுமானம் — கடைகள், அலுவலகங்கள், பல்நோக்கு கட்டிடங்கள்\n• கட்டிட பணிகள் — விரிவாக்கம், கூடுதல் தளங்கள், புதுப்பித்தல்\n• ரியல் எஸ்டேட் — வீடுகள், வணிக இடங்கள், மனைகள் வாங்க/விற்க"
+        "en": "We build apartments, independent houses and villas in two ways:\n• Build with BK — on your land, for your own use\n• Buy from BK — homes we build and sell ourselves\nWe also do commercial construction, renovation and extra floors, and help with plots and commercial spaces in and around {city}.",
+        "ta": "அடுக்குமாடி, தனி வீடுகள், வில்லாக்கள் — இரண்டு வழிகளில் கட்டுகிறோம்:\n• BK உடன் கட்டுங்கள் — உங்கள் நிலத்தில், உங்கள் சொந்த பயன்பாட்டுக்கு\n• BK இடம் வாங்குங்கள் — நாங்களே கட்டி விற்கும் வீடுகள்\nமேலும் வணிக கட்டுமானம், புதுப்பித்தல், கூடுதல் தளம், {city} பகுதியில் மனைகள், வணிக இடங்கள்."
       },
       "actions": [
         {
@@ -134,39 +136,53 @@
             "en": "View services",
             "ta": "சேவைகளைப் பார்க்க"
           }
+        },
+        {
+          "type": "link",
+          "href": "/real-estate",
+          "label": {
+            "en": "Homes for sale",
+            "ta": "விற்பனைக்கு வீடுகள்"
+          }
         }
       ]
     },
     {
       "id": "residential",
       "question": {
-        "en": "Do you build houses and villas?",
-        "ta": "வீடுகள், வில்லாக்கள் கட்டுகிறீர்களா?"
+        "en": "Can you build a house or villa on my land?",
+        "ta": "என் நிலத்தில் வீடு அல்லது வில்லா கட்டுவீர்களா?"
       },
       "keywords": [
         "house",
         "home",
-        "villa",
         "residential",
         "build my house",
         "duplex",
         "g+1",
         "independent house",
         "வீடு",
-        "வில்லா",
         "குடியிருப்பு",
-        "வீடு கட்ட"
+        "வீடு கட்ட",
+        "my land",
+        "own land",
+        "my plot",
+        "construct",
+        "build",
+        "என் நிலம்",
+        "சொந்த நிலம்",
+        "கட்ட"
       ],
       "answer": {
-        "en": "Yes. We build independent houses and villas planned around how your family lives — plan and elevation coordination, structure, masonry and finishing, with quality checks at each stage and regular site updates.",
-        "ta": "ஆம். உங்கள் குடும்பத்தின் வாழ்க்கை முறைக்கு ஏற்ப தனி வீடுகள், வில்லாக்கள் கட்டுகிறோம் — வரைபடம், முகப்பு, கட்டமைப்பு, கொத்து வேலை, முடித்தல்; ஒவ்வொரு கட்டத்திலும் தர சோதனை மற்றும் தள புதுப்பிப்புகள்."
+        "en": "Yes. If you own the land, we build your independent house, villa or apartment block for your own use — plan and elevation, structure, masonry and finishing, with quality checks at each stage and regular site updates.",
+        "ta": "ஆம். நிலம் உங்களுடையது என்றால், உங்கள் சொந்த பயன்பாட்டுக்கு தனி வீடு, வில்லா அல்லது அடுக்குமாடி கட்டிடத்தை நாங்கள் கட்டுகிறோம் — வரைபடம், முகப்பு, கட்டமைப்பு, முடித்தல்; ஒவ்வொரு கட்டத்திலும் தர சோதனை."
       },
       "actions": [
         {
           "type": "callback",
           "label": {
-            "en": "Discuss my house",
-            "ta": "என் வீடு பற்றி பேச"
+            "en": "Plan my build",
+            "ta": "என் கட்டுமானத்தைத் திட்டமிட"
           }
         },
         {
@@ -177,7 +193,99 @@
             "ta": "மேலும் அறிய"
           }
         }
-      ]
+      ],
+      "enquiry": {
+        "type": "house",
+        "intent": "build"
+      }
+    },
+    {
+      "id": "apartments",
+      "question": {
+        "en": "Do you build apartments?",
+        "ta": "அடுக்குமாடி கட்டுகிறீர்களா?"
+      },
+      "keywords": [
+        "apartment",
+        "apartments",
+        "flat",
+        "flats",
+        "bhk",
+        "2bhk",
+        "3bhk",
+        "2 bhk",
+        "3 bhk",
+        "block",
+        "அடுக்குமாடி",
+        "பிளாட்",
+        "அபார்ட்மெண்ட்"
+      ],
+      "answer": {
+        "en": "Yes, both ways: we build apartment blocks for land owners, and BK also builds apartments and sells them directly. Tell us which you're looking for.",
+        "ta": "ஆம், இரண்டு வழிகளிலும்: நில உரிமையாளர்களுக்கு அடுக்குமாடி கட்டிடங்கள் கட்டுகிறோம்; BK-வும் அடுக்குமாடி வீடுகளைக் கட்டி நேரடியாக விற்கிறது. நீங்கள் எதைத் தேடுகிறீர்கள் என்று சொல்லுங்கள்."
+      },
+      "enquiry": {
+        "type": "apartment",
+        "intent": "other"
+      },
+      "actions": [
+        {
+          "type": "link",
+          "href": "/real-estate",
+          "label": {
+            "en": "Apartments for sale",
+            "ta": "விற்பனைக்கு அடுக்குமாடி"
+          }
+        },
+        {
+          "type": "callback",
+          "label": {
+            "en": "Build on my land",
+            "ta": "என் நிலத்தில் கட்ட"
+          }
+        }
+      ],
+      "weight": 1.5
+    },
+    {
+      "id": "villas",
+      "question": {
+        "en": "Do you build villas?",
+        "ta": "வில்லாக்கள் கட்டுகிறீர்களா?"
+      },
+      "keywords": [
+        "villa",
+        "villas",
+        "luxury home",
+        "வில்லா",
+        "வில்லாக்கள்"
+      ],
+      "answer": {
+        "en": "Yes. We build villas on your land to your design, and BK also builds villas for sale. Ask us about either.",
+        "ta": "ஆம். உங்கள் நிலத்தில் உங்கள் வடிவமைப்பில் வில்லா கட்டுகிறோம்; BK-வும் விற்பனைக்காக வில்லாக்கள் கட்டுகிறது."
+      },
+      "enquiry": {
+        "type": "villa",
+        "intent": "other"
+      },
+      "actions": [
+        {
+          "type": "link",
+          "href": "/real-estate",
+          "label": {
+            "en": "Villas for sale",
+            "ta": "விற்பனைக்கு வில்லாக்கள்"
+          }
+        },
+        {
+          "type": "callback",
+          "label": {
+            "en": "Call me back",
+            "ta": "என்னை அழையுங்கள்"
+          }
+        }
+      ],
+      "weight": 1.5
     },
     {
       "id": "commercial",
@@ -210,7 +318,11 @@
             "ta": "மேலும் அறிய"
           }
         }
-      ]
+      ],
+      "enquiry": {
+        "type": "commercial",
+        "intent": "build"
+      }
     },
     {
       "id": "building-works",
@@ -246,13 +358,17 @@
             "ta": "தள ஆய்வுக்கு அழைக்க"
           }
         }
-      ]
+      ],
+      "enquiry": {
+        "type": "building-works",
+        "intent": "build"
+      }
     },
     {
       "id": "real-estate",
       "question": {
-        "en": "Do you sell plots and properties?",
-        "ta": "மனைகள், சொத்துகள் விற்கிறீர்களா?"
+        "en": "Do you sell homes you build?",
+        "ta": "நீங்கள் கட்டும் வீடுகளை விற்கிறீர்களா?"
       },
       "keywords": [
         "real estate",
@@ -270,22 +386,43 @@
         "சொத்து",
         "வாங்க",
         "விற்க",
-        "ரியல் எஸ்டேட்"
+        "ரியல் எஸ்டேட்",
+        "buy a home",
+        "buy house",
+        "ready house",
+        "for sale",
+        "sale",
+        "purchase",
+        "ready to move",
+        "வாங்க வீடு",
+        "விற்பனை",
+        "தயார் வீடு"
       ],
       "answer": {
-        "en": "Yes. We help you buy and sell residential properties, commercial spaces, and land and plots in and around {city}. Current listings are on our Real Estate page.",
-        "ta": "ஆம். {city} மற்றும் சுற்றுப்புறங்களில் குடியிருப்பு சொத்துகள், வணிக இடங்கள், நிலம் மற்றும் மனைகளை வாங்க, விற்க உதவுகிறோம். தற்போதைய பட்டியல்கள் ரியல் எஸ்டேட் பக்கத்தில்."
+        "en": "Yes. BK builds apartments, independent houses and villas and sells them directly — ready homes and homes under construction. We also help with plots and commercial spaces. See what's available on our Real Estate page.",
+        "ta": "ஆம். BK அடுக்குமாடி, தனி வீடுகள், வில்லாக்களைக் கட்டி நேரடியாக விற்கிறது — தயாரான வீடுகளும், கட்டுமானத்தில் உள்ளவையும். மனைகள், வணிக இடங்களுக்கும் உதவுகிறோம். ரியல் எஸ்டேட் பக்கத்தில் பாருங்கள்."
       },
       "actions": [
         {
           "type": "link",
           "href": "/real-estate",
           "label": {
-            "en": "See properties",
-            "ta": "சொத்துகளைப் பார்க்க"
+            "en": "See homes for sale",
+            "ta": "விற்பனைக்கு வீடுகள்"
+          }
+        },
+        {
+          "type": "callback",
+          "label": {
+            "en": "Call me about buying",
+            "ta": "வாங்குவது பற்றி அழையுங்கள்"
           }
         }
-      ]
+      ],
+      "enquiry": {
+        "type": "other",
+        "intent": "buy"
+      }
     },
     {
       "id": "projects",

@@ -15,6 +15,8 @@ export type ChatFaq = {
   answer: LocalizedText;
   actions: ChatAction[];
   openCallback?: boolean;
+  /** pre-fills the call-back request */
+  enquiry?: { type: string; intent: "build" | "buy" | "other" };
   /** >1 makes this FAQ win over topic words, e.g. cost questions that mention "house" */
   weight?: number;
 };

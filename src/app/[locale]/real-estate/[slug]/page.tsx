@@ -9,6 +9,7 @@ import { Reveal, RevealText } from "@/components/ui/Reveal";
 import { getProperty, properties } from "@/lib/content";
 import { getDictionary, href, isLocale, locales, tr } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
+import { siteImages } from "@/lib/media/resolve";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -21,7 +22,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale, slug } = await params;
   const property = getProperty(slug);
   if (!isLocale(locale) || !property) return {};
-  return pageMeta(locale, `/real-estate/${slug}`, tr(property.title, locale), tr(property.summary, locale), property.cover);
+  const [cover] = await siteImages(`property.${slug}`, property.gallery);
+  return pageMeta(locale, `/real-estate/${slug}`, tr(property.title, locale), tr(property.summary, locale), cover?.src ?? property.cover);
 }
 
 export default async function PropertyPage({ params }: { params: Params }) {
@@ -32,10 +34,11 @@ export default async function PropertyPage({ params }: { params: Params }) {
   const r = t.realEstate;
   const p = t.projects;
   const title = tr(property.title, locale);
+  const gallery = await siteImages(`property.${slug}`, property.gallery);
 
   const facts = [
     { label: p.location, value: tr(property.location, locale) },
-    { label: p.category, value: r[property.type] },
+    { label: p.type, value: r[property.type] },
     { label: r.price, value: tr(property.price, locale) },
     ...property.facts.map((f) => ({ label: tr(f.label, locale), value: tr(f.value, locale) })),
   ];
@@ -47,12 +50,15 @@ export default async function PropertyPage({ params }: { params: Params }) {
           <ArrowLeft className="h-4 w-4" aria-hidden="true" /> {t.common.back}
         </Link>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <span className="eyebrow">{r[property.type]}</span>
+          <span className="eyebrow">
+            {r[property.type]}
+            {property.builtByBK ? ` · ${r.builtByBK}` : ""}
+          </span>
           {property.placeholder && <PlaceholderBadge label={t.common.placeholder} />}
         </div>
         <RevealText as="h1" immediate text={title} className="display-xl mt-5 max-w-5xl text-balance" />
         <div className="mt-12">
-          <Gallery images={property.gallery} alt={title} labels={{ open: p.openGallery, close: p.closeGallery, prev: p.prev, next: p.next }} />
+          <Gallery images={gallery.map((g) => g.src)} alt={title} labels={{ open: p.openGallery, close: p.closeGallery, prev: p.prev, next: p.next }} />
         </div>
         <div className="mt-16 grid gap-14 lg:grid-cols-[1fr_1.3fr]">
           <Reveal>
@@ -73,7 +79,8 @@ export default async function PropertyPage({ params }: { params: Params }) {
               optionalLabel={t.common.optional}
               locale={locale}
               idPrefix="property"
-              defaultProjectType="real-estate"
+              defaultProjectType={property.type}
+              defaultIntent={property.builtByBK ? "buy" : "other"}
               reference={`property:${property.slug}`}
             />
           </Reveal>

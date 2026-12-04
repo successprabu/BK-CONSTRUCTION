@@ -4,6 +4,7 @@ import { Hero } from "@/components/home/Hero";
 import { ServicesList } from "@/components/home/ServicesList";
 import { Process } from "@/components/home/Process";
 import { Stats } from "@/components/home/Stats";
+import { BuildOrBuy } from "@/components/home/BuildOrBuy";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
 import { ContactBlock } from "@/components/enquiry/ContactBlock";
@@ -13,6 +14,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { company, featuredProjects, services, testimonials } from "@/lib/content";
 import { getDictionary, href, isLocale, tr } from "@/lib/i18n";
 import Image from "next/image";
+import { coverMap, siteImage } from "@/lib/media/resolve";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -30,10 +32,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
   const featured = featuredProjects();
+  const [hero, intro, build, buy, covers, serviceImgs] = await Promise.all([
+    siteImage("home.hero"),
+    siteImage("home.intro"),
+    siteImage("home.build"),
+    siteImage("home.buy"),
+    coverMap("project", Object.fromEntries(featured.map((p) => [p.slug, p.cover]))),
+    Promise.all(services.map(async (s) => [s.slug, (await siteImage(`service.${s.slug}`, s.image))?.src ?? s.image] as const)),
+  ]);
 
   return (
     <>
       <Hero
+        image={hero?.blur ? hero : undefined}
         tagline={tr(company.tagline, locale)}
         subtitle={t.hero.subtitle}
         exploreHref={href(locale, "/projects")}
@@ -62,12 +73,21 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
           <div className="relative">
             <ImageReveal className="aspect-[4/5] rounded-sm">
-              <Image src="/images/placeholders/residential-2.webp" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+              <Image
+                src={intro?.src ?? "/images/placeholders/residential-2.webp"}
+                alt={intro?.alt ?? ""}
+                fill
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                {...(intro?.blur ? { placeholder: "blur" as const, blurDataURL: intro.blur } : {})}
+                className="object-cover"
+              />
             </ImageReveal>
             <div aria-hidden="true" className="absolute -bottom-6 -left-6 hidden h-40 w-40 border border-brand/50 md:block" />
           </div>
         </div>
       </section>
+
+      <BuildOrBuy t={t} locale={locale} buildImage={build ?? { src: "/images/placeholders/residential-1.webp" }} buyImage={buy ?? { src: "/images/placeholders/commercial-2.webp" }} />
 
       {company.stats.length > 0 && (
         <section className="pb-28">
@@ -83,7 +103,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       )}
 
       {/* Services */}
-      <section className="bg-alt py-28 md:py-36">
+      <section className="py-28 md:py-36">
         <div className="container-bk">
           <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
             <SectionHeading eyebrow={t.home.servicesEyebrow} title={t.home.servicesTitle} />
@@ -92,13 +112,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </PointButton>
           </div>
           <div className="mt-16">
-            <ServicesList services={services} locale={locale} />
+            <ServicesList services={services} locale={locale} images={Object.fromEntries(serviceImgs)} />
           </div>
         </div>
       </section>
 
       {/* Featured projects */}
-      <section className="py-28 md:py-36">
+      <section className="bg-alt py-28 md:py-36">
         <div className="container-bk">
           <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
             <SectionHeading eyebrow={t.home.featuredEyebrow} title={t.home.featuredTitle} />
@@ -120,8 +140,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     href: href(locale, `/projects/${p.slug}`),
                     title: tr(p.title, locale),
                     location: tr(p.location, locale),
-                    image: p.cover,
-                    tags: [t.projects[p.category], t.projects[p.status]],
+                    image: covers[p.slug]?.src ?? p.cover,
+                    blur: covers[p.slug]?.blur,
+                    tags: [t.projects[p.type], t.projects[p.purpose]],
                     placeholder: p.placeholder,
                     placeholderLabel: t.common.placeholder,
                   }}
@@ -133,7 +154,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* Why choose us */}
-      <section className="relative overflow-hidden bg-alt py-28 md:py-36">
+      <section className="relative overflow-hidden py-28 md:py-36">
         <div aria-hidden="true" className="blueprint pointer-events-none absolute inset-0 opacity-50" />
         <div className="container-bk relative">
           <SectionHeading eyebrow={t.home.whyEyebrow} title={t.home.whyTitle} />
@@ -151,7 +172,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* Process */}
-      <section className="py-28 md:py-36">
+      <section className="bg-alt py-28 md:py-36">
         <div className="container-bk grid gap-10 lg:grid-cols-2 lg:gap-24">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)] lg:self-start">
             <SectionHeading eyebrow={t.home.processEyebrow} title={t.home.processTitle} />

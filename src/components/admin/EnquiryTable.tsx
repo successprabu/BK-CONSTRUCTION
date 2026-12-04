@@ -3,22 +3,17 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Phone, Search } from "lucide-react";
-import { STATUSES, STATUS_LABELS, type Enquiry } from "@/lib/enquiries/types";
+import { INTENTS, INTENT_LABELS, PROJECT_TYPES, PROJECT_TYPE_LABELS, STATUSES, STATUS_LABELS, type Enquiry } from "@/lib/enquiries/types";
 import { StatusBadge } from "./StatusBadge";
 import { WhatsAppIcon } from "../ui/WhatsAppIcon";
 
-const TYPE_LABELS: Record<string, string> = {
-  residential: "Residential",
-  commercial: "Commercial",
-  "building-works": "Building works",
-  "real-estate": "Real estate",
-  other: "Other",
-};
+const TYPE_LABELS: Record<string, string> = PROJECT_TYPE_LABELS;
 
 export function EnquiryTable({ enquiries }: { enquiries: Enquiry[] }) {
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("all");
   const [type, setType] = useState("all");
+  const [intent, setIntent] = useState("all");
 
   const rows = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -26,9 +21,10 @@ export function EnquiryTable({ enquiries }: { enquiries: Enquiry[] }) {
       (e) =>
         (status === "all" || e.status === status) &&
         (type === "all" || e.projectType === type) &&
+        (intent === "all" || (e.intent ?? "other") === intent) &&
         (!needle || [e.id, e.name, e.mobile, e.email, e.location, e.requirements].some((v) => v?.toLowerCase().includes(needle))),
     );
-  }, [enquiries, q, status, type]);
+  }, [enquiries, q, status, type, intent]);
 
   const select = "rounded-full border border-fg/20 bg-raised px-4 py-2.5 text-sm text-fg focus:border-brand focus:outline-none";
 
@@ -49,9 +45,13 @@ export function EnquiryTable({ enquiries }: { enquiries: Enquiry[] }) {
           <option value="all">All statuses</option>
           {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
         </select>
-        <select aria-label="Filter by project type" value={type} onChange={(e) => setType(e.target.value)} className={select}>
-          <option value="all">All project types</option>
-          {Object.entries(TYPE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        <select aria-label="Filter by what the customer wants" value={intent} onChange={(e) => setIntent(e.target.value)} className={select}>
+          <option value="all">Build or buy</option>
+          {INTENTS.map((k) => <option key={k} value={k}>{INTENT_LABELS[k]}</option>)}
+        </select>
+        <select aria-label="Filter by property type" value={type} onChange={(e) => setType(e.target.value)} className={select}>
+          <option value="all">All property types</option>
+          {PROJECT_TYPES.map((k) => <option key={k} value={k}>{PROJECT_TYPE_LABELS[k]}</option>)}
         </select>
       </div>
 
@@ -80,7 +80,14 @@ export function EnquiryTable({ enquiries }: { enquiries: Enquiry[] }) {
                   <div className="text-muted/60">{e.mobile}</div>
                 </td>
                 <td className="px-4 py-4">
-                  <div className="text-fg">{TYPE_LABELS[e.projectType] ?? e.projectType}</div>
+                  <div className="text-fg">
+                    {TYPE_LABELS[e.projectType] ?? e.projectType}
+                    {e.intent && e.intent !== "other" && (
+                      <span className={`ml-2 rounded-full px-2 py-0.5 text-[0.7rem] font-bold ${e.intent === "buy" ? "bg-brand/15 text-accent" : "bg-sky-50 text-sky-800"}`}>
+                        {INTENT_LABELS[e.intent]}
+                      </span>
+                    )}
+                  </div>
                   <div className="text-muted/60">{e.location}</div>
                 </td>
                 <td className="px-4 py-4 text-muted/80">

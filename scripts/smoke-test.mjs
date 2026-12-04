@@ -29,7 +29,7 @@ ok("redirect uses the public host behind a proxy", proxied.headers.get("location
 const rootTa = await get("/", { headers: { "accept-language": "ta-IN,ta;q=0.9" } });
 ok("/ redirects Tamil browsers to /ta", new URL(rootTa.headers.get("location") || "/", BASE).pathname === "/ta", `${rootTa.headers.get("location")}`);
 
-const pages = ["", "/about", "/services", "/projects", "/projects/sample-residential-villa", "/real-estate", "/real-estate/sample-plot", "/contact"];
+const pages = ["", "/about", "/services", "/projects", "/projects/sample-villa-for-client", "/real-estate", "/real-estate/sample-bk-villa", "/contact"];
 for (const locale of ["en", "ta"]) {
   for (const p of pages) {
     const res = await get(`/${locale}${p}`);
@@ -53,7 +53,7 @@ ok("next/image optimiser works", img.status === 200, `${img.status} ${img.header
 
 // --- enquiries ---
 const started = Date.now() - 6000;
-const valid = { name: "Smoke Test", mobile: "+91 98765 43210", email: "test@example.com", projectType: "residential", location: "Saravanampatti", budget: "50L", area: "1800", requirements: "Two storey house with parking", startedAt: started, locale: "en", reference: "project:sample-residential-villa" };
+const valid = { name: "Smoke Test", mobile: "+91 98765 43210", email: "test@example.com", projectType: "house", intent: "build", location: "Saravanampatti", budget: "50L", area: "1800", requirements: "Two storey house with parking", startedAt: started, locale: "en", reference: "project:sample-villa-for-client" };
 let r = await json("/api/enquiries", valid, { headers: { "x-forwarded-for": "10.0.0.1" } });
 const created = await r.json().catch(() => ({}));
 ok("valid enquiry is saved", r.status === 201 && /^BK-\d{8}-[A-Z0-9]{5}$/.test(created.id || ""), `${r.status} ${created.id}`);
@@ -105,6 +105,29 @@ const upd = await r.json().catch(() => ({}));
 ok("status + remark update", r.status === 200 && upd.enquiry?.status === "contacted" && upd.enquiry?.remarks?.length === 1, `${r.status}`);
 r = await fetch(`${BASE}/api/admin/enquiries/${created.id}`, { method: "PATCH", headers: { Origin: BASE, "Content-Type": "application/json" }, body: JSON.stringify({ status: "closed" }) });
 ok("update without session rejected", r.status === 401, `${r.status}`);
+
+// --- website images (admin media library) ---
+const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64");
+const mediaForm = (slot) => { const fd = new FormData(); fd.append("slot", slot); fd.append("files", new Blob([png], { type: "image/png" }), "hero.png"); return fd; };
+r = await fetch(`${BASE}/api/admin/media`, { method: "POST", body: mediaForm("home.hero"), headers: { Origin: BASE } });
+ok("image upload needs login", r.status === 401, `${r.status}`);
+r = await fetch(`${BASE}/api/admin/media`, { method: "POST", body: mediaForm("home.hero"), headers: { cookie, Origin: BASE } });
+const up = await r.json().catch(() => ({}));
+ok("admin uploads hero image", r.status === 200 && up.items?.[0]?.file?.endsWith(".webp"), `${r.status} ${up.items?.[0]?.file}`);
+const heroFile = up.items?.[0]?.file;
+r = await get(`/media/${heroFile}`);
+ok("uploaded image is served", r.status === 200 && r.headers.get("content-type") === "image/webp", `${r.status} ${r.headers.get("content-type")}`);
+let homeHtml = "";
+for (let i = 0; i < 5 && !homeHtml.includes(heroFile); i++) { homeHtml = await (await get("/en")).text(); if (!homeHtml.includes(heroFile)) await new Promise((res) => setTimeout(res, 800)); }
+ok("home page shows the uploaded hero", homeHtml.includes(heroFile), "");
+r = await fetch(`${BASE}/api/admin/media`, { method: "POST", body: mediaForm("not.a.place"), headers: { cookie, Origin: BASE } });
+ok("unknown image place rejected", r.status === 400, `${r.status}`);
+r = await fetch(`${BASE}/api/admin/media`, { method: "DELETE", headers: { cookie, Origin: BASE, "Content-Type": "application/json" }, body: JSON.stringify({ slot: "home.hero", id: up.items?.[0]?.id }) });
+ok("admin removes image", r.status === 200 && (await r.json()).items?.length === 0, `${r.status}`);
+ok("removed image no longer served", (await get(`/media/${heroFile}`)).status === 404, "");
+ok("media path traversal blocked", (await get("/media/..%2F..%2Fenquiries.json")).status === 404, "");
+r = await get("/admin/media", { headers: { cookie } });
+ok("admin images page", r.status === 200 && (await r.text()).includes("Website images"), `${r.status}`);
 
 r = await get("/api/admin/export", { headers: { cookie } });
 const csv = await r.text();

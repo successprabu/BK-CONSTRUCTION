@@ -1,4 +1,4 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import heroImage from "../../../public/images/placeholders/hero.webp";
 import { Reveal, RevealText } from "../ui/Reveal";
 
@@ -7,16 +7,21 @@ export function PageHero({
   eyebrow,
   title,
   intro,
-  image = heroImage,
+  image,
 }: {
   eyebrow: string;
   title: string;
   intro?: string;
-  image?: string | StaticImageData;
+  /** uploaded banner (from /admin/media); the placeholder is used when absent */
+  image?: { src: string; blur?: string };
 }) {
   return (
     <section className="theme-dark relative overflow-hidden bg-[#12305a] pb-28 pt-[calc(var(--header-h)+4.5rem)] md:pb-36">
-      <Image src={image} alt="" fill priority placeholder={typeof image === "string" ? "empty" : "blur"} sizes="100vw" className="object-cover" />
+      {image?.blur ? (
+        <Image src={image.src} alt="" fill priority placeholder="blur" blurDataURL={image.blur} sizes="100vw" className="object-cover" />
+      ) : (
+        <Image src={heroImage} alt="" fill priority placeholder="blur" sizes="100vw" className="object-cover" />
+      )}
       <div aria-hidden="true" className="absolute inset-0 bg-[#0a1f3d]/55" />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#0a1f3d]/70 to-transparent" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white" />

@@ -74,4 +74,8 @@ Form → `POST /api/enquiries` → validated (Indian 10-digit mobile, required f
 
 Storage is atomic (temp file + fsync + rename), serialised across requests and processes with a lock file, keeps the previous version plus 30 daily backups, and recovers automatically from a damaged file. The file is outside `public/` and never served.
 
+**Website images** (`/admin/media`): pick a place (home hero, page banners, services, each project and property gallery), upload JPG/PNG/WebP. Photos are resized to ≤2400 px WebP with EXIF/GPS removed, get a blurred preview, are stored next to the enquiries (outside the app folder) and served at `/media/...`; pages refresh immediately (on-demand revalidation) and at least every minute.
+
+**Build or buy:** projects have `type` (apartment / house / villa / commercial) and `purpose` (`client` = built on the customer's land, `sale` = built and sold by BK); properties have `type` and `builtByBK`. Enquiries record what the customer wants (`intent`: build / buy / other).
+
 Admin (`/admin`): scrypt-hashed password from env, signed httpOnly SameSite=Strict session cookie (8 h), login rate limit, same-origin check on writes. Dashboard counts, search and filters, detail view, status updates (New / Contacted / In Progress / Closed), internal remarks, call / WhatsApp buttons, CSV export (Excel-friendly UTF-8).

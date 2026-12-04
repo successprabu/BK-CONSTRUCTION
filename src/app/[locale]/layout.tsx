@@ -12,6 +12,9 @@ import { company } from "@/lib/content";
 import { getDictionary, href, isLocale, locales, otherLocale, tr } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 
+/** Pages re-render at most every minute (and immediately after an admin image upload). */
+export const revalidate = 60;
+
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }

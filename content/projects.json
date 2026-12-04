@@ -1,82 +1,153 @@
 [
   {
-    "slug": "sample-residential-villa",
+    "slug": "sample-villa-for-client",
     "placeholder": true,
-    "category": "residential",
+    "type": "villa",
+    "purpose": "client",
     "status": "completed",
     "featured": true,
-    "title": { "en": "Sample Residential Villa", "ta": "மாதிரி குடியிருப்பு வில்லா" },
-    "location": { "en": "Coimbatore (placeholder)", "ta": "கோயம்புத்தூர் (மாதிரி)" },
+    "title": {
+      "en": "Sample Villa — Built for a Client",
+      "ta": "மாதிரி வில்லா — வாடிக்கையாளருக்காக"
+    },
+    "location": {
+      "en": "Coimbatore (placeholder)",
+      "ta": "கோயம்புத்தூர் (மாதிரி)"
+    },
     "summary": {
-      "en": "Placeholder project. Replace with a real BK Construction project, its photos and details.",
-      "ta": "மாதிரி திட்டம். உண்மையான BK கட்டுமான திட்டம், புகைப்படங்கள் மற்றும் விவரங்களுடன் மாற்றவும்."
+      "en": "A villa designed and built on the owner's land.",
+      "ta": "உரிமையாளரின் நிலத்தில் வடிவமைத்து கட்டிய வில்லா."
     },
     "description": {
-      "en": "This entry shows how a completed residential project will appear. Edit content/projects.json to add the project name, location, area, scope of work and gallery images.",
-      "ta": "முடிந்த குடியிருப்பு திட்டம் எவ்வாறு தோன்றும் என்பதை இது காட்டுகிறது. திட்ட பெயர், இடம், பரப்பளவு, பணி விவரம் மற்றும் படங்களைச் சேர்க்க content/projects.json ஐ திருத்தவும்."
+      "en": "Placeholder project built for a client. Replace with a real BK project, its photos and details.",
+      "ta": "வாடிக்கையாளருக்காக கட்டிய மாதிரி திட்டம். உண்மையான BK திட்டம், படங்கள், விவரங்களுடன் மாற்றவும்."
     },
     "facts": [],
     "cover": "/images/placeholders/residential-1.webp",
-    "gallery": ["/images/placeholders/residential-1.webp", "/images/placeholders/residential-2.webp", "/images/placeholders/interior-1.webp"]
+    "gallery": [
+      "/images/placeholders/residential-1.webp",
+      "/images/placeholders/residential-2.webp",
+      "/images/placeholders/interior-1.webp"
+    ]
+  },
+  {
+    "slug": "sample-bk-apartments",
+    "placeholder": true,
+    "type": "apartment",
+    "purpose": "sale",
+    "status": "ongoing",
+    "featured": true,
+    "title": {
+      "en": "Sample BK Apartments — For Sale",
+      "ta": "மாதிரி BK அடுக்குமாடி — விற்பனைக்கு"
+    },
+    "location": {
+      "en": "Coimbatore (placeholder)",
+      "ta": "கோயம்புத்தூர் (மாதிரி)"
+    },
+    "summary": {
+      "en": "Apartments built by BK and sold directly to buyers.",
+      "ta": "BK கட்டி நேரடியாக விற்கும் அடுக்குமாடி வீடுகள்."
+    },
+    "description": {
+      "en": "Placeholder BK development built for sale. Replace with the real project, its photos and details.",
+      "ta": "விற்பனைக்காக BK கட்டும் மாதிரி திட்டம். உண்மையான திட்டம், படங்கள், விவரங்களுடன் மாற்றவும்."
+    },
+    "facts": [],
+    "cover": "/images/placeholders/commercial-2.webp",
+    "gallery": [
+      "/images/placeholders/commercial-2.webp",
+      "/images/placeholders/interior-1.webp"
+    ]
+  },
+  {
+    "slug": "sample-house-for-client",
+    "placeholder": true,
+    "type": "house",
+    "purpose": "client",
+    "status": "ongoing",
+    "featured": true,
+    "title": {
+      "en": "Sample Independent House — Built for a Client",
+      "ta": "மாதிரி தனி வீடு — வாடிக்கையாளருக்காக"
+    },
+    "location": {
+      "en": "Coimbatore (placeholder)",
+      "ta": "கோயம்புத்தூர் (மாதிரி)"
+    },
+    "summary": {
+      "en": "An independent house under construction for a family.",
+      "ta": "ஒரு குடும்பத்திற்காக கட்டப்படும் தனி வீடு."
+    },
+    "description": {
+      "en": "Placeholder project built for a client. Replace with a real BK project, its photos and details.",
+      "ta": "வாடிக்கையாளருக்காக கட்டிய மாதிரி திட்டம். உண்மையான BK திட்டம், படங்கள், விவரங்களுடன் மாற்றவும்."
+    },
+    "facts": [],
+    "cover": "/images/placeholders/building-works-1.webp",
+    "gallery": [
+      "/images/placeholders/building-works-1.webp",
+      "/images/placeholders/residential-2.webp"
+    ]
+  },
+  {
+    "slug": "sample-bk-villas",
+    "placeholder": true,
+    "type": "villa",
+    "purpose": "sale",
+    "status": "completed",
+    "featured": false,
+    "title": {
+      "en": "Sample BK Villas — For Sale",
+      "ta": "மாதிரி BK வில்லாக்கள் — விற்பனைக்கு"
+    },
+    "location": {
+      "en": "Coimbatore (placeholder)",
+      "ta": "கோயம்புத்தூர் (மாதிரி)"
+    },
+    "summary": {
+      "en": "A villa community built and sold by BK.",
+      "ta": "BK கட்டி விற்கும் வில்லா குடியிருப்பு."
+    },
+    "description": {
+      "en": "Placeholder BK development built for sale. Replace with the real project, its photos and details.",
+      "ta": "விற்பனைக்காக BK கட்டும் மாதிரி திட்டம். உண்மையான திட்டம், படங்கள், விவரங்களுடன் மாற்றவும்."
+    },
+    "facts": [],
+    "cover": "/images/placeholders/residential-2.webp",
+    "gallery": [
+      "/images/placeholders/residential-2.webp",
+      "/images/placeholders/residential-1.webp"
+    ]
   },
   {
     "slug": "sample-commercial-complex",
     "placeholder": true,
-    "category": "commercial",
+    "type": "commercial",
+    "purpose": "client",
     "status": "completed",
-    "featured": true,
-    "title": { "en": "Sample Commercial Complex", "ta": "மாதிரி வணிக வளாகம்" },
-    "location": { "en": "Coimbatore (placeholder)", "ta": "கோயம்புத்தூர் (மாதிரி)" },
+    "featured": false,
+    "title": {
+      "en": "Sample Commercial Complex",
+      "ta": "மாதிரி வணிக வளாகம்"
+    },
+    "location": {
+      "en": "Coimbatore (placeholder)",
+      "ta": "கோயம்புத்தூர் (மாதிரி)"
+    },
     "summary": {
-      "en": "Placeholder project. Replace with a real commercial project.",
-      "ta": "மாதிரி திட்டம். உண்மையான வணிக திட்டத்துடன் மாற்றவும்."
+      "en": "A commercial building delivered for a business owner.",
+      "ta": "ஒரு வணிக உரிமையாளருக்காக கட்டிய வணிக கட்டிடம்."
     },
     "description": {
-      "en": "This entry shows how a commercial project will appear. Replace the text and images in content/projects.json.",
-      "ta": "வணிக திட்டம் எவ்வாறு தோன்றும் என்பதை இது காட்டுகிறது. content/projects.json இல் உரை மற்றும் படங்களை மாற்றவும்."
+      "en": "Placeholder project built for a client. Replace with a real BK project, its photos and details.",
+      "ta": "வாடிக்கையாளருக்காக கட்டிய மாதிரி திட்டம். உண்மையான BK திட்டம், படங்கள், விவரங்களுடன் மாற்றவும்."
     },
     "facts": [],
     "cover": "/images/placeholders/commercial-1.webp",
-    "gallery": ["/images/placeholders/commercial-1.webp", "/images/placeholders/commercial-2.webp"]
-  },
-  {
-    "slug": "sample-ongoing-residence",
-    "placeholder": true,
-    "category": "residential",
-    "status": "ongoing",
-    "featured": true,
-    "title": { "en": "Sample Ongoing Residence", "ta": "மாதிரி நடப்பு குடியிருப்பு" },
-    "location": { "en": "Coimbatore (placeholder)", "ta": "கோயம்புத்தூர் (மாதிரி)" },
-    "summary": {
-      "en": "Placeholder for a project under construction.",
-      "ta": "கட்டுமானத்தில் உள்ள திட்டத்திற்கான மாதிரி."
-    },
-    "description": {
-      "en": "Ongoing projects can show progress photos. Replace with real site images when available.",
-      "ta": "நடப்பு திட்டங்கள் முன்னேற்ற புகைப்படங்களைக் காட்டலாம். உண்மையான தள படங்கள் கிடைத்ததும் மாற்றவும்."
-    },
-    "facts": [],
-    "cover": "/images/placeholders/building-works-1.webp",
-    "gallery": ["/images/placeholders/building-works-1.webp", "/images/placeholders/residential-2.webp"]
-  },
-  {
-    "slug": "sample-ongoing-commercial",
-    "placeholder": true,
-    "category": "commercial",
-    "status": "ongoing",
-    "featured": false,
-    "title": { "en": "Sample Ongoing Commercial Building", "ta": "மாதிரி நடப்பு வணிக கட்டிடம்" },
-    "location": { "en": "Coimbatore (placeholder)", "ta": "கோயம்புத்தூர் (மாதிரி)" },
-    "summary": {
-      "en": "Placeholder for a commercial project under construction.",
-      "ta": "கட்டுமானத்தில் உள்ள வணிக திட்டத்திற்கான மாதிரி."
-    },
-    "description": {
-      "en": "Replace with a real ongoing commercial project.",
-      "ta": "உண்மையான நடப்பு வணிக திட்டத்துடன் மாற்றவும்."
-    },
-    "facts": [],
-    "cover": "/images/placeholders/commercial-2.webp",
-    "gallery": ["/images/placeholders/commercial-2.webp", "/images/placeholders/commercial-1.webp"]
+    "gallery": [
+      "/images/placeholders/commercial-1.webp",
+      "/images/placeholders/commercial-2.webp"
+    ]
   }
 ]

@@ -10,6 +10,7 @@ import PointButton from "@/components/ui/PointButton";
 import { getProject, projects } from "@/lib/content";
 import { getDictionary, href, isLocale, locales, tr } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
+import { coverMap, siteImages } from "@/lib/media/resolve";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -22,7 +23,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale, slug } = await params;
   const project = getProject(slug);
   if (!isLocale(locale) || !project) return {};
-  return pageMeta(locale, `/projects/${slug}`, tr(project.title, locale), tr(project.summary, locale), project.cover);
+  const [cover] = await siteImages(`project.${slug}`, project.gallery);
+  return pageMeta(locale, `/projects/${slug}`, tr(project.title, locale), tr(project.summary, locale), cover?.src ?? project.cover);
 }
 
 export default async function ProjectPage({ params }: { params: Params }) {
@@ -32,11 +34,16 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const t = getDictionary(locale);
   const p = t.projects;
   const title = tr(project.title, locale);
-  const related = projects.filter((x) => x.slug !== slug && x.category === project.category).slice(0, 2);
+  const related = projects.filter((x) => x.slug !== slug && x.type === project.type).slice(0, 2);
+  const [gallery, relatedCovers] = await Promise.all([
+    siteImages(`project.${slug}`, project.gallery),
+    coverMap("project", Object.fromEntries(related.map((r) => [r.slug, r.cover]))),
+  ]);
 
   const facts = [
     { label: p.location, value: tr(project.location, locale) },
-    { label: p.category, value: p[project.category] },
+    { label: p.type, value: p[project.type] },
+    { label: p.purpose, value: project.purpose === "sale" ? p.purposeSale : p.purposeClient },
     { label: p.status, value: p[project.status] },
     ...project.facts.map((f) => ({ label: tr(f.label, locale), value: tr(f.value, locale) })),
   ];
@@ -48,13 +55,15 @@ export default async function ProjectPage({ params }: { params: Params }) {
           <ArrowLeft className="h-4 w-4" aria-hidden="true" /> {t.common.back}
         </Link>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <span className="eyebrow">{p[project.category]}</span>
+          <span className="eyebrow">
+            {p[project.type]} · {p[project.purpose]}
+          </span>
           {project.placeholder && <PlaceholderBadge label={t.common.placeholder} />}
         </div>
         <RevealText as="h1" immediate text={title} className="display-xl mt-5 max-w-5xl text-balance" />
 
         <div className="mt-12">
-          <Gallery images={project.gallery} alt={title} labels={{ open: p.openGallery, close: p.closeGallery, prev: p.prev, next: p.next }} />
+          <Gallery images={gallery.map((g) => g.src)} alt={title} labels={{ open: p.openGallery, close: p.closeGallery, prev: p.prev, next: p.next }} />
         </div>
 
         <div className="mt-16 grid gap-14 lg:grid-cols-[1.5fr_1fr]">
@@ -72,7 +81,11 @@ export default async function ProjectPage({ params }: { params: Params }) {
               ))}
             </dl>
             <div className="mt-8">
-              <PointButton href={href(locale, `/contact?type=${project.category}&ref=project:${project.slug}`)}>{p.enquire}</PointButton>
+              <PointButton
+                href={href(locale, `/contact?type=${project.type}&intent=${project.purpose === "sale" ? "buy" : "build"}&ref=project:${project.slug}`)}
+              >
+                {project.purpose === "sale" ? p.enquireSale : p.enquire}
+              </PointButton>
             </div>
           </Reveal>
         </div>
@@ -90,8 +103,9 @@ export default async function ProjectPage({ params }: { params: Params }) {
                     href: href(locale, `/projects/${r.slug}`),
                     title: tr(r.title, locale),
                     location: tr(r.location, locale),
-                    image: r.cover,
-                    tags: [p[r.category], p[r.status]],
+                    image: relatedCovers[r.slug].src,
+                    blur: relatedCovers[r.slug].blur,
+                    tags: [p[r.type], p[r.purpose]],
                     placeholder: r.placeholder,
                     placeholderLabel: t.common.placeholder,
                   }}

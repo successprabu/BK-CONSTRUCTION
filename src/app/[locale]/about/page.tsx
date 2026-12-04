@@ -8,6 +8,7 @@ import PointButton from "@/components/ui/PointButton";
 import { company } from "@/lib/content";
 import { getDictionary, href, isLocale, tr } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
+import { siteImage } from "@/lib/media/resolve";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -30,7 +31,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
   return (
     <>
-      <PageHero eyebrow={company.name} title={a.title} intro={a.intro} />
+      <PageHero image={await bannerOf("about")} eyebrow={company.name} title={a.title} intro={a.intro} />
 
       <section className="py-24 md:py-32">
         <div className="container-bk grid gap-8 md:grid-cols-2">
@@ -86,4 +87,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
     </>
   );
+}
+
+async function bannerOf(key: string) {
+  const img = await siteImage(`banner.${key}`);
+  return img?.blur ? img : undefined;
 }

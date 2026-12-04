@@ -1,6 +1,6 @@
-import { PROJECT_TYPES, type EnquiryInput, type ProjectType } from "./types";
+import { INTENTS, PROJECT_TYPES, type EnquiryInput, type Intent, type ProjectType } from "./types";
 
-export type FieldError = "name" | "mobile" | "email" | "projectType" | "location" | "requirements";
+export type FieldError = "name" | "mobile" | "email" | "intent" | "projectType" | "location" | "requirements";
 export type ValidationResult =
   | { ok: true; data: EnquiryInput }
   | { ok: false; errors: FieldError[]; spam?: boolean };
@@ -42,8 +42,11 @@ export function validateEnquiry(body: Record<string, unknown>, now = Date.now())
   const email = clean(body.email, 120).toLowerCase();
   if (email && !EMAIL_RE.test(email)) errors.push("email");
 
+  const intent = (clean(body.intent, 20) || "other") as Intent;
+  if (!INTENTS.includes(intent)) errors.push("intent");
+
   const projectType = clean(body.projectType, 30) as ProjectType;
-  if (!PROJECT_TYPES.includes(projectType)) errors.push("projectType");
+  if (!(PROJECT_TYPES as readonly string[]).includes(projectType)) errors.push("projectType");
 
   const location = clean(body.location, 120);
   if (location.length < 2) errors.push("location");
@@ -60,6 +63,7 @@ export function validateEnquiry(body: Record<string, unknown>, now = Date.now())
       mobile: mobile!,
       email: email || undefined,
       projectType,
+      intent,
       location,
       budget: clean(body.budget, 60) || undefined,
       area: clean(body.area, 40) || undefined,

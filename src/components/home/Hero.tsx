@@ -13,6 +13,7 @@ import heroImage from "../../../public/images/placeholders/hero.webp";
  * Replace /images/placeholders/hero.webp with a real BK project photo (or an optimised <video>).
  */
 export function Hero({
+  image,
   tagline,
   subtitle,
   exploreHref,
@@ -20,6 +21,8 @@ export function Hero({
   consultHref,
   consultLabel,
 }: {
+  /** uploaded hero (from /admin/media); the placeholder is used when absent */
+  image?: { src: string; blur?: string; alt?: string };
   tagline: string;
   subtitle: string;
   exploreHref: string;
@@ -39,7 +42,11 @@ export function Hero({
   return (
     <section ref={ref} className="theme-dark relative flex min-h-[100svh] items-center overflow-hidden bg-[#12305a]">
       <motion.div className="absolute inset-0" style={{ y: imgY, scale: imgScale }}>
-        <Image src={heroImage} alt="" fill priority placeholder="blur" sizes="100vw" className="object-cover" />
+        {image?.blur ? (
+          <Image src={image.src} alt={image.alt ?? ""} fill priority placeholder="blur" blurDataURL={image.blur} sizes="100vw" className="object-cover" />
+        ) : (
+          <Image src={heroImage} alt="" fill priority placeholder="blur" sizes="100vw" className="object-cover" />
+        )}
       </motion.div>
       {/* legibility: overall dim + stronger on the left, then fade into the white page */}
       <div aria-hidden="true" className="absolute inset-0 bg-[#0a1f3d]/20" />
@@ -75,7 +82,7 @@ export function Hero({
           </PointButton>
         </motion.div>
       </motion.div>
-      <span className="badge-placeholder absolute right-5 top-[calc(var(--header-h)+1rem)] md:right-10">Placeholder photo · replace</span>
+      {!image?.blur && <span className="badge-placeholder absolute right-5 top-[calc(var(--header-h)+1rem)] md:right-10">Placeholder photo · replace</span>}
     </section>
   );
 }

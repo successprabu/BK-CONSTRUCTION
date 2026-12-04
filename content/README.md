@@ -6,15 +6,15 @@ Public website content, edited by hand and deployed with the site.
 |---|---|
 | `company.json` | name, tagline, phones, WhatsApp number, address, map query, social links, verified stats |
 | `services.json` | services shown on Home and Services |
-| `projects.json` | portfolio (category `residential` / `commercial`, status `completed` / `ongoing`) |
-| `properties.json` | real estate listings (type `residential` / `commercial` / `plot`) |
+| `projects.json` | portfolio: `type` apartment / house / villa / commercial, `purpose` client (built on the customer's land) or sale (built and sold by BK), `status` completed / ongoing |
+| `properties.json` | homes and property for sale: `type` apartment / house / villa / plot / commercial, `builtByBK` true for BK-built homes |
 | `chat.json` | **everything the website chat assistant says**: company facts (phones, city…), greeting, quick questions, FAQs with keywords and answers, buttons |
 | `testimonials.json` | verified customer testimonials only — the section is hidden while empty |
 | `i18n/en.json`, `i18n/ta.json` | interface text in English and Tamil |
 
 Every text field is `{ "en": "…", "ta": "…" }`. Entries with `"placeholder": true` are shown with a "Placeholder" badge — set it to `false` (or remove it) once real content and photos are in place.
 
-Images go in `public/images/…` and are referenced from the root, e.g. `/images/projects/villa-saravanampatti/1.jpg`.
+Photos are best uploaded in **/admin → Website images** (no redeploy needed). Images referenced here are the defaults until something is uploaded; they go in `public/images/…` and are referenced from the root, e.g. `/images/projects/villa-saravanampatti/1.jpg`.
 
 Customer enquiries are **not** stored here; see `docs/DEPLOYMENT.md`.
 

@@ -16,12 +16,15 @@ export type Service = {
   points: LocalizedList;
 };
 
-export type ProjectCategory = "residential" | "commercial";
+export type BuildingType = "apartment" | "house" | "villa" | "commercial";
+/** client = built for a client on their land; sale = built by BK and sold by BK */
+export type ProjectPurpose = "client" | "sale";
 export type ProjectStatus = "completed" | "ongoing";
 export type Project = {
   slug: string;
   placeholder?: boolean;
-  category: ProjectCategory;
+  type: BuildingType;
+  purpose: ProjectPurpose;
   status: ProjectStatus;
   featured?: boolean;
   title: LocalizedText;
@@ -33,11 +36,13 @@ export type Project = {
   gallery: string[];
 };
 
-export type PropertyType = "residential" | "commercial" | "plot";
+export type PropertyType = "apartment" | "house" | "villa" | "plot" | "commercial";
 export type Property = {
   slug: string;
   placeholder?: boolean;
   type: PropertyType;
+  /** a home BK built and is selling */
+  builtByBK?: boolean;
   title: LocalizedText;
   location: LocalizedText;
   price: LocalizedText;
