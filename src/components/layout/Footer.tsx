@@ -86,7 +86,9 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
             © {new Date().getFullYear()} {company.name}. {t.common.rights}
           </p>
           <p>
-            {t.common.softwareBy} <span className="font-bold text-fg">My Success Technologies</span>
+            {t.common.softwareBy} <a href="https://mysuccessai.in/" target="_blank" rel="noopener" className="link-underline font-bold text-fg hover:text-accent">
+              My Success Technologies
+            </a>
             <span aria-hidden="true"> · </span>
             <a href="tel:+918050386769" className="link-underline text-accent hover:text-fg">
               +91 80503 86769
