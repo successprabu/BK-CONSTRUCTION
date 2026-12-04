@@ -20,11 +20,14 @@ const json = (path, body, init = {}) =>
 
 // --- public pages ---
 const root = await get("/", { headers: { "accept-language": "en-IN,en;q=0.9" } });
-ok("/ redirects to /en (relative, proxy-safe)", root.status === 307 && root.headers.get("location") === "/en", `${root.status} ${root.headers.get("location")}`);
+const loc = (r) => { try { const u = new URL(r.headers.get("location"), BASE); return u.pathname + u.search; } catch { return null; } };
+ok("/ redirects to /en", root.status === 307 && loc(root) === "/en", `${root.status} ${root.headers.get("location")}`);
 const deep = await get("/projects?x=1");
-ok("/projects keeps path and query on redirect", deep.headers.get("location") === "/en/projects?x=1", `${deep.headers.get("location")}`);
+ok("/projects keeps path and query on redirect", loc(deep) === "/en/projects?x=1", `${deep.headers.get("location")}`);
+const proxied = await get("/contact", { headers: { host: "127.0.0.1:3100", "x-forwarded-host": "www.bkconstruction.example", "x-forwarded-proto": "https" } });
+ok("redirect uses the public host behind a proxy", proxied.headers.get("location") === "https://www.bkconstruction.example/en/contact", `${proxied.headers.get("location")}`);
 const rootTa = await get("/", { headers: { "accept-language": "ta-IN,ta;q=0.9" } });
-ok("/ redirects Tamil browsers to /ta", rootTa.headers.get("location")?.endsWith("/ta"), `${rootTa.headers.get("location")}`);
+ok("/ redirects Tamil browsers to /ta", new URL(rootTa.headers.get("location") || "/", BASE).pathname === "/ta", `${rootTa.headers.get("location")}`);
 
 const pages = ["", "/about", "/services", "/projects", "/projects/sample-residential-villa", "/real-estate", "/real-estate/sample-plot", "/contact"];
 for (const locale of ["en", "ta"]) {
