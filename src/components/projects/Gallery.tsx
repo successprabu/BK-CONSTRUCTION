@@ -13,7 +13,8 @@ import "swiper/css/navigation";
 type Labels = { open: string; close: string; prev: string; next: string };
 
 /** Project / property gallery: Swiper carousel + full-screen lightbox. */
-export function Gallery({ images, alt, labels }: { images: string[]; alt: string; labels: Labels }) {
+export function Gallery({ images, alt, alts, labels }: { images: string[]; alt: string; alts?: (string | undefined)[]; labels: Labels }) {
+  const altFor = (i: number) => alts?.[i] || `${alt} — ${i + 1}`;
   const [index, setIndex] = useState(0);
   const [full, setFull] = useState(false);
   const main = useRef<SwiperType | null>(null);
@@ -55,7 +56,7 @@ export function Gallery({ images, alt, labels }: { images: string[]; alt: string
           {images.map((src, i) => (
             <SwiperSlide key={src + i}>
               <div className="relative aspect-[16/10]">
-                <Image src={src} alt={`${alt} — ${i + 1}`} fill sizes="(min-width: 1280px) 1200px, 100vw" priority={i === 0} className="object-cover" />
+                <Image src={src} alt={altFor(i)} fill sizes="(min-width: 1280px) 1200px, 100vw" priority={i === 0} className="object-cover" />
               </div>
             </SwiperSlide>
           ))}
@@ -122,7 +123,7 @@ export function Gallery({ images, alt, labels }: { images: string[]; alt: string
                 {images.map((src, i) => (
                   <SwiperSlide key={src + i}>
                     <div className="relative h-full w-full">
-                      <Image src={src} alt={`${alt} — ${i + 1}`} fill sizes="100vw" className="object-contain" />
+                      <Image src={src} alt={altFor(i)} fill sizes="100vw" className="object-contain" />
                     </div>
                   </SwiperSlide>
                 ))}

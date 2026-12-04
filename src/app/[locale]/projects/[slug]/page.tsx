@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
         <RevealText as="h1" immediate text={title} className="display-xl mt-5 max-w-5xl text-balance" />
 
         <div className="mt-12">
-          <Gallery images={gallery.map((g) => g.src)} alt={title} labels={{ open: p.openGallery, close: p.closeGallery, prev: p.prev, next: p.next }} />
+          <Gallery images={gallery.map((g) => g.src)} alts={gallery.map((g) => g.alt)} alt={title} labels={{ open: p.openGallery, close: p.closeGallery, prev: p.prev, next: p.next }} />
         </div>
 
         <div className="mt-16 grid gap-14 lg:grid-cols-[1.5fr_1fr]">
