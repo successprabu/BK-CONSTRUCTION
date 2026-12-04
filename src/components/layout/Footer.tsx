@@ -81,9 +81,18 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
           </div>
         </div>
 
-        <p className="mt-16 text-sm text-subtle">
-          © {new Date().getFullYear()} {company.name}. {t.common.rights}
-        </p>
+        <div className="mt-16 flex flex-col gap-3 border-t hairline pt-8 text-sm text-subtle md:flex-row md:items-center md:justify-between">
+          <p>
+            © {new Date().getFullYear()} {company.name}. {t.common.rights}
+          </p>
+          <p>
+            {t.common.softwareBy} <span className="font-bold text-fg">My Success Technologies</span>
+            <span aria-hidden="true"> · </span>
+            <a href="tel:+918050386769" className="link-underline text-accent hover:text-fg">
+              +91 80503 86769
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );
