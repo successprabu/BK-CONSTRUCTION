@@ -20,8 +20,16 @@ export function rateLimit(key: string, limit: number, windowMs: number): { ok: b
   return { ok: true, retryAfter: 0 };
 }
 
+/**
+ * The client address as seen by the nearest proxy. The right-most X-Forwarded-For entry is the one
+ * appended by our own front end (Azure / Next.js server); left-most entries can be forged by the client.
+ */
 export function clientIp(headers: Headers): string {
   const fwd = headers.get("x-forwarded-for");
-  if (fwd) return fwd.split(",")[0].trim().replace(/:\d+$/, "");
-  return headers.get("x-real-ip") || headers.get("x-client-ip") || "unknown";
+  if (fwd) {
+    const last = fwd.split(",").map((s) => s.trim()).filter(Boolean).pop() ?? "";
+    // strip a port from IPv4 "1.2.3.4:5678" (Azure adds one) but keep IPv6 intact
+    return /^\d+\.\d+\.\d+\.\d+:\d+$/.test(last) ? last.replace(/:\d+$/, "") : last || "unknown";
+  }
+  return headers.get("x-real-ip") || "unknown";
 }

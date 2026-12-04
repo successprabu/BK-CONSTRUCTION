@@ -13,6 +13,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       NEXT_TELEMETRY_DISABLED: "1"
       NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://www.example.com' }}
@@ -34,18 +36,40 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Assemble standalone package
+      - name: Assemble standalone server
         run: |
           cp -r public .next/standalone/public
           cp -r .next/static .next/standalone/.next/static
-          cd .next/standalone && zip -qr ../../release.zip .
 
-      - name: Upload lockfile (commit it once to speed up later builds)
-        if: hashFiles('package-lock.json') == ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: package-lock
-          path: package-lock.json
+      - name: Smoke test (production server, pages, enquiries, admin)
+        env:
+          ADMIN_USERNAME: ci-admin
+          ADMIN_PASSWORD: ci-smoke-password-123
+          ENQUIRY_DATA_DIR: ${{ runner.temp }}/bk-data
+          PORT: "3100"
+          HOSTNAME: 127.0.0.1
+          NODE_ENV: production
+        run: |
+          export ADMIN_PASSWORD_HASH="$(node scripts/hash-password.mjs "$ADMIN_PASSWORD")"
+          export SESSION_SECRET="$(node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))")"
+          node .next/standalone/server.js > "$RUNNER_TEMP/server.log" 2>&1 &
+          for i in $(seq 1 40); do curl -s -o /dev/null http://127.0.0.1:3100/en && break; sleep 1; done
+          if ! BASE_URL=http://127.0.0.1:3100 node scripts/smoke-test.mjs; then
+            tail -n 40 "$RUNNER_TEMP/server.log" | while IFS= read -r line; do echo "::warning title=server log::$line"; done
+            exit 1
+          fi
+
+      - name: Publish preview bundle (temporary; commit message contains [preview])
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[preview]')
+        run: |
+          cd .next/standalone
+          git init -q -b ci-preview
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "preview build ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-preview
+
+      - name: Package release
+        run: cd .next/standalone && zip -qr ../../release.zip .
 
       - uses: actions/upload-artifact@v4
         with:
