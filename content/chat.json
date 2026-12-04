@@ -1,0 +1,650 @@
+{
+  "_readme": "Chat assistant knowledge. Edit this one file to change what the website chat says. Text fields are { en, ta }. Answers can use {name}, {phone1}, {phone2}, {city}, {address}, {email}, {hours} from the 'company' block below. Each FAQ is matched by its keywords (any language, lower case, words or short phrases). Actions: link (href = site path without language, e.g. /projects), call (phone1|phone2), whatsapp, callback (opens the call-me-back form). Optional 'weight' (e.g. 2) makes an FAQ win when a question also mentions other topics — used for cost and timeline. Only put verified information here.",
+  "company": {
+    "name": {
+      "en": "BK Construction and Real Estate",
+      "ta": "BK கட்டுமானம் மற்றும் ரியல் எஸ்டேட்"
+    },
+    "phone1": "+91 87786 54725",
+    "phone2": "+91 95007 60949",
+    "whatsapp": "918778654725",
+    "city": {
+      "en": "Coimbatore",
+      "ta": "கோயம்புத்தூர்"
+    },
+    "address": {
+      "en": "Coimbatore, Tamil Nadu, India",
+      "ta": "கோயம்புத்தூர், தமிழ்நாடு, இந்தியா"
+    },
+    "email": "",
+    "hours": {
+      "en": "",
+      "ta": ""
+    }
+  },
+  "bot": {
+    "title": {
+      "en": "BK Assistant",
+      "ta": "BK உதவியாளர்"
+    },
+    "subtitle": {
+      "en": "Usually replies instantly",
+      "ta": "உடனடியாக பதிலளிக்கும்"
+    },
+    "launcher": {
+      "en": "Chat with us",
+      "ta": "எங்களுடன் பேசுங்கள்"
+    },
+    "greeting": {
+      "en": "Vanakkam! 👋 I'm the BK Assistant. Ask me about our construction services, projects, properties or how to reach us.",
+      "ta": "வணக்கம்! 👋 நான் BK உதவியாளர். எங்கள் கட்டுமான சேவைகள், திட்டங்கள், சொத்துகள் அல்லது எங்களைத் தொடர்பு கொள்வது பற்றி கேளுங்கள்."
+    },
+    "quickTitle": {
+      "en": "Popular questions",
+      "ta": "பொதுவான கேள்விகள்"
+    },
+    "placeholder": {
+      "en": "Type your question…",
+      "ta": "உங்கள் கேள்வியை எழுதுங்கள்…"
+    },
+    "send": {
+      "en": "Send",
+      "ta": "அனுப்பு"
+    },
+    "fallback": {
+      "en": "Sorry, I don't have that information yet. Our team can help you directly — call us, message on WhatsApp, or leave your number and we'll call you back.",
+      "ta": "மன்னிக்கவும், அந்தத் தகவல் இப்போது என்னிடம் இல்லை. எங்கள் குழு நேரடியாக உதவும் — அழைக்கவும், வாட்ஸ்அப் செய்யவும், அல்லது உங்கள் எண்ணைக் கொடுங்கள், நாங்கள் அழைக்கிறோம்."
+    },
+    "restart": {
+      "en": "Start over",
+      "ta": "மீண்டும் தொடங்கு"
+    },
+    "close": {
+      "en": "Close chat",
+      "ta": "அரட்டையை மூடு"
+    },
+    "callbackTitle": {
+      "en": "Request a call back",
+      "ta": "திரும்ப அழைக்க கோருங்கள்"
+    },
+    "callbackName": {
+      "en": "Your name",
+      "ta": "உங்கள் பெயர்"
+    },
+    "callbackMobile": {
+      "en": "Mobile number",
+      "ta": "கைபேசி எண்"
+    },
+    "callbackLocation": {
+      "en": "Project location (area)",
+      "ta": "திட்ட இடம் (பகுதி)"
+    },
+    "callbackSubmit": {
+      "en": "Call me back",
+      "ta": "என்னை அழையுங்கள்"
+    },
+    "callbackThanks": {
+      "en": "Thank you, {customer}! Your request {id} is with our team. We'll call you on {mobile} soon.",
+      "ta": "நன்றி, {customer}! உங்கள் கோரிக்கை {id} எங்கள் குழுவிடம் உள்ளது. விரைவில் {mobile} எண்ணில் அழைப்போம்."
+    },
+    "callbackError": {
+      "en": "Please enter your name, a valid 10-digit mobile number and your area.",
+      "ta": "உங்கள் பெயர், சரியான 10 இலக்க கைபேசி எண் மற்றும் பகுதியை உள்ளிடவும்."
+    },
+    "callbackFailed": {
+      "en": "Sorry, that didn't go through. Please call {phone1} or try again.",
+      "ta": "மன்னிக்கவும், அனுப்ப முடியவில்லை. {phone1} எண்ணை அழைக்கவும் அல்லது மீண்டும் முயற்சிக்கவும்."
+    }
+  },
+  "quickReplies": [
+    "services",
+    "free-consultation",
+    "projects",
+    "real-estate",
+    "contact",
+    "callback"
+  ],
+  "faqs": [
+    {
+      "id": "services",
+      "question": {
+        "en": "What services do you offer?",
+        "ta": "நீங்கள் என்ன சேவைகள் வழங்குகிறீர்கள்?"
+      },
+      "keywords": [
+        "service",
+        "services",
+        "offer",
+        "provide",
+        "what do you do",
+        "work",
+        "சேவை",
+        "சேவைகள்",
+        "என்ன செய்கிறீர்கள்"
+      ],
+      "answer": {
+        "en": "We offer four services in and around {city}:\n• Residential construction — independent houses and villas\n• Commercial construction — shops, offices and mixed-use buildings\n• Building works — extensions, additional floors, renovation\n• Real estate — buying and selling homes, commercial spaces and plots",
+        "ta": "{city} மற்றும் சுற்றுப்புறங்களில் நான்கு சேவைகள்:\n• குடியிருப்பு கட்டுமானம் — தனி வீடுகள், வில்லாக்கள்\n• வணிக கட்டுமானம் — கடைகள், அலுவலகங்கள், பல்நோக்கு கட்டிடங்கள்\n• கட்டிட பணிகள் — விரிவாக்கம், கூடுதல் தளங்கள், புதுப்பித்தல்\n• ரியல் எஸ்டேட் — வீடுகள், வணிக இடங்கள், மனைகள் வாங்க/விற்க"
+      },
+      "actions": [
+        {
+          "type": "link",
+          "href": "/services",
+          "label": {
+            "en": "View services",
+            "ta": "சேவைகளைப் பார்க்க"
+          }
+        }
+      ]
+    },
+    {
+      "id": "residential",
+      "question": {
+        "en": "Do you build houses and villas?",
+        "ta": "வீடுகள், வில்லாக்கள் கட்டுகிறீர்களா?"
+      },
+      "keywords": [
+        "house",
+        "home",
+        "villa",
+        "residential",
+        "build my house",
+        "duplex",
+        "g+1",
+        "independent house",
+        "வீடு",
+        "வில்லா",
+        "குடியிருப்பு",
+        "வீடு கட்ட"
+      ],
+      "answer": {
+        "en": "Yes. We build independent houses and villas planned around how your family lives — plan and elevation coordination, structure, masonry and finishing, with quality checks at each stage and regular site updates.",
+        "ta": "ஆம். உங்கள் குடும்பத்தின் வாழ்க்கை முறைக்கு ஏற்ப தனி வீடுகள், வில்லாக்கள் கட்டுகிறோம் — வரைபடம், முகப்பு, கட்டமைப்பு, கொத்து வேலை, முடித்தல்; ஒவ்வொரு கட்டத்திலும் தர சோதனை மற்றும் தள புதுப்பிப்புகள்."
+      },
+      "actions": [
+        {
+          "type": "callback",
+          "label": {
+            "en": "Discuss my house",
+            "ta": "என் வீடு பற்றி பேச"
+          }
+        },
+        {
+          "type": "link",
+          "href": "/services#residential-construction",
+          "label": {
+            "en": "Learn more",
+            "ta": "மேலும் அறிய"
+          }
+        }
+      ]
+    },
+    {
+      "id": "commercial",
+      "question": {
+        "en": "Do you take commercial projects?",
+        "ta": "வணிக திட்டங்கள் எடுக்கிறீர்களா?"
+      },
+      "keywords": [
+        "commercial",
+        "shop",
+        "office",
+        "complex",
+        "showroom",
+        "building for business",
+        "வணிக",
+        "கடை",
+        "அலுவலகம்",
+        "வளாகம்"
+      ],
+      "answer": {
+        "en": "Yes. We build shops, offices and mixed-use buildings, with attention to schedule, compliance and long-term maintenance, and hand over with documentation.",
+        "ta": "ஆம். கடைகள், அலுவலகங்கள், பல்நோக்கு கட்டிடங்கள் — கால அட்டவணை, விதிமுறைகள், நீண்டகால பராமரிப்பில் கவனத்துடன் கட்டி, ஆவணங்களுடன் ஒப்படைக்கிறோம்."
+      },
+      "actions": [
+        {
+          "type": "link",
+          "href": "/services#commercial-construction",
+          "label": {
+            "en": "Learn more",
+            "ta": "மேலும் அறிய"
+          }
+        }
+      ]
+    },
+    {
+      "id": "building-works",
+      "question": {
+        "en": "Do you do renovation or add floors?",
+        "ta": "புதுப்பித்தல் அல்லது கூடுதல் தளம் செய்கிறீர்களா?"
+      },
+      "keywords": [
+        "renovation",
+        "renovate",
+        "extension",
+        "extra floor",
+        "additional floor",
+        "first floor",
+        "repair",
+        "remodel",
+        "modify",
+        "புதுப்பித்தல்",
+        "கூடுதல் தளம்",
+        "விரிவாக்கம்",
+        "பழுது",
+        "புதுப்பிக்க"
+      ],
+      "answer": {
+        "en": "Yes. Our building works team handles additional floors and extensions, renovation and remodelling, and repair and strengthening works.",
+        "ta": "ஆம். கூடுதல் தளங்கள், விரிவாக்கம், புதுப்பித்தல், மறுவடிவமைப்பு, பழுது நீக்கம் மற்றும் வலுப்படுத்தல் பணிகளை எங்கள் குழு செய்கிறது."
+      },
+      "actions": [
+        {
+          "type": "callback",
+          "label": {
+            "en": "Request a site visit call",
+            "ta": "தள ஆய்வுக்கு அழைக்க"
+          }
+        }
+      ]
+    },
+    {
+      "id": "real-estate",
+      "question": {
+        "en": "Do you sell plots and properties?",
+        "ta": "மனைகள், சொத்துகள் விற்கிறீர்களா?"
+      },
+      "keywords": [
+        "real estate",
+        "plot",
+        "plots",
+        "land",
+        "property",
+        "properties",
+        "buy",
+        "sell",
+        "flat",
+        "site",
+        "மனை",
+        "நிலம்",
+        "சொத்து",
+        "வாங்க",
+        "விற்க",
+        "ரியல் எஸ்டேட்"
+      ],
+      "answer": {
+        "en": "Yes. We help you buy and sell residential properties, commercial spaces, and land and plots in and around {city}. Current listings are on our Real Estate page.",
+        "ta": "ஆம். {city} மற்றும் சுற்றுப்புறங்களில் குடியிருப்பு சொத்துகள், வணிக இடங்கள், நிலம் மற்றும் மனைகளை வாங்க, விற்க உதவுகிறோம். தற்போதைய பட்டியல்கள் ரியல் எஸ்டேட் பக்கத்தில்."
+      },
+      "actions": [
+        {
+          "type": "link",
+          "href": "/real-estate",
+          "label": {
+            "en": "See properties",
+            "ta": "சொத்துகளைப் பார்க்க"
+          }
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "question": {
+        "en": "Can I see your projects?",
+        "ta": "உங்கள் திட்டங்களைப் பார்க்கலாமா?"
+      },
+      "keywords": [
+        "project",
+        "projects",
+        "portfolio",
+        "previous work",
+        "completed",
+        "ongoing",
+        "gallery",
+        "photos",
+        "திட்டம்",
+        "திட்டங்கள்",
+        "படங்கள்"
+      ],
+      "answer": {
+        "en": "Our Projects page shows residential and commercial work, completed and ongoing, with photo galleries.",
+        "ta": "எங்கள் திட்டங்கள் பக்கத்தில் முடிந்த மற்றும் நடப்பு குடியிருப்பு, வணிக பணிகள் படங்களுடன் உள்ளன."
+      },
+      "actions": [
+        {
+          "type": "link",
+          "href": "/projects",
+          "label": {
+            "en": "View projects",
+            "ta": "திட்டங்களைப் பார்க்க"
+          }
+        }
+      ]
+    },
+    {
+      "id": "free-consultation",
+      "question": {
+        "en": "How do I get a free consultation?",
+        "ta": "இலவச ஆலோசனை எப்படி பெறுவது?"
+      },
+      "keywords": [
+        "consultation",
+        "consult",
+        "meet",
+        "meeting",
+        "discuss",
+        "advice",
+        "start",
+        "ஆலோசனை",
+        "சந்திக்க",
+        "பேச"
+      ],
+      "answer": {
+        "en": "Easy — leave your number here and we'll call you, or call {phone1} directly. Tell us about your plot, your home or your business and we'll discuss the next steps.",
+        "ta": "எளிது — உங்கள் எண்ணை இங்கே கொடுங்கள், நாங்கள் அழைப்போம், அல்லது நேரடியாக {phone1} எண்ணை அழைக்கவும். உங்கள் மனை, வீடு அல்லது வணிகம் பற்றி சொல்லுங்கள்."
+      },
+      "actions": [
+        {
+          "type": "callback",
+          "label": {
+            "en": "Call me back",
+            "ta": "என்னை அழையுங்கள்"
+          }
+        },
+        {
+          "type": "call",
+          "phone": "phone1",
+          "label": {
+            "en": "Call now",
+            "ta": "இப்போது அழைக்க"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "question": {
+        "en": "How much does construction cost?",
+        "ta": "கட்டுமான செலவு எவ்வளவு?"
+      },
+      "keywords": [
+        "cost",
+        "price",
+        "rate",
+        "per sqft",
+        "per square feet",
+        "budget",
+        "estimate",
+        "quotation",
+        "quote",
+        "how much",
+        "charges",
+        "செலவு",
+        "விலை",
+        "மதிப்பீடு",
+        "பட்ஜெட்",
+        "எவ்வளவு"
+      ],
+      "answer": {
+        "en": "Cost depends on the size, design, materials and site. Share your plot location, approximate area and requirements, and we'll give you a clear estimate before any work begins.",
+        "ta": "செலவு அளவு, வடிவமைப்பு, பொருட்கள் மற்றும் இடத்தைப் பொறுத்தது. உங்கள் மனை இடம், தோராயமான பரப்பளவு, தேவைகளைச் சொல்லுங்கள் — பணி தொடங்கும் முன் தெளிவான மதிப்பீடு தருவோம்."
+      },
+      "actions": [
+        {
+          "type": "callback",
+          "label": {
+            "en": "Get an estimate",
+            "ta": "மதிப்பீடு பெற"
+          }
+        },
+        {
+          "type": "link",
+          "href": "/contact",
+          "label": {
+            "en": "Send details",
+            "ta": "விவரங்களை அனுப்ப"
+          }
+        }
+      ],
+      "weight": 2
+    },
+    {
+      "id": "timeline",
+      "question": {
+        "en": "How long does it take to build?",
+        "ta": "கட்டி முடிக்க எவ்வளவு காலம் ஆகும்?"
+      },
+      "keywords": [
+        "how long",
+        "time",
+        "timeline",
+        "duration",
+        "months",
+        "complete",
+        "finish",
+        "காலம்",
+        "நேரம்",
+        "மாதம்",
+        "முடிக்க"
+      ],
+      "answer": {
+        "en": "It depends on the size and scope of the project. We agree the plan, estimate and schedule with you before work begins, and keep you updated at every stage.",
+        "ta": "திட்டத்தின் அளவு மற்றும் வேலையைப் பொறுத்தது. பணி தொடங்கும் முன் வரைபடம், மதிப்பீடு, கால அட்டவணையை உங்களுடன் ஒப்புக்கொண்டு, ஒவ்வொரு கட்டத்திலும் தகவல் தருகிறோம்."
+      },
+      "actions": [
+        {
+          "type": "callback",
+          "label": {
+            "en": "Discuss my project",
+            "ta": "என் திட்டம் பற்றி பேச"
+          }
+        }
+      ],
+      "weight": 2
+    },
+    {
+      "id": "process",
+      "question": {
+        "en": "How does your process work?",
+        "ta": "உங்கள் செயல்முறை எப்படி?"
+      },
+      "keywords": [
+        "process",
+        "steps",
+        "how do you work",
+        "procedure",
+        "stages",
+        "செயல்முறை",
+        "படிகள்",
+        "நிலைகள்"
+      ],
+      "answer": {
+        "en": "Five steps:\n1. Consultation — your needs, site and budget\n2. Planning & design — plans, elevations and estimate agreed\n3. Construction — stages with quality checks and updates\n4. Finishing — interiors, fixtures and detailing\n5. Handover — walkthrough, documents and support",
+        "ta": "ஐந்து படிகள்:\n1. ஆலோசனை — உங்கள் தேவைகள், இடம், பட்ஜெட்\n2. திட்டமிடல் & வடிவமைப்பு — வரைபடம், முகப்பு, மதிப்பீடு\n3. கட்டுமானம் — தர சோதனைகள், தகவல்களுடன்\n4. முடித்தல் — உள் அலங்காரம், பொருத்துதல்கள்\n5. ஒப்படைப்பு — ஆய்வு, ஆவணங்கள், ஆதரவு"
+      },
+      "actions": []
+    },
+    {
+      "id": "quality",
+      "question": {
+        "en": "How do you ensure quality and safety?",
+        "ta": "தரம், பாதுகாப்பை எப்படி உறுதி செய்கிறீர்கள்?"
+      },
+      "keywords": [
+        "quality",
+        "safety",
+        "safe",
+        "materials",
+        "guarantee",
+        "warranty",
+        "standard",
+        "தரம்",
+        "பாதுகாப்பு",
+        "பொருட்கள்"
+      ],
+      "answer": {
+        "en": "Materials and workmanship are checked at each stage as the building rises, not only at the end, and our sites follow safe working practices for workers, neighbours and visitors.",
+        "ta": "கட்டிடம் உயரும் ஒவ்வொரு கட்டத்திலும் பொருட்களும் வேலைத்திறனும் சோதிக்கப்படுகின்றன; தொழிலாளர்கள், அண்டை வீட்டார், பார்வையாளர்களுக்கு பாதுகாப்பான பணி முறைகள்."
+      },
+      "actions": []
+    },
+    {
+      "id": "location",
+      "question": {
+        "en": "Where are you located?",
+        "ta": "நீங்கள் எங்கே உள்ளீர்கள்?"
+      },
+      "keywords": [
+        "where",
+        "location",
+        "address",
+        "office",
+        "area",
+        "located",
+        "map",
+        "near",
+        "coimbatore",
+        "கோவை",
+        "இடம்",
+        "முகவரி",
+        "எங்கே",
+        "கோயம்புத்தூர்"
+      ],
+      "answer": {
+        "en": "We're based in {address} and work in and around {city}.",
+        "ta": "நாங்கள் {address} இல் உள்ளோம்; {city} மற்றும் சுற்றுப்புறங்களில் பணியாற்றுகிறோம்."
+      },
+      "actions": [
+        {
+          "type": "link",
+          "href": "/contact",
+          "label": {
+            "en": "Open map",
+            "ta": "வரைபடம்"
+          }
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "question": {
+        "en": "How can I contact you?",
+        "ta": "உங்களை எப்படி தொடர்பு கொள்வது?"
+      },
+      "keywords": [
+        "contact",
+        "phone",
+        "number",
+        "call",
+        "mobile",
+        "whatsapp",
+        "email",
+        "reach",
+        "talk",
+        "தொடர்பு",
+        "தொலைபேசி",
+        "எண்",
+        "அழைக்க",
+        "வாட்ஸ்அப்"
+      ],
+      "answer": {
+        "en": "Call {phone1} or {phone2}, message us on WhatsApp, or leave your number here and we'll call you back.",
+        "ta": "{phone1} அல்லது {phone2} எண்ணை அழைக்கவும், வாட்ஸ்அப் செய்யவும், அல்லது உங்கள் எண்ணைக் கொடுங்கள் — நாங்கள் அழைக்கிறோம்."
+      },
+      "actions": [
+        {
+          "type": "call",
+          "phone": "phone1",
+          "label": {
+            "en": "Call",
+            "ta": "அழைக்க"
+          }
+        },
+        {
+          "type": "whatsapp",
+          "label": {
+            "en": "WhatsApp",
+            "ta": "வாட்ஸ்அப்"
+          }
+        },
+        {
+          "type": "callback",
+          "label": {
+            "en": "Call me back",
+            "ta": "என்னை அழையுங்கள்"
+          }
+        }
+      ]
+    },
+    {
+      "id": "callback",
+      "question": {
+        "en": "Request a call back",
+        "ta": "திரும்ப அழைக்கக் கோருங்கள்"
+      },
+      "keywords": [
+        "call back",
+        "callback",
+        "call me",
+        "ring me",
+        "திரும்ப அழை",
+        "என்னை அழை"
+      ],
+      "answer": {
+        "en": "Sure — share your details and our team will call you.",
+        "ta": "நிச்சயமாக — உங்கள் விவரங்களைக் கொடுங்கள், எங்கள் குழு அழைக்கும்."
+      },
+      "actions": [
+        {
+          "type": "callback",
+          "label": {
+            "en": "Open form",
+            "ta": "படிவத்தைத் திற"
+          }
+        }
+      ],
+      "openCallback": true
+    },
+    {
+      "id": "greeting",
+      "question": {
+        "en": "Hello",
+        "ta": "வணக்கம்"
+      },
+      "keywords": [
+        "hi",
+        "hello",
+        "hey",
+        "vanakkam",
+        "good morning",
+        "good evening",
+        "வணக்கம்",
+        "ஹலோ"
+      ],
+      "answer": {
+        "en": "Hello! How can I help you today? You can ask about our services, projects, properties, costs or how to reach us.",
+        "ta": "வணக்கம்! இன்று எப்படி உதவலாம்? சேவைகள், திட்டங்கள், சொத்துகள், செலவு அல்லது தொடர்பு பற்றி கேளுங்கள்."
+      },
+      "actions": []
+    },
+    {
+      "id": "thanks",
+      "question": {
+        "en": "Thank you",
+        "ta": "நன்றி"
+      },
+      "keywords": [
+        "thanks",
+        "thank you",
+        "thank",
+        "ok thanks",
+        "நன்றி"
+      ],
+      "answer": {
+        "en": "You're welcome! If you need anything else, I'm right here. 🙏",
+        "ta": "மகிழ்ச்சி! வேறு ஏதாவது தேவைப்பட்டால் கேளுங்கள். 🙏"
+      },
+      "actions": []
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { IntroLoader } from "@/components/layout/IntroLoader";
+import { ChatWidget } from "@/components/chat/ChatWidget";
 import { company } from "@/lib/content";
 import { getDictionary, href, isLocale, locales, otherLocale, tr } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
@@ -94,6 +95,7 @@ export default async function LocaleLayout({
         <main id="main">{children}</main>
         <Footer locale={locale} t={t} />
         <WhatsAppFloat label={t.common.whatsappLabel} message={`${tr(company.cta, locale)} — ${company.name}`} />
+        <ChatWidget locale={locale} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd(locale)).replace(/</g, "\\u003c") }}

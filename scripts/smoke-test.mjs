@@ -36,7 +36,8 @@ for (const locale of ["en", "ta"]) {
     const html = await res.text();
     const hasLang = html.includes(`<html lang="${locale}"`);
     const hasCta = html.includes("bk-btn");
-    ok(`GET /${locale}${p}`, res.status === 200 && hasLang && hasCta, `${res.status}, lang=${hasLang}, PointButton=${hasCta}, ${Math.round(html.length / 1024)} KB`);
+    const hasChat = html.includes(locale === "ta" ? "எங்களுடன் பேசுங்கள்" : "Chat with us");
+    ok(`GET /${locale}${p}`, res.status === 200 && hasLang && hasCta && hasChat, `${res.status}, lang=${hasLang}, PointButton=${hasCta}, chat=${hasChat}, ${Math.round(html.length / 1024)} KB`);
   }
 }
 const notFound = await get("/en/projects/does-not-exist");

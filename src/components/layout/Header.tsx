@@ -38,14 +38,10 @@ export function Header({
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
 
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setScrolled(y > 40);
-    setHidden(!open && y > 400 && y > prev);
-  });
+  // The header always stays visible; it only switches from transparent to solid after a little scroll.
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 40));
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -60,14 +56,12 @@ export function Header({
 
   return (
     <>
-      <motion.header
+      <header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-500 ${
           overHero
             ? "theme-dark border-b border-transparent bg-transparent"
             : "border-b border-line bg-white/95 shadow-[0_6px_24px_-16px_rgb(16_24_40/.35)] backdrop-blur-md"
         }`}
-        animate={{ y: hidden && !reduce ? "-100%" : "0%" }}
-        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="container-bk grid h-[var(--header-h)] grid-cols-[auto_1fr_auto] items-center gap-6">
           <Link href={`/${locale}`} className="relative z-10 min-w-0" aria-label="BK Real Estate & Construction — home">
@@ -114,7 +108,7 @@ export function Header({
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
         {open && (
