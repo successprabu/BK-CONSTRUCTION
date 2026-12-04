@@ -57,6 +57,7 @@ body {
   }
   .eyebrow::before { content: ""; width: 2.5rem; height: 1px; background: currentColor; }
 
+  .display-xl, .display-lg, .display-md, .font-display { font-variant-numeric: lining-nums; }
   .display-xl { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.8rem, 7.2vw, 6.6rem); line-height: .98; letter-spacing: -.01em; }
   .display-lg { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1.05; }
   .display-md { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.6rem, 2.6vw, 2.4rem); line-height: 1.15; }

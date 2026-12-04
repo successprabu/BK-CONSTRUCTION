@@ -1,6 +1,14 @@
 export const PROJECT_TYPES = ["residential", "commercial", "building-works", "real-estate", "other"] as const;
 export type ProjectType = (typeof PROJECT_TYPES)[number];
 
+export const PROJECT_TYPE_LABELS: Record<ProjectType, string> = {
+  residential: "Residential construction",
+  commercial: "Commercial construction",
+  "building-works": "Building works / renovation",
+  "real-estate": "Buy or sell property",
+  other: "Other",
+};
+
 export const STATUSES = ["new", "contacted", "in-progress", "closed"] as const;
 export type EnquiryStatus = (typeof STATUSES)[number];
 
