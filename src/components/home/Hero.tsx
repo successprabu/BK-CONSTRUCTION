@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import PointButton from "../ui/PointButton";
 import { RevealText } from "../ui/Reveal";
+import heroImage from "../../../public/images/placeholders/hero.webp";
 
 /**
  * Cinematic photographic hero: dusk architecture photo, dark-left overlay for legibility,
@@ -38,7 +39,7 @@ export function Hero({
   return (
     <section ref={ref} className="theme-dark relative flex min-h-[100svh] items-center overflow-hidden bg-[#12305a]">
       <motion.div className="absolute inset-0" style={{ y: imgY, scale: imgScale }}>
-        <Image src="/images/placeholders/hero.webp" alt="" fill priority sizes="100vw" className="object-cover" />
+        <Image src={heroImage} alt="" fill priority placeholder="blur" sizes="100vw" className="object-cover" />
       </motion.div>
       {/* legibility: overall dim + stronger on the left, then fade into the white page */}
       <div aria-hidden="true" className="absolute inset-0 bg-[#0a1f3d]/20" />

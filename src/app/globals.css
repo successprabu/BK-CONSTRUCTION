@@ -142,17 +142,16 @@ body {
 .swiper { --swiper-navigation-color: var(--color-brand); --swiper-navigation-size: 28px; }
 
 /* ---------- Page transitions (see components/layout/PageTransitions.tsx) ----------
-   The old page crossfades into the new one with a slight lift; the header and floating
-   buttons are captured separately so they stay steady instead of fading. */
+   The old page stays fully visible underneath while the new page fades in on top with a slight
+   lift, so brightness never dips (no flash). Header and floating buttons are captured separately
+   so they stay steady. */
+::view-transition-image-pair(root) { isolation: auto; }
 ::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.45s;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-}
-::view-transition-old(root) { animation-name: bk-page-out; }
-::view-transition-new(root) { animation-name: bk-page-in; }
-@keyframes bk-page-out { to { opacity: 0; transform: translateY(-8px); } }
-@keyframes bk-page-in { from { opacity: 0; transform: translateY(12px); } }
+::view-transition-new(root) { mix-blend-mode: normal; animation-duration: 0.5s; }
+::view-transition-old(root) { animation-name: bk-page-hold; animation-timing-function: linear; }
+::view-transition-new(root) { animation-name: bk-page-in; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes bk-page-hold { from { opacity: 1; } to { opacity: 1; } }
+@keyframes bk-page-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 .site-header { view-transition-name: site-header; }
 .float-whatsapp { view-transition-name: float-whatsapp; }
