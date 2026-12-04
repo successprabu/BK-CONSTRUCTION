@@ -1,0 +1,90 @@
+import Link from "next/link";
+import { MapPin, Phone } from "lucide-react";
+import { company } from "@/lib/content";
+import { href, tr, type Dictionary, type Locale } from "@/lib/i18n";
+import { telHref, whatsappHref } from "@/lib/site";
+import { Logo } from "./Logo";
+import PointButton from "../ui/PointButton";
+import { WhatsAppIcon } from "../ui/WhatsAppIcon";
+
+export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
+  const links: [string, string][] = [
+    ["/", t.nav.home],
+    ["/about", t.nav.about],
+    ["/services", t.nav.services],
+    ["/projects", t.nav.projects],
+    ["/real-estate", t.nav.realEstate],
+    ["/contact", t.nav.contact],
+  ];
+  const social = Object.entries(company.social).filter(([, url]) => url);
+  return (
+    <footer className="relative overflow-hidden border-t hairline bg-ink">
+      <div aria-hidden="true" className="blueprint pointer-events-none absolute inset-0 opacity-50" />
+      <div className="container-bk relative py-20">
+        <div className="flex flex-col items-start justify-between gap-10 border-b hairline pb-14 md:flex-row md:items-end">
+          <p className="display-lg max-w-2xl text-balance">{tr(company.cta, locale)}</p>
+          <PointButton href={href(locale, "/contact")} variant="outline" size="lg">
+            {t.hero.consult}
+          </PointButton>
+        </div>
+
+        <div className="grid gap-12 pt-14 md:grid-cols-[1.4fr_1fr_1.2fr]">
+          <div>
+            <Logo />
+            <p className="mt-6 max-w-sm text-stone/70">{t.common.footerAbout}</p>
+          </div>
+          <nav aria-label="Footer">
+            <h2 className="text-xs uppercase tracking-[0.28em] text-gold">{t.common.quickLinks}</h2>
+            <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-1">
+              {links.map(([path, label]) => (
+                <li key={path}>
+                  <Link href={href(locale, path)} className="link-underline text-ivory/80 hover:text-ivory">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div>
+            <h2 className="text-xs uppercase tracking-[0.28em] text-gold">{t.common.reachUs}</h2>
+            <ul className="mt-5 space-y-3 text-ivory/80">
+              {company.phones.map((p) => (
+                <li key={p}>
+                  <a href={telHref(p)} className="flex items-center gap-3 hover:text-gold">
+                    <Phone className="h-4 w-4 text-gold" aria-hidden="true" /> {p}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-gold">
+                  <WhatsAppIcon className="h-4 w-4 text-gold" /> WhatsApp
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <MapPin className="h-4 w-4 text-gold" aria-hidden="true" /> {tr(company.address, locale)}
+              </li>
+            </ul>
+            {social.length > 0 && (
+              <div className="mt-6">
+                <h2 className="text-xs uppercase tracking-[0.28em] text-gold">{t.common.followUs}</h2>
+                <ul className="mt-3 flex gap-4">
+                  {social.map(([name, url]) => (
+                    <li key={name}>
+                      <a href={url} target="_blank" rel="noopener noreferrer" className="capitalize text-ivory/80 hover:text-gold">
+                        {name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <p className="mt-16 text-sm text-mist">
+          © {new Date().getFullYear()} {company.name}. {t.common.rights}
+        </p>
+      </div>
+    </footer>
+  );
+}

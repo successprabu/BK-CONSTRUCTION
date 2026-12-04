@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "sample-residential-property",
+    "placeholder": true,
+    "type": "residential",
+    "title": { "en": "Sample Residential Property", "ta": "மாதிரி குடியிருப்பு சொத்து" },
+    "location": { "en": "Coimbatore (placeholder)", "ta": "கோயம்புத்தூர் (மாதிரி)" },
+    "price": { "en": "Price on request", "ta": "விலைக்கு தொடர்பு கொள்ளவும்" },
+    "summary": {
+      "en": "Placeholder listing. Replace with a real property, its size, price and photos.",
+      "ta": "மாதிரி பட்டியல். உண்மையான சொத்து, அளவு, விலை மற்றும் புகைப்படங்களுடன் மாற்றவும்."
+    },
+    "facts": [],
+    "cover": "/images/placeholders/residential-2.webp",
+    "gallery": ["/images/placeholders/residential-2.webp", "/images/placeholders/interior-1.webp"]
+  },
+  {
+    "slug": "sample-commercial-property",
+    "placeholder": true,
+    "type": "commercial",
+    "title": { "en": "Sample Commercial Space", "ta": "மாதிரி வணிக இடம்" },
+    "location": { "en": "Coimbatore (placeholder)", "ta": "கோயம்புத்தூர் (மாதிரி)" },
+    "price": { "en": "Price on request", "ta": "விலைக்கு தொடர்பு கொள்ளவும்" },
+    "summary": {
+      "en": "Placeholder listing for a shop or office space.",
+      "ta": "கடை அல்லது அலுவலக இடத்திற்கான மாதிரி பட்டியல்."
+    },
+    "facts": [],
+    "cover": "/images/placeholders/commercial-1.webp",
+    "gallery": ["/images/placeholders/commercial-1.webp"]
+  },
+  {
+    "slug": "sample-plot",
+    "placeholder": true,
+    "type": "plot",
+    "title": { "en": "Sample Residential Plot", "ta": "மாதிரி குடியிருப்பு மனை" },
+    "location": { "en": "Coimbatore (placeholder)", "ta": "கோயம்புத்தூர் (மாதிரி)" },
+    "price": { "en": "Price on request", "ta": "விலைக்கு தொடர்பு கொள்ளவும்" },
+    "summary": {
+      "en": "Placeholder land and plot listing.",
+      "ta": "நிலம் மற்றும் மனைக்கான மாதிரி பட்டியல்."
+    },
+    "facts": [],
+    "cover": "/images/placeholders/plot-1.webp",
+    "gallery": ["/images/placeholders/plot-1.webp"]
+  }
+]

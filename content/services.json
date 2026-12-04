@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "residential-construction",
+    "icon": "Home",
+    "image": "/images/placeholders/residential-1.webp",
+    "title": { "en": "Residential Construction", "ta": "குடியிருப்பு கட்டுமானம்" },
+    "summary": {
+      "en": "Independent houses and villas planned around how your family lives, built with clear stages and regular site updates.",
+      "ta": "உங்கள் குடும்பத்தின் வாழ்க்கை முறைக்கு ஏற்ப திட்டமிடப்பட்ட தனி வீடுகள் மற்றும் வில்லாக்கள், தெளிவான கட்டங்கள் மற்றும் வழக்கமான தள புதுப்பிப்புகளுடன்."
+    },
+    "points": {
+      "en": ["Plan and elevation coordination", "Structure, masonry and finishing", "Material and quality checks at each stage"],
+      "ta": ["வரைபடம் மற்றும் முகப்பு ஒருங்கிணைப்பு", "கட்டமைப்பு, கொத்து வேலை மற்றும் முடித்தல்", "ஒவ்வொரு கட்டத்திலும் பொருள் மற்றும் தர சோதனை"]
+    }
+  },
+  {
+    "slug": "commercial-construction",
+    "icon": "Building2",
+    "image": "/images/placeholders/commercial-1.webp",
+    "title": { "en": "Commercial Construction", "ta": "வணிக கட்டுமானம்" },
+    "summary": {
+      "en": "Shops, offices and mixed-use buildings delivered with attention to schedule, compliance and long-term maintenance.",
+      "ta": "கடைகள், அலுவலகங்கள் மற்றும் பல்நோக்கு கட்டிடங்கள் — கால அட்டவணை, விதிமுறைகள் மற்றும் நீண்டகால பராமரிப்பில் கவனத்துடன்."
+    },
+    "points": {
+      "en": ["Commercial layouts and frontage", "Coordinated services and utilities", "Handover documentation"],
+      "ta": ["வணிக அமைப்பு மற்றும் முகப்பு", "ஒருங்கிணைந்த சேவைகள் மற்றும் வசதிகள்", "ஒப்படைப்பு ஆவணங்கள்"]
+    }
+  },
+  {
+    "slug": "building-works",
+    "icon": "HardHat",
+    "image": "/images/placeholders/building-works-1.webp",
+    "title": { "en": "Building Works", "ta": "கட்டிட பணிகள்" },
+    "summary": {
+      "en": "Extensions, additional floors, renovation and structural works carried out by an experienced site team.",
+      "ta": "விரிவாக்கம், கூடுதல் தளங்கள், புதுப்பித்தல் மற்றும் கட்டமைப்பு பணிகள் — அனுபவமிக்க தள குழுவால்."
+    },
+    "points": {
+      "en": ["Additional floors and extensions", "Renovation and remodelling", "Repair and strengthening works"],
+      "ta": ["கூடுதல் தளங்கள் மற்றும் விரிவாக்கம்", "புதுப்பித்தல் மற்றும் மறுவடிவமைப்பு", "பழுது நீக்கம் மற்றும் வலுப்படுத்தல்"]
+    }
+  },
+  {
+    "slug": "real-estate-services",
+    "icon": "KeyRound",
+    "image": "/images/placeholders/plot-1.webp",
+    "title": { "en": "Real Estate Services", "ta": "ரியல் எஸ்டேட் சேவைகள்" },
+    "summary": {
+      "en": "Help buying and selling homes, commercial spaces and plots in and around Coimbatore.",
+      "ta": "கோயம்புத்தூர் மற்றும் சுற்றுப்புறங்களில் வீடுகள், வணிக இடங்கள் மற்றும் மனைகளை வாங்க, விற்க உதவி."
+    },
+    "points": {
+      "en": ["Residential properties", "Commercial properties", "Land and plots"],
+      "ta": ["குடியிருப்பு சொத்துகள்", "வணிக சொத்துகள்", "நிலம் மற்றும் மனைகள்"]
+    }
+  }
+]

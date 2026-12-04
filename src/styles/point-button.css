@@ -1,0 +1,107 @@
+/*
+ * BK Construction — "point" button hover
+ * Motion cloned from entrar.in (tutoring page "Ask Demo" / "Ask for a demo" buttons):
+ *   on hover a small dot grows into a circle at the left edge and an arrow appears inside it.
+ *   dot: width/height/left/transform transition 0.2s ease-out (both directions)
+ *   arrow: opacity 0 → 1, no transition (snaps on/off)
+ * Colours re-mapped to the BK palette (black / gold / ivory / charcoal).
+ * Import once, e.g. in src/app/globals.css:  @import "../styles/point-button.css";
+ */
+
+.bk-btn {
+  --bk-btn-bg: var(--color-gold, #c9a24d);
+  --bk-btn-fg: var(--color-black, #0b0b0b);
+  --bk-btn-dot: var(--color-black, #0b0b0b);
+  --bk-btn-arrow: var(--color-gold, #c9a24d);
+
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  height: 56px;
+  padding: 0 30px 0 55px;
+  border: none;
+  border-radius: 90px;
+  background-color: var(--bk-btn-bg);
+  color: var(--bk-btn-fg);
+  white-space: nowrap;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s, opacity 0.4s;
+}
+
+.bk-btn__label {
+  align-self: center;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* the dot that grows into the circle */
+.bk-btn__dot {
+  position: absolute;
+  top: 50%;
+  left: 32px;
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: var(--bk-btn-dot);
+  transform: translateY(-50%);
+  transition: width 0.2s ease-out, height 0.2s ease-out, transform 0.2s ease-out, left 0.2s ease-out;
+}
+
+/* the arrow centred inside the dot */
+.bk-btn__arrow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 27px;
+  height: 16px;
+  color: var(--bk-btn-arrow);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+.bk-btn__arrow svg { display: block; width: 100%; height: 100%; }
+
+@media (hover: hover) and (pointer: fine) {
+  .bk-btn:hover .bk-btn__dot { left: 7px; width: 39px; height: 40px; }
+  .bk-btn:hover .bk-btn__arrow { opacity: 1; }
+  .bk-btn--lg:hover .bk-btn__dot { left: 8px; width: 49px; height: 49px; }
+}
+/* keyboard users get the same state (addition, not in the reference) */
+.bk-btn:focus-visible { outline: 2px solid var(--color-gold, #c9a24d); outline-offset: 3px; }
+.bk-btn:focus-visible .bk-btn__dot { left: 7px; width: 39px; height: 40px; }
+.bk-btn--lg:focus-visible .bk-btn__dot { left: 8px; width: 49px; height: 49px; }
+.bk-btn:focus-visible .bk-btn__arrow { opacity: 1; }
+
+/* sizes */
+.bk-btn--lg { height: 65px; padding: 0 48px 0 67px; }
+.bk-btn--lg .bk-btn__label { font-size: 22px; }
+
+/* variants */
+.bk-btn--outline {            /* on dark sections */
+  --bk-btn-bg: transparent;
+  --bk-btn-fg: var(--color-gold, #c9a24d);
+  --bk-btn-dot: var(--color-gold, #c9a24d);
+  --bk-btn-arrow: var(--color-black, #0b0b0b);
+  border: 1px solid var(--color-gold, #c9a24d);
+}
+.bk-btn--outline-light {      /* on photos / hero */
+  --bk-btn-bg: transparent;
+  --bk-btn-fg: var(--color-ivory, #f6f1e7);
+  --bk-btn-dot: var(--color-ivory, #f6f1e7);
+  --bk-btn-arrow: var(--color-charcoal, #1c1c1c);
+  border: 1px solid var(--color-ivory, #f6f1e7);
+}
+
+@media (max-width: 767px) {
+  .bk-btn, .bk-btn--lg { height: 40px; padding: 0 28px 0 35px; }
+  .bk-btn__label, .bk-btn--lg .bk-btn__label { font-size: 16px; }
+  .bk-btn__dot { left: 15px; width: 8px; height: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-btn, .bk-btn__dot { transition: none; }
+}

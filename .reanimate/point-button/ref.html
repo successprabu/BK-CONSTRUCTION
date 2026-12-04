@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><title>reference: entrar.in point buttons (CSS copied verbatim from style.css)</title>
+<style>
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff}
+.stage{width:520px;height:120px;position:relative;display:flex;align-items:center;padding-left:40px;box-sizing:border-box}
+.stage.dark{background:#fff}
+a{text-decoration:none}
+/* --- copied from entrar.in/entrar_new_website/css/style.css (desktop ≥1200px) --- */
+.btn-primary{border:none;border-radius:90px;cursor:pointer;display:inline-flex;height:56px;justify-content:center;position:relative;text-align:center;transition:background-color .3s,opacity .4s;white-space:nowrap;padding:0 30px 0 55px;background-color:rgb(0,60,151)}
+.btn__text{align-self:center;font-size:18px;font-weight:500;color:#fff;text-decoration:none}
+.btn--light .btn__text{color:#fff}
+.btn--light .btn--point__c{background-color:#fff}
+.btn--point__c{border-radius:50%;display:block;height:11px;left:32px;position:absolute;top:50%;transform:translateY(-50%);transition:width .2s ease-out,height .2s ease-out,transform .2s ease-out,left .2s ease-out;width:11px}
+.btn--point__a{display:block;height:16px;left:50%;opacity:0;position:absolute;top:50%;transform:translate(-50%,-50%);width:27px}
+.btn--point__a svg{display:block;height:100%;width:100%}
+@media (hover:hover) and (pointer:fine){.btn--point:hover .btn--point__c{height:40px;left:7px;width:39px}.btn--point:hover .btn--point__a{opacity:1}}
+.btn--border{border-radius:90px;cursor:pointer;display:inline-flex;height:65px;justify-content:center;position:relative;text-align:center;transition:background-color .3s,opacity .4s;white-space:nowrap;padding:0 48px 0 67px;background-color:#fff;border:1px solid rgb(0,60,151)}
+.btn--border .btn--border-point__c{background-color:rgb(0,60,151)}
+.btn--border-point__c{border-radius:50%;display:block;height:11px;left:32px;position:absolute;top:50%;transform:translateY(-50%);transition:width .2s ease-out,height .2s ease-out,transform .2s ease-out,left .2s ease-out;width:11px}
+.btn--border-point__a{display:block;height:16px;left:50%;opacity:0;position:absolute;top:50%;transform:translate(-50%,-50%);width:27px}
+.btn--border-point__a svg{display:block;height:100%;width:100%}
+.btn__border-text{align-self:center;font-size:22px;font-weight:500;text-decoration:none}
+.btn--border .btn__border-text{color:rgb(0,60,151)}
+@media (hover:hover) and (pointer:fine){.btn--border:hover .btn--border-point__c{height:49px;left:8px;width:49px}.btn--border:hover .btn--border-point__a{opacity:1}}
+</style></head><body>
+<div class="stage" id="s1"><a id="b1" href="#" class="btn-primary btn--light btn--point"><span class="btn--point__c" data-dot><span class="btn--point__a" data-arrow><svg width="23" height="19" viewBox="0 0 23 19" fill="none"><path d="M1 9.5H22M22 9.5L14.32 1M22 9.5L14.32 18" stroke="#003C97" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="btn__text">Ask Demo</span></a></div>
+<div class="stage dark" id="s2"><a id="b2" href="#" class="btn--border"><span class="btn--border-point__c" data-dot><span class="btn--border-point__a" data-arrow><svg width="23" height="19" viewBox="0 0 23 19" fill="none"><path d="M1 9.5H22M22 9.5L14.32 1M22 9.5L14.32 18" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="btn__border-text">Interested? Ask for a demo</span></a></div>
+</body></html>

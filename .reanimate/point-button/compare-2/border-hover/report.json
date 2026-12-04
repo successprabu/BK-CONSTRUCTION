@@ -1,0 +1,376 @@
+{
+  "fps": 60,
+  "size": [
+    520,
+    120
+  ],
+  "offset": -5,
+  "threshold": 0.05,
+  "motionThreshold": 0.08,
+  "pixelThreshold": 0.1,
+  "setupWarnings": [],
+  "frames": 37,
+  "compared": 32,
+  "meanMismatch": 1,
+  "maxMismatch": 1,
+  "worstFrames": [
+    {
+      "i": 5,
+      "t": 0.083,
+      "cloneIndex": 0,
+      "mismatch": 1
+    },
+    {
+      "i": 6,
+      "t": 0.1,
+      "cloneIndex": 1,
+      "mismatch": 1
+    },
+    {
+      "i": 7,
+      "t": 0.117,
+      "cloneIndex": 2,
+      "mismatch": 1
+    },
+    {
+      "i": 8,
+      "t": 0.133,
+      "cloneIndex": 3,
+      "mismatch": 1
+    },
+    {
+      "i": 9,
+      "t": 0.15,
+      "cloneIndex": 4,
+      "mismatch": 1
+    }
+  ],
+  "motion": {
+    "reference": {
+      "first": 7,
+      "last": 18,
+      "peak": 14,
+      "durationS": 0.2
+    },
+    "clone": {
+      "first": 7,
+      "last": 18,
+      "peak": 14,
+      "durationS": 0.2
+    },
+    "timingError": {
+      "startS": 0,
+      "endS": 0,
+      "peakS": 0,
+      "durationS": 0
+    }
+  },
+  "activity": {
+    "reference": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.0005,
+      0.0024,
+      0.004,
+      0.0045,
+      0.006,
+      0.0038,
+      0.0053,
+      0.0054,
+      0.0061,
+      0.0048,
+      0.0028,
+      0.0058,
+      0.0029,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "clone": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.0005,
+      0.0023,
+      0.0038,
+      0.0043,
+      0.0057,
+      0.0036,
+      0.0052,
+      0.0052,
+      0.0058,
+      0.0044,
+      0.0025,
+      0.0053,
+      0.0024,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "pass": {
+    "pixels": false,
+    "timing": true
+  },
+  "frameDetails": [
+    {
+      "i": 0,
+      "t": 0,
+      "cloneIndex": null,
+      "mismatch": null
+    },
+    {
+      "i": 1,
+      "t": 0.017,
+      "cloneIndex": null,
+      "mismatch": null
+    },
+    {
+      "i": 2,
+      "t": 0.033,
+      "cloneIndex": null,
+      "mismatch": null
+    },
+    {
+      "i": 3,
+      "t": 0.05,
+      "cloneIndex": null,
+      "mismatch": null
+    },
+    {
+      "i": 4,
+      "t": 0.067,
+      "cloneIndex": null,
+      "mismatch": null
+    },
+    {
+      "i": 5,
+      "t": 0.083,
+      "cloneIndex": 0,
+      "mismatch": 1
+    },
+    {
+      "i": 6,
+      "t": 0.1,
+      "cloneIndex": 1,
+      "mismatch": 1
+    },
+    {
+      "i": 7,
+      "t": 0.117,
+      "cloneIndex": 2,
+      "mismatch": 1
+    },
+    {
+      "i": 8,
+      "t": 0.133,
+      "cloneIndex": 3,
+      "mismatch": 1
+    },
+    {
+      "i": 9,
+      "t": 0.15,
+      "cloneIndex": 4,
+      "mismatch": 1
+    },
+    {
+      "i": 10,
+      "t": 0.167,
+      "cloneIndex": 5,
+      "mismatch": 1
+    },
+    {
+      "i": 11,
+      "t": 0.183,
+      "cloneIndex": 6,
+      "mismatch": 1
+    },
+    {
+      "i": 12,
+      "t": 0.2,
+      "cloneIndex": 7,
+      "mismatch": 1
+    },
+    {
+      "i": 13,
+      "t": 0.217,
+      "cloneIndex": 8,
+      "mismatch": 1
+    },
+    {
+      "i": 14,
+      "t": 0.233,
+      "cloneIndex": 9,
+      "mismatch": 1
+    },
+    {
+      "i": 15,
+      "t": 0.25,
+      "cloneIndex": 10,
+      "mismatch": 1
+    },
+    {
+      "i": 16,
+      "t": 0.267,
+      "cloneIndex": 11,
+      "mismatch": 1
+    },
+    {
+      "i": 17,
+      "t": 0.283,
+      "cloneIndex": 12,
+      "mismatch": 1
+    },
+    {
+      "i": 18,
+      "t": 0.3,
+      "cloneIndex": 13,
+      "mismatch": 1
+    },
+    {
+      "i": 19,
+      "t": 0.317,
+      "cloneIndex": 14,
+      "mismatch": 1
+    },
+    {
+      "i": 20,
+      "t": 0.333,
+      "cloneIndex": 15,
+      "mismatch": 1
+    },
+    {
+      "i": 21,
+      "t": 0.35,
+      "cloneIndex": 16,
+      "mismatch": 1
+    },
+    {
+      "i": 22,
+      "t": 0.367,
+      "cloneIndex": 17,
+      "mismatch": 1
+    },
+    {
+      "i": 23,
+      "t": 0.383,
+      "cloneIndex": 18,
+      "mismatch": 1
+    },
+    {
+      "i": 24,
+      "t": 0.4,
+      "cloneIndex": 19,
+      "mismatch": 1
+    },
+    {
+      "i": 25,
+      "t": 0.417,
+      "cloneIndex": 20,
+      "mismatch": 1
+    },
+    {
+      "i": 26,
+      "t": 0.433,
+      "cloneIndex": 21,
+      "mismatch": 1
+    },
+    {
+      "i": 27,
+      "t": 0.45,
+      "cloneIndex": 22,
+      "mismatch": 1
+    },
+    {
+      "i": 28,
+      "t": 0.467,
+      "cloneIndex": 23,
+      "mismatch": 1
+    },
+    {
+      "i": 29,
+      "t": 0.483,
+      "cloneIndex": 24,
+      "mismatch": 1
+    },
+    {
+      "i": 30,
+      "t": 0.5,
+      "cloneIndex": 25,
+      "mismatch": 1
+    },
+    {
+      "i": 31,
+      "t": 0.517,
+      "cloneIndex": 26,
+      "mismatch": 1
+    },
+    {
+      "i": 32,
+      "t": 0.533,
+      "cloneIndex": 27,
+      "mismatch": 1
+    },
+    {
+      "i": 33,
+      "t": 0.55,
+      "cloneIndex": 28,
+      "mismatch": 1
+    },
+    {
+      "i": 34,
+      "t": 0.567,
+      "cloneIndex": 29,
+      "mismatch": 1
+    },
+    {
+      "i": 35,
+      "t": 0.583,
+      "cloneIndex": 30,
+      "mismatch": 1
+    },
+    {
+      "i": 36,
+      "t": 0.6,
+      "cloneIndex": 31,
+      "mismatch": 1
+    }
+  ]
+}

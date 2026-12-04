@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "sample-residential-villa",
+    "placeholder": true,
+    "category": "residential",
+    "status": "completed",
+    "featured": true,
+    "title": { "en": "Sample Residential Villa", "ta": "மாதிரி குடியிருப்பு வில்லா" },
+    "location": { "en": "Coimbatore (placeholder)", "ta": "கோயம்புத்தூர் (மாதிரி)" },
+    "summary": {
+      "en": "Placeholder project. Replace with a real BK Construction project, its photos and details.",
+      "ta": "மாதிரி திட்டம். உண்மையான BK கட்டுமான திட்டம், புகைப்படங்கள் மற்றும் விவரங்களுடன் மாற்றவும்."
+    },
+    "description": {
+      "en": "This entry shows how a completed residential project will appear. Edit content/projects.json to add the project name, location, area, scope of work and gallery images.",
+      "ta": "முடிந்த குடியிருப்பு திட்டம் எவ்வாறு தோன்றும் என்பதை இது காட்டுகிறது. திட்ட பெயர், இடம், பரப்பளவு, பணி விவரம் மற்றும் படங்களைச் சேர்க்க content/projects.json ஐ திருத்தவும்."
+    },
+    "facts": [],
+    "cover": "/images/placeholders/residential-1.webp",
+    "gallery": ["/images/placeholders/residential-1.webp", "/images/placeholders/residential-2.webp", "/images/placeholders/interior-1.webp"]
+  },
+  {
+    "slug": "sample-commercial-complex",
+    "placeholder": true,
+    "category": "commercial",
+    "status": "completed",
+    "featured": true,
+    "title": { "en": "Sample Commercial Complex", "ta": "மாதிரி வணிக வளாகம்" },
+    "location": { "en": "Coimbatore (placeholder)", "ta": "கோயம்புத்தூர் (மாதிரி)" },
+    "summary": {
+      "en": "Placeholder project. Replace with a real commercial project.",
+      "ta": "மாதிரி திட்டம். உண்மையான வணிக திட்டத்துடன் மாற்றவும்."
+    },
+    "description": {
+      "en": "This entry shows how a commercial project will appear. Replace the text and images in content/projects.json.",
+      "ta": "வணிக திட்டம் எவ்வாறு தோன்றும் என்பதை இது காட்டுகிறது. content/projects.json இல் உரை மற்றும் படங்களை மாற்றவும்."
+    },
+    "facts": [],
+    "cover": "/images/placeholders/commercial-1.webp",
+    "gallery": ["/images/placeholders/commercial-1.webp", "/images/placeholders/commercial-2.webp"]
+  },
+  {
+    "slug": "sample-ongoing-residence",
+    "placeholder": true,
+    "category": "residential",
+    "status": "ongoing",
+    "featured": true,
+    "title": { "en": "Sample Ongoing Residence", "ta": "மாதிரி நடப்பு குடியிருப்பு" },
+    "location": { "en": "Coimbatore (placeholder)", "ta": "கோயம்புத்தூர் (மாதிரி)" },
+    "summary": {
+      "en": "Placeholder for a project under construction.",
+      "ta": "கட்டுமானத்தில் உள்ள திட்டத்திற்கான மாதிரி."
+    },
+    "description": {
+      "en": "Ongoing projects can show progress photos. Replace with real site images when available.",
+      "ta": "நடப்பு திட்டங்கள் முன்னேற்ற புகைப்படங்களைக் காட்டலாம். உண்மையான தள படங்கள் கிடைத்ததும் மாற்றவும்."
+    },
+    "facts": [],
+    "cover": "/images/placeholders/building-works-1.webp",
+    "gallery": ["/images/placeholders/building-works-1.webp", "/images/placeholders/residential-2.webp"]
+  },
+  {
+    "slug": "sample-ongoing-commercial",
+    "placeholder": true,
+    "category": "commercial",
+    "status": "ongoing",
+    "featured": false,
+    "title": { "en": "Sample Ongoing Commercial Building", "ta": "மாதிரி நடப்பு வணிக கட்டிடம்" },
+    "location": { "en": "Coimbatore (placeholder)", "ta": "கோயம்புத்தூர் (மாதிரி)" },
+    "summary": {
+      "en": "Placeholder for a commercial project under construction.",
+      "ta": "கட்டுமானத்தில் உள்ள வணிக திட்டத்திற்கான மாதிரி."
+    },
+    "description": {
+      "en": "Replace with a real ongoing commercial project.",
+      "ta": "உண்மையான நடப்பு வணிக திட்டத்துடன் மாற்றவும்."
+    },
+    "facts": [],
+    "cover": "/images/placeholders/commercial-2.webp",
+    "gallery": ["/images/placeholders/commercial-2.webp", "/images/placeholders/commercial-1.webp"]
+  }
+]
