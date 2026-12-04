@@ -2,8 +2,8 @@
 @import "../styles/point-button.css";
 
 /* ---------- BK design system ----------
-   Light, cinematic theme: dark photographic hero that fades into white sections,
-   bold serif headlines, mustard-gold buttons. Dark "islands" (hero, page banners,
+   Light, cinematic theme: navy-tinted photographic hero that fades into white sections,
+   bold serif headlines, mustard-gold buttons. Navy "islands" (hero, page banners,
    project cards, menu, footer) use the .theme-dark class.
 
    Semantic colours (theme-aware, set below for light and dark):
@@ -16,12 +16,12 @@
   --color-brand: #d6a839;
   --color-brand-deep: #a77d05; /* logo gold */
   --color-page: #ffffff;
-  --color-alt: #f6f5f1;
-  --color-raised: #f1efe9;
-  --color-fg: #16191e;
-  --color-muted: #4a5059;
-  --color-subtle: #6e747d;
-  --color-line: #e3e0d8;
+  --color-alt: #f2f6fb;
+  --color-raised: #eaf0f8;
+  --color-fg: #0f2340;
+  --color-muted: #3e4f68;
+  --color-subtle: #64748b;
+  --color-line: #dde5f0;
   --color-accent: #8f6b06;
   --color-danger: #b42318;
 
@@ -36,12 +36,12 @@
 
 .theme-dark {
   color-scheme: dark;
-  --color-page: #0f1216;
-  --color-alt: #151a20;
-  --color-raised: #1d232b;
+  --color-page: #0b2447;
+  --color-alt: #10305a;
+  --color-raised: #173a68;
   --color-fg: #ffffff;
-  --color-muted: #d5d8dd;
-  --color-subtle: #a7adb6;
+  --color-muted: #d6e0ee;
+  --color-subtle: #a9b9d0;
   --color-line: rgb(255 255 255 / 0.14);
   --color-accent: #d6a839;
   --color-danger: #f3a183;
@@ -90,7 +90,7 @@ body {
   .glass {
     background: #fff;
     border: 1px solid var(--color-line);
-    box-shadow: 0 1px 2px rgb(16 24 40 / .04), 0 18px 40px -18px rgb(16 24 40 / .18);
+    box-shadow: 0 1px 2px rgb(11 36 71 / .04), 0 18px 40px -18px rgb(11 36 71 / .18);
   }
   .theme-dark .glass, .glass.theme-dark {
     background: color-mix(in oklab, var(--color-page) 55%, transparent);
@@ -113,7 +113,7 @@ body {
     display: inline-flex; align-items: center; gap: .4rem;
     padding: .3rem .7rem; border-radius: 999px;
     font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
-    color: #fff; background: rgb(15 18 22 / .7);
+    color: #fff; background: rgb(11 36 71 / .75);
     border: 1px dashed color-mix(in oklab, var(--color-brand) 80%, transparent);
   }
 

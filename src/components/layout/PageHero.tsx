@@ -14,10 +14,10 @@ export function PageHero({
   image?: string;
 }) {
   return (
-    <section className="theme-dark relative overflow-hidden bg-[#1b2129] pb-28 pt-[calc(var(--header-h)+4.5rem)] md:pb-36">
+    <section className="theme-dark relative overflow-hidden bg-[#12305a] pb-28 pt-[calc(var(--header-h)+4.5rem)] md:pb-36">
       <Image src={image} alt="" fill priority sizes="100vw" className="object-cover" />
-      <div aria-hidden="true" className="absolute inset-0 bg-[#0d1117]/55" />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#0d1117]/70 to-transparent" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[#0a1f3d]/55" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#0a1f3d]/70 to-transparent" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white" />
       <div className="container-bk relative">
         <Reveal>

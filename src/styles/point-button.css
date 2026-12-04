@@ -93,7 +93,7 @@
 /* variants */
 .bk-btn--outline {            /* secondary action on light or dark sections */
   --bk-btn-bg: transparent;
-  --bk-btn-fg: var(--color-fg, #16191e);
+  --bk-btn-fg: var(--color-fg, #0f2340);
   --bk-btn-dot: var(--color-brand, #d6a839);
   --bk-btn-arrow: #ffffff;
   border: 1.5px solid var(--color-brand, #d6a839);
@@ -102,7 +102,7 @@
   --bk-btn-bg: rgb(255 255 255 / 0.06);
   --bk-btn-fg: #ffffff;
   --bk-btn-dot: #ffffff;
-  --bk-btn-arrow: #16191e;
+  --bk-btn-arrow: #0f2340;
   border: 1.5px solid rgb(255 255 255 / 0.75);
   backdrop-filter: blur(6px);
 }

@@ -31,7 +31,7 @@ export function IntroLoader() {
       {show && (
         <motion.div
           aria-hidden="true"
-          className="theme-dark fixed inset-0 z-[100] flex items-center justify-center bg-[#0f1216]"
+          className="theme-dark fixed inset-0 z-[100] flex items-center justify-center bg-[#0b2447]"
           exit={{ clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
         >

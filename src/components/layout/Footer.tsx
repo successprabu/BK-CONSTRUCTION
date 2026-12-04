@@ -18,7 +18,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
   ];
   const social = Object.entries(company.social).filter(([, url]) => url);
   return (
-    <footer className="theme-dark relative overflow-hidden bg-[#0f1216]">
+    <footer className="theme-dark relative overflow-hidden bg-[#0b2447]">
       <div aria-hidden="true" className="blueprint pointer-events-none absolute inset-0 opacity-50" />
       <div className="container-bk relative py-20">
         <div className="flex flex-col items-start justify-between gap-10 border-b hairline pb-14 md:flex-row md:items-end">

@@ -36,14 +36,14 @@ export function Hero({
   const ease = [0.16, 1, 0.3, 1] as const;
 
   return (
-    <section ref={ref} className="theme-dark relative flex min-h-[100svh] items-center overflow-hidden bg-[#1b2129]">
+    <section ref={ref} className="theme-dark relative flex min-h-[100svh] items-center overflow-hidden bg-[#12305a]">
       <motion.div className="absolute inset-0" style={{ y: imgY, scale: imgScale }}>
         <Image src="/images/placeholders/hero.webp" alt="" fill priority sizes="100vw" className="object-cover" />
       </motion.div>
       {/* legibility: overall dim + stronger on the left, then fade into the white page */}
-      <div aria-hidden="true" className="absolute inset-0 bg-[#0d1117]/20" />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#0d1117]/70 via-[#0d1117]/30 to-transparent" />
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#0d1117]/60 to-transparent" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[#0a1f3d]/20" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#0a1f3d]/70 via-[#0a1f3d]/30 to-transparent" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#0a1f3d]/60 to-transparent" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[22vh] bg-gradient-to-b from-transparent via-white/40 to-white" />
 
       <motion.div style={{ y: contentY, opacity: fade }} className="container-bk relative pb-[14vh] pt-[calc(var(--header-h)+3rem)]">
