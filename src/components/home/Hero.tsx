@@ -74,7 +74,7 @@ export function Hero({
           </PointButton>
         </motion.div>
       </motion.div>
-      <span className="badge-placeholder absolute bottom-[24vh] right-6 md:right-10">Placeholder photo · replace</span>
+      <span className="badge-placeholder absolute right-5 top-[calc(var(--header-h)+1rem)] md:right-10">Placeholder photo · replace</span>
     </section>
   );
 }
