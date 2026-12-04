@@ -88,7 +88,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* Services */}
       <section className="bg-ink py-28 md:py-36">
         <div className="container-bk">
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
             <SectionHeading eyebrow={t.home.servicesEyebrow} title={t.home.servicesTitle} />
             <PointButton href={href(locale, "/services")} variant="outline">
               {t.home.allServices}
@@ -103,7 +103,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* Featured projects */}
       <section className="py-28 md:py-36">
         <div className="container-bk">
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
             <SectionHeading eyebrow={t.home.featuredEyebrow} title={t.home.featuredTitle} />
             <PointButton href={href(locale, "/projects")} variant="outline">
               {t.home.allProjects}

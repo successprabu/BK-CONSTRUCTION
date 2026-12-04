@@ -98,7 +98,7 @@ export function Hero({
 
       <span className="badge-placeholder absolute bottom-6 left-1/2 hidden -translate-x-1/2 md:inline-flex">{placeholderLabel}</span>
 
-      <div aria-hidden="true" className="absolute bottom-8 right-8 hidden flex-col items-center gap-3 text-[0.65rem] uppercase tracking-[0.3em] text-ivory/60 md:flex">
+      <div aria-hidden="true" className="absolute bottom-32 right-10 hidden flex-col items-center gap-3 text-[0.65rem] uppercase tracking-[0.3em] text-ivory/60 md:flex">
         <span className="[writing-mode:vertical-rl]">{scrollLabel}</span>
         <span className="relative h-16 w-px overflow-hidden bg-ivory/20">
           <motion.span

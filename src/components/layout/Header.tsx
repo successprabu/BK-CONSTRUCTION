@@ -64,17 +64,17 @@ export function Header({
         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="container-bk flex h-[var(--header-h)] items-center justify-between gap-6">
-          <Link href={`/${locale}`} className="relative z-10 shrink-0" aria-label="BK Construction — home">
+          <Link href={`/${locale}`} className="relative z-10 min-w-0 shrink" aria-label="BK Construction — home">
             <Logo />
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+          <nav aria-label="Main" className={`hidden items-center lg:flex ${locale === "ta" ? "gap-5" : "gap-8"}`}>
             {items.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={`link-underline text-[0.92rem] tracking-wide transition-colors ${
+                className={`link-underline whitespace-nowrap tracking-wide transition-colors ${locale === "ta" ? "text-[0.84rem]" : "text-[0.92rem]"} ${
                   isActive(item.href) ? "text-gold" : "text-ivory/80 hover:text-ivory"
                 }`}
               >
@@ -83,15 +83,15 @@ export function Header({
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <Link
               href={switchHref}
               hrefLang={locale === "en" ? "ta" : "en"}
-              className="rounded-full border border-ivory/20 px-3.5 py-1.5 text-sm text-ivory/85 transition-colors hover:border-gold hover:text-gold"
+              className="whitespace-nowrap rounded-full border border-ivory/20 px-3 py-1.5 text-xs text-ivory/85 transition-colors hover:border-gold hover:text-gold sm:px-3.5 sm:text-sm"
             >
               {switchLabel}
             </Link>
-            <div className="hidden xl:block">
+            <div className={locale === "ta" ? "hidden min-[1680px]:block" : "hidden xl:block"}>
               <PointButton href={ctaHref}>{ctaLabel}</PointButton>
             </div>
             <button

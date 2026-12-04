@@ -156,19 +156,17 @@ export function EnquiryForm({
               <input id={id("location")} name="location" className="field" maxLength={120} required {...aria("location")} />
               {err("location")}
             </div>
-            <div className="grid grid-cols-2 gap-6">
-              <div>
-                <label htmlFor={id("budget")} className={label}>
-                  {t.budget} <span className="normal-case tracking-normal text-mist">({optionalLabel})</span>
-                </label>
-                <input id={id("budget")} name="budget" className="field" maxLength={60} />
-              </div>
-              <div>
-                <label htmlFor={id("area")} className={label}>
-                  {t.area} <span className="normal-case tracking-normal text-mist">({optionalLabel})</span>
-                </label>
-                <input id={id("area")} name="area" inputMode="numeric" className="field" maxLength={40} />
-              </div>
+            <div>
+              <label htmlFor={id("area")} className={label}>
+                {t.area} <span className="normal-case tracking-normal text-mist">({optionalLabel})</span>
+              </label>
+              <input id={id("area")} name="area" inputMode="numeric" className="field" maxLength={40} />
+            </div>
+            <div className="md:col-span-2">
+              <label htmlFor={id("budget")} className={label}>
+                {t.budget} <span className="normal-case tracking-normal text-mist">({optionalLabel})</span>
+              </label>
+              <input id={id("budget")} name="budget" className="field" maxLength={60} />
             </div>
             <div className="md:col-span-2">
               <label htmlFor={id("requirements")} className={label}>{t.requirements}</label>

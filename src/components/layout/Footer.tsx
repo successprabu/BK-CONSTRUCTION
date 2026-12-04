@@ -22,7 +22,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
       <div aria-hidden="true" className="blueprint pointer-events-none absolute inset-0 opacity-50" />
       <div className="container-bk relative py-20">
         <div className="flex flex-col items-start justify-between gap-10 border-b hairline pb-14 md:flex-row md:items-end">
-          <p className="display-lg max-w-2xl text-balance">{tr(company.cta, locale)}</p>
+          <p className="display-lg max-w-2xl text-balance">{tr(company.tagline, locale)}</p>
           <PointButton href={href(locale, "/contact")} variant="outline" size="lg">
             {t.hero.consult}
           </PointButton>
