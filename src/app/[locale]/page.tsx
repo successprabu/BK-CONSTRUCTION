@@ -15,6 +15,8 @@ import { company, services, testimonials } from "@/lib/content";
 import { featuredProjects } from "@/lib/catalog";
 import { getDictionary, href, isLocale, tr } from "@/lib/i18n";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { coverMap, siteImage } from "@/lib/media/resolve";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -54,17 +56,33 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         consultLabel={t.hero.consult}
       />
 
-      {/* Introduction */}
-      <section className="relative py-28 md:py-40">
-        <div aria-hidden="true" className="blueprint pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-60 [mask-image:linear-gradient(to_left,black,transparent)]" />
-        <div className="container-bk relative grid items-center gap-16 lg:grid-cols-[1.1fr_1fr]">
-          <div>
+      {/* Introduction — the photo bleeds to the right edge and fades into the page, so text and image read as one */}
+      <section className="relative overflow-hidden bg-white">
+        <div className="relative h-[380px] w-full sm:h-[480px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[54%]">
+          <ImageReveal className="h-full w-full">
+            <Image
+              src={intro?.src ?? "/images/placeholders/residential-2.webp"}
+              alt={intro?.alt ?? ""}
+              fill
+              sizes="(min-width: 1024px) 54vw, 100vw"
+              {...(intro?.blur ? { placeholder: "blur" as const, blurDataURL: intro.blur } : {})}
+              className="object-cover"
+            />
+          </ImageReveal>
+          {/* soft edges: bottom on mobile; left, top and bottom on desktop */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-white to-transparent" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 hidden w-2/5 bg-gradient-to-r from-white via-white/70 to-transparent lg:block" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 hidden h-28 bg-gradient-to-b from-white to-transparent lg:block" />
+        </div>
+
+        <div className="container-bk relative grid items-center gap-10 pb-20 lg:min-h-[760px] lg:grid-cols-2 lg:py-32">
+          <div className="-mt-16 lg:mt-0 lg:pr-8">
             <Reveal>
               <span className="eyebrow">{t.home.introEyebrow}</span>
             </Reveal>
             <RevealText text={t.home.introTitle} className="display-lg mt-6 text-balance" />
             <Reveal delay={0.15}>
-              <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted/80">{t.home.introBody}</p>
+              <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted">{t.home.introBody}</p>
             </Reveal>
             <Reveal delay={0.25} className="mt-10">
               <PointButton href={href(locale, "/about")} variant="outline">
@@ -72,18 +90,32 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </PointButton>
             </Reveal>
           </div>
-          <div className="relative">
-            <ImageReveal className="aspect-[4/5] rounded-sm">
-              <Image
-                src={intro?.src ?? "/images/placeholders/residential-2.webp"}
-                alt={intro?.alt ?? ""}
-                fill
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                {...(intro?.blur ? { placeholder: "blur" as const, blurDataURL: intro.blur } : {})}
-                className="object-cover"
-              />
-            </ImageReveal>
-            <div aria-hidden="true" className="absolute -bottom-6 -left-6 hidden h-40 w-40 border border-brand/50 md:block" />
+
+          {/* a small card that sits across the photo's edge and ties the two halves together */}
+          <div className="lg:flex lg:h-full lg:items-end lg:justify-start">
+            <Reveal delay={0.35} className="w-full max-w-sm lg:-ml-10 lg:mb-4">
+              <div className="rounded-xl border border-white/60 bg-white/85 p-5 shadow-[0_24px_60px_-24px_rgb(11_36_71/.45)] backdrop-blur-md">
+                <span className="gold-bar" />
+                <ul className="mt-4 divide-y divide-line">
+                  {[
+                    { tag: t.home.build.tag, title: t.home.build.title, href: href(locale, "/contact?intent=build") },
+                    { tag: t.home.buy.tag, title: t.home.buy.title, href: href(locale, "/real-estate") },
+                  ].map((x) => (
+                    <li key={x.title}>
+                      <Link href={x.href} className="group flex items-center justify-between gap-4 py-3">
+                        <span>
+                          <span className="block text-[0.7rem] font-bold uppercase tracking-[0.14em] text-accent">{x.tag}</span>
+                          <span className="font-display text-xl font-bold text-fg">{x.title}</span>
+                        </span>
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0b2447] text-white transition-colors group-hover:bg-brand">
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>

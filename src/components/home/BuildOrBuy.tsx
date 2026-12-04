@@ -33,10 +33,11 @@ export function BuildOrBuy({ t, locale, buildImage, buyImage }: { t: Dictionary;
               >
                 <div className="img-zoom relative aspect-[16/8] overflow-hidden">
                   <Image src={c.image.src} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" {...(c.image.blur ? { placeholder: "blur" as const, blurDataURL: c.image.blur } : {})} className="object-cover" />
-                  <div aria-hidden="true" className={`absolute inset-0 bg-gradient-to-t ${c.dark ? "from-[#0b2447]" : "from-white/0"} to-transparent`} />
+                  {/* the photo fades into the card body (white or navy), so image and text read as one piece */}
+                  <div aria-hidden="true" className={`absolute inset-0 bg-gradient-to-t ${c.dark ? "from-[#0b2447] via-[#0b2447]/35" : "from-white via-white/35"} to-transparent`} />
                   <span className="absolute left-5 top-5 rounded-full bg-brand px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-white">{c.data.tag}</span>
                 </div>
-                <div className="flex flex-1 flex-col p-7 md:p-9">
+                <div className="relative -mt-14 flex flex-1 flex-col px-7 pb-7 md:px-9 md:pb-9">
                   <h3 className="display-lg">{c.data.title}</h3>
                   <p className="mt-4 text-lg leading-relaxed text-muted">{c.data.body}</p>
                   <ul className="mt-6 space-y-2.5">
