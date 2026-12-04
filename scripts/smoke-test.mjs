@@ -120,6 +120,15 @@ ok("uploaded image is served", r.status === 200 && r.headers.get("content-type")
 let homeHtml = "";
 for (let i = 0; i < 5 && !homeHtml.includes(heroFile); i++) { homeHtml = await (await get("/en")).text(); if (!homeHtml.includes(heroFile)) await new Promise((res) => setTimeout(res, 800)); }
 ok("home page shows the uploaded hero", homeHtml.includes(heroFile), "");
+r = await fetch(`${BASE}/api/admin/media`, { method: "POST", body: mediaForm("project.sample-villa-for-client"), headers: { cookie, Origin: BASE } });
+const gal = await r.json().catch(() => ({}));
+ok("admin adds a project gallery photo", r.status === 200 && gal.items?.length === 1, `${r.status}`);
+for (const path of ["/en/projects/sample-villa-for-client", "/ta/projects/sample-bk-apartments", "/en/real-estate/sample-bk-villa", "/en/about"]) {
+  const pr = await get(path);
+  const html = await pr.text();
+  ok(`${path} still works after uploads`, pr.status === 200 && (!path.includes("villa-for-client") || html.includes(gal.items?.[0]?.file ?? "@@")), `${pr.status}`);
+}
+ok("unknown project still 404 after uploads", (await get("/en/projects/no-such-project")).status === 404, "");
 r = await fetch(`${BASE}/api/admin/media`, { method: "POST", body: mediaForm("not.a.place"), headers: { cookie, Origin: BASE } });
 ok("unknown image place rejected", r.status === 400, `${r.status}`);
 r = await fetch(`${BASE}/api/admin/media`, { method: "DELETE", headers: { cookie, Origin: BASE, "Content-Type": "application/json" }, body: JSON.stringify({ slot: "home.hero", id: up.items?.[0]?.id }) });

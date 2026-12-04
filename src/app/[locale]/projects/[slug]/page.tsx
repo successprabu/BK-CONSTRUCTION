@@ -17,7 +17,7 @@ type Params = Promise<{ locale: string; slug: string }>;
 export function generateStaticParams() {
   return locales.flatMap((locale) => projects.map((p) => ({ locale, slug: p.slug })));
 }
-export const dynamicParams = false;
+// Unknown slugs fall through to notFound() below. (dynamicParams=false breaks on-demand revalidation after image uploads.)
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, slug } = await params;
