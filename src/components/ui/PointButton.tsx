@@ -12,7 +12,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
  */
 
 type Variant = "solid" | "outline" | "outline-light";
-type Size = "md" | "lg";
+type Size = "sm" | "md" | "lg";
 
 type BaseProps = {
   children: ReactNode;
@@ -29,6 +29,7 @@ function classes({ variant = "solid", size = "md", className }: BaseProps) {
     "bk-btn",
     variant !== "solid" && `bk-btn--${variant}`,
     size === "lg" && "bk-btn--lg",
+    size === "sm" && "bk-btn--sm",
     className,
   ]
     .filter(Boolean)

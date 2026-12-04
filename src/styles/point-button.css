@@ -4,15 +4,15 @@
  *   on hover a small dot grows into a circle at the left edge and an arrow appears inside it.
  *   dot: width/height/left/transform transition 0.2s ease-out (both directions)
  *   arrow: opacity 0 → 1, no transition (snaps on/off)
- * Colours re-mapped to the BK palette (black / gold / ivory / charcoal).
+ * Shape and colours follow the site theme: gold rectangle, white bold label.
  * Import once, e.g. in src/app/globals.css:  @import "../styles/point-button.css";
  */
 
 .bk-btn {
-  --bk-btn-bg: var(--color-gold, #c9a24d);
-  --bk-btn-fg: var(--color-black, #0b0b0b);
-  --bk-btn-dot: var(--color-black, #0b0b0b);
-  --bk-btn-arrow: var(--color-gold, #c9a24d);
+  --bk-btn-bg: var(--color-brand, #d6a839);
+  --bk-btn-fg: #ffffff;
+  --bk-btn-dot: #ffffff;
+  --bk-btn-arrow: var(--color-brand, #d6a839);
 
   position: relative;
   display: inline-flex;
@@ -20,21 +20,22 @@
   height: 56px;
   padding: 0 30px 0 55px;
   border: none;
-  border-radius: 90px;
+  border-radius: 6px;
   background-color: var(--bk-btn-bg);
   color: var(--bk-btn-fg);
   white-space: nowrap;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.3s, opacity 0.4s;
+  transition: background-color 0.3s, opacity 0.4s, box-shadow 0.3s;
 }
+.bk-btn:hover { box-shadow: 0 10px 24px -10px color-mix(in oklab, var(--bk-btn-bg) 80%, transparent); }
 
 .bk-btn__label {
   align-self: center;
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.005em;
 }
 
 /* the dot that grows into the circle */
@@ -71,35 +72,45 @@
   .bk-btn--lg:hover .bk-btn__dot { left: 8px; width: 49px; height: 49px; }
 }
 /* keyboard users get the same state (addition, not in the reference) */
-.bk-btn:focus-visible { outline: 2px solid var(--color-gold, #c9a24d); outline-offset: 3px; }
+.bk-btn:focus-visible { outline: 2px solid var(--color-brand, #d6a839); outline-offset: 3px; }
 .bk-btn:focus-visible .bk-btn__dot { left: 7px; width: 39px; height: 40px; }
 .bk-btn--lg:focus-visible .bk-btn__dot { left: 8px; width: 49px; height: 49px; }
 .bk-btn:focus-visible .bk-btn__arrow { opacity: 1; }
 
 /* sizes */
 .bk-btn--lg { height: 65px; padding: 0 48px 0 67px; }
-.bk-btn--lg .bk-btn__label { font-size: 22px; }
+.bk-btn--lg .bk-btn__label { font-size: 21px; }
+/* compact header button: same motion, scaled to a 44px button */
+.bk-btn--sm { height: 44px; padding: 0 20px 0 40px; }
+.bk-btn--sm .bk-btn__label { font-size: 15px; }
+.bk-btn--sm .bk-btn__dot { left: 22px; width: 8px; height: 8px; }
+.bk-btn--sm .bk-btn__arrow { width: 20px; height: 12px; }
+@media (hover: hover) and (pointer: fine) {
+  .bk-btn--sm:hover .bk-btn__dot { left: 6px; width: 30px; height: 30px; }
+}
+.bk-btn--sm:focus-visible .bk-btn__dot { left: 6px; width: 30px; height: 30px; }
 
 /* variants */
-.bk-btn--outline {            /* on dark sections */
+.bk-btn--outline {            /* secondary action on light or dark sections */
   --bk-btn-bg: transparent;
-  --bk-btn-fg: var(--color-gold, #c9a24d);
-  --bk-btn-dot: var(--color-gold, #c9a24d);
-  --bk-btn-arrow: var(--color-black, #0b0b0b);
-  border: 1px solid var(--color-gold, #c9a24d);
+  --bk-btn-fg: var(--color-fg, #16191e);
+  --bk-btn-dot: var(--color-brand, #d6a839);
+  --bk-btn-arrow: #ffffff;
+  border: 1.5px solid var(--color-brand, #d6a839);
 }
 .bk-btn--outline-light {      /* on photos / hero */
-  --bk-btn-bg: transparent;
-  --bk-btn-fg: var(--color-ivory, #f6f1e7);
-  --bk-btn-dot: var(--color-ivory, #f6f1e7);
-  --bk-btn-arrow: var(--color-charcoal, #1c1c1c);
-  border: 1px solid var(--color-ivory, #f6f1e7);
+  --bk-btn-bg: rgb(255 255 255 / 0.06);
+  --bk-btn-fg: #ffffff;
+  --bk-btn-dot: #ffffff;
+  --bk-btn-arrow: #16191e;
+  border: 1.5px solid rgb(255 255 255 / 0.75);
+  backdrop-filter: blur(6px);
 }
 
 @media (max-width: 767px) {
-  .bk-btn, .bk-btn--lg { height: 40px; padding: 0 28px 0 35px; }
+  .bk-btn, .bk-btn--lg { height: 46px; padding: 0 24px 0 38px; }
   .bk-btn__label, .bk-btn--lg .bk-btn__label { font-size: 16px; }
-  .bk-btn__dot { left: 15px; width: 8px; height: 8px; }
+  .bk-btn__dot { left: 18px; width: 8px; height: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -36,13 +36,13 @@ export function EnquiryActions({ id, status }: { id: string; status: EnquiryStat
   return (
     <div className="space-y-8">
       <div>
-        <label htmlFor="status" className="block text-xs uppercase tracking-[0.2em] text-stone/60">Status</label>
+        <label htmlFor="status" className="block text-xs uppercase tracking-[0.2em] text-muted/60">Status</label>
         <div className="mt-3 flex flex-wrap gap-3">
           <select
             id="status"
             value={value}
             onChange={(e) => setValue(e.target.value as EnquiryStatus)}
-            className="rounded-full border border-ivory/20 bg-charcoal px-4 py-2.5 text-sm text-ivory focus:border-gold focus:outline-none"
+            className="rounded-full border border-fg/20 bg-raised px-4 py-2.5 text-sm text-fg focus:border-brand focus:outline-none"
           >
             {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
           </select>
@@ -50,7 +50,7 @@ export function EnquiryActions({ id, status }: { id: string; status: EnquiryStat
             type="button"
             disabled={busy || value === status}
             onClick={() => save({ status: value })}
-            className="rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-black disabled:opacity-40"
+            className="rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-white disabled:opacity-40"
           >
             Update status
           </button>
@@ -62,13 +62,13 @@ export function EnquiryActions({ id, status }: { id: string; status: EnquiryStat
           if (remark.trim()) save({ remark });
         }}
       >
-        <label htmlFor="remark" className="block text-xs uppercase tracking-[0.2em] text-stone/60">Internal remark</label>
+        <label htmlFor="remark" className="block text-xs uppercase tracking-[0.2em] text-muted/60">Internal remark</label>
         <textarea id="remark" rows={3} value={remark} onChange={(e) => setRemark(e.target.value)} maxLength={1000} className="field mt-2 resize-y" placeholder="e.g. Called, site visit on Monday" />
         <div className="mt-4">
           <PointButton type="submit" variant="outline" disabled={busy || !remark.trim()}>Add remark</PointButton>
         </div>
       </form>
-      {msg && <p role="status" className="text-sm text-stone/80">{msg}</p>}
+      {msg && <p role="status" className="text-sm text-muted/80">{msg}</p>}
     </div>
   );
 }

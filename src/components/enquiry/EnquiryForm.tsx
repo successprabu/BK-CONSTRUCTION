@@ -86,12 +86,12 @@ export function EnquiryForm({
   const id = (f: string) => `${idPrefix}-${f}`;
   const err = (f: Field) =>
     errors.includes(f) ? (
-      <p id={id(`${f}-error`)} className="mt-2 text-sm text-[#f0a37a]" role="alert">
+      <p id={id(`${f}-error`)} className="mt-2 text-sm text-danger" role="alert">
         {t.errors[f]}
       </p>
     ) : null;
   const aria = (f: Field) => ({ "aria-invalid": errors.includes(f) || undefined, "aria-describedby": errors.includes(f) ? id(`${f}-error`) : undefined });
-  const label = "block text-xs uppercase tracking-[0.2em] text-stone/70";
+  const label = "block text-xs uppercase tracking-[0.2em] text-muted/70";
 
   return (
     <div className="relative">
@@ -103,16 +103,16 @@ export function EnquiryForm({
             initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="rounded-sm border border-gold/40 bg-gold/5 p-8 md:p-10"
+            className="rounded-sm border border-brand/40 bg-brand/5 p-8 md:p-10"
           >
-            <CheckCircle2 className="h-10 w-10 text-gold" aria-hidden="true" />
+            <CheckCircle2 className="h-10 w-10 text-accent" aria-hidden="true" />
             <h3 className="display-md mt-5">{t.successTitle}</h3>
-            <p className="mt-3 text-stone/80">
+            <p className="mt-3 text-muted/80">
               {t.successBody.split("{id}")[0]}
-              <strong className="font-semibold tracking-wide text-gold">{enquiryId}</strong>
+              <strong className="font-semibold tracking-wide text-accent">{enquiryId}</strong>
               {t.successBody.split("{id}")[1]}
             </p>
-            <button type="button" onClick={() => { setStatus("idle"); startedAt.current = Date.now(); }} className="link-underline mt-8 text-gold">
+            <button type="button" onClick={() => { setStatus("idle"); startedAt.current = Date.now(); }} className="link-underline mt-8 text-accent">
               {t.another}
             </button>
           </motion.div>
@@ -136,7 +136,7 @@ export function EnquiryForm({
             </div>
             <div>
               <label htmlFor={id("email")} className={label}>
-                {t.email} <span className="normal-case tracking-normal text-mist">({optionalLabel})</span>
+                {t.email} <span className="normal-case tracking-normal text-subtle">({optionalLabel})</span>
               </label>
               <input id={id("email")} name="email" type="email" className="field" autoComplete="email" maxLength={120} {...aria("email")} />
               {err("email")}
@@ -158,13 +158,13 @@ export function EnquiryForm({
             </div>
             <div>
               <label htmlFor={id("area")} className={label}>
-                {t.area} <span className="normal-case tracking-normal text-mist">({optionalLabel})</span>
+                {t.area} <span className="normal-case tracking-normal text-subtle">({optionalLabel})</span>
               </label>
               <input id={id("area")} name="area" inputMode="numeric" className="field" maxLength={40} />
             </div>
             <div className="md:col-span-2">
               <label htmlFor={id("budget")} className={label}>
-                {t.budget} <span className="normal-case tracking-normal text-mist">({optionalLabel})</span>
+                {t.budget} <span className="normal-case tracking-normal text-subtle">({optionalLabel})</span>
               </label>
               <input id={id("budget")} name="budget" className="field" maxLength={60} />
             </div>
@@ -175,13 +175,13 @@ export function EnquiryForm({
             </div>
 
             <div className="flex flex-col gap-4 md:col-span-2 md:flex-row md:items-center md:justify-between">
-              <p className="text-sm text-mist">{t.consent}</p>
+              <p className="text-sm text-subtle">{t.consent}</p>
               <PointButton type="submit" disabled={status === "sending"} aria-busy={status === "sending"}>
                 {status === "sending" ? t.sending : t.submit}
               </PointButton>
             </div>
             {(status === "error" || status === "rate") && (
-              <p role="alert" className="text-[#f0a37a] md:col-span-2">
+              <p role="alert" className="text-danger md:col-span-2">
                 {status === "rate" ? t.errors.rate : t.errors.generic}
               </p>
             )}

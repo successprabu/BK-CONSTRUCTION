@@ -43,7 +43,7 @@ export default async function PropertyPage({ params }: { params: Params }) {
   return (
     <article className="pb-28 pt-[calc(var(--header-h)+3rem)]">
       <div className="container-bk">
-        <Link href={href(locale, "/real-estate")} className="inline-flex items-center gap-2 text-sm text-ivory/70 hover:text-gold">
+        <Link href={href(locale, "/real-estate")} className="inline-flex items-center gap-2 text-sm text-fg/70 hover:text-accent">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" /> {t.common.back}
         </Link>
         <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -56,12 +56,12 @@ export default async function PropertyPage({ params }: { params: Params }) {
         </div>
         <div className="mt-16 grid gap-14 lg:grid-cols-[1fr_1.3fr]">
           <Reveal>
-            <p className="text-xl leading-relaxed text-stone/85">{tr(property.summary, locale)}</p>
-            <dl className="mt-10 divide-y divide-ivory/10 border-y hairline">
+            <p className="text-xl leading-relaxed text-muted/85">{tr(property.summary, locale)}</p>
+            <dl className="mt-10 divide-y divide-fg/10 border-y hairline">
               {facts.map((f) => (
                 <div key={f.label} className="flex justify-between gap-6 py-4">
-                  <dt className="text-sm uppercase tracking-[0.18em] text-stone/60">{f.label}</dt>
-                  <dd className="text-right text-ivory">{f.value}</dd>
+                  <dt className="text-sm uppercase tracking-[0.18em] text-muted/60">{f.label}</dt>
+                  <dd className="text-right text-fg">{f.value}</dd>
                 </div>
               ))}
             </dl>

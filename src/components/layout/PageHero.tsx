@@ -1,25 +1,32 @@
 import Image from "next/image";
 import { Reveal, RevealText } from "../ui/Reveal";
 
-/** Header band for inner pages. */
-export function PageHero({ eyebrow, title, intro, image }: { eyebrow: string; title: string; intro?: string; image?: string }) {
+/** Dark photographic banner for inner pages, fading into the white page. */
+export function PageHero({
+  eyebrow,
+  title,
+  intro,
+  image = "/images/placeholders/hero.webp",
+}: {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  image?: string;
+}) {
   return (
-    <section className="relative overflow-hidden pb-20 pt-[calc(var(--header-h)+5rem)] md:pb-28">
-      {image && (
-        <>
-          <Image src={image} alt="" fill priority sizes="100vw" className="object-cover opacity-35" />
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/70 to-black" />
-        </>
-      )}
-      <div aria-hidden="true" className="blueprint pointer-events-none absolute inset-0 opacity-60" />
+    <section className="theme-dark relative overflow-hidden bg-[#1b2129] pb-28 pt-[calc(var(--header-h)+4.5rem)] md:pb-36">
+      <Image src={image} alt="" fill priority sizes="100vw" className="object-cover" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[#0d1117]/55" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#0d1117]/70 to-transparent" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white" />
       <div className="container-bk relative">
         <Reveal>
           <span className="eyebrow">{eyebrow}</span>
         </Reveal>
-        <RevealText as="h1" text={title} immediate className="display-xl mt-6 max-w-5xl text-balance" />
+        <RevealText as="h1" text={title} immediate className="display-xl mt-6 max-w-4xl text-balance text-white" />
         {intro && (
           <Reveal delay={0.2}>
-            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-stone/80 md:text-xl">{intro}</p>
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/90 md:text-xl">{intro}</p>
           </Reveal>
         )}
       </div>

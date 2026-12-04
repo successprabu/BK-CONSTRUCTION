@@ -15,7 +15,7 @@ export default async function LoginPage() {
         {configured ? (
           <LoginForm />
         ) : (
-          <p className="mt-6 text-[#f0a37a]">
+          <p className="mt-6 text-danger">
             Admin login is not configured. Set ADMIN_USERNAME, ADMIN_PASSWORD_HASH and SESSION_SECRET on the server (see docs/DEPLOYMENT.md).
           </p>
         )}

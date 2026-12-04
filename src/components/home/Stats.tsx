@@ -7,11 +7,11 @@ import { animate, useInView, useReducedMotion } from "motion/react";
 export function Stats({ stats }: { stats: { value: number; suffix?: string; label: string }[] }) {
   if (!stats.length) return null;
   return (
-    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-sm border hairline bg-ivory/10 md:grid-cols-4">
+    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-sm border hairline bg-fg/10 md:grid-cols-4">
       {stats.map((s) => (
-        <div key={s.label} className="bg-black p-8">
-          <dt className="text-sm uppercase tracking-[0.2em] text-stone/70">{s.label}</dt>
-          <dd className="display-lg mt-3 text-gold">
+        <div key={s.label} className="bg-page p-8">
+          <dt className="text-sm uppercase tracking-[0.2em] text-muted/70">{s.label}</dt>
+          <dd className="display-lg mt-3 text-accent">
             <Counter to={s.value} />
             {s.suffix}
           </dd>

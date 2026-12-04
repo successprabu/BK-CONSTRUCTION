@@ -21,7 +21,7 @@ export function SectionHeading({
       <RevealText text={title} className={`${size === "lg" ? "display-lg" : "display-md"} mt-5 text-balance`} />
       {body && (
         <Reveal delay={0.15}>
-          <p className="mt-6 text-lg leading-relaxed text-stone/80">{body}</p>
+          <p className="mt-6 text-lg leading-relaxed text-muted/80">{body}</p>
         </Reveal>
       )}
     </div>

@@ -34,18 +34,18 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
               </ImageReveal>
               <div>
                 <Reveal className="flex items-center gap-4">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full border border-gold/50">
-                    <ServiceIcon name={s.icon} className="h-6 w-6 text-gold" />
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full border border-brand/50">
+                    <ServiceIcon name={s.icon} className="h-6 w-6 text-accent" />
                   </span>
-                  <span className="font-display text-xl text-gold">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-display text-xl text-accent">{String(i + 1).padStart(2, "0")}</span>
                 </Reveal>
                 <RevealText text={tr(s.title, locale)} className="display-lg mt-6" />
                 <Reveal delay={0.1}>
-                  <p className="mt-6 text-lg leading-relaxed text-stone/80">{tr(s.summary, locale)}</p>
+                  <p className="mt-6 text-lg leading-relaxed text-muted/80">{tr(s.summary, locale)}</p>
                   <ul className="mt-8 space-y-3">
                     {trList(s.points, locale).map((p) => (
-                      <li key={p} className="flex items-start gap-3 text-ivory/90">
-                        <Check className="mt-1 h-4 w-4 shrink-0 text-gold" aria-hidden="true" /> {p}
+                      <li key={p} className="flex items-start gap-3 text-fg/90">
+                        <Check className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> {p}
                       </li>
                     ))}
                   </ul>

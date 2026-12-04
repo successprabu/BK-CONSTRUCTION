@@ -34,15 +34,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <Hero
-        name={company.name}
-        eyebrow={t.hero.eyebrow}
         tagline={tr(company.tagline, locale)}
+        subtitle={t.hero.subtitle}
         exploreHref={href(locale, "/projects")}
         exploreLabel={t.hero.explore}
         consultHref={href(locale, "/contact")}
         consultLabel={t.hero.consult}
-        scrollLabel={t.hero.scroll}
-        placeholderLabel={`${t.common.placeholder} · hero`}
       />
 
       {/* Introduction */}
@@ -55,7 +52,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </Reveal>
             <RevealText text={t.home.introTitle} className="display-lg mt-6 text-balance" />
             <Reveal delay={0.15}>
-              <p className="mt-8 max-w-xl text-lg leading-relaxed text-stone/80">{t.home.introBody}</p>
+              <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted/80">{t.home.introBody}</p>
             </Reveal>
             <Reveal delay={0.25} className="mt-10">
               <PointButton href={href(locale, "/about")} variant="outline">
@@ -67,7 +64,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <ImageReveal className="aspect-[4/5] rounded-sm">
               <Image src="/images/placeholders/residential-2.webp" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
             </ImageReveal>
-            <div aria-hidden="true" className="absolute -bottom-6 -left-6 hidden h-40 w-40 border border-gold/50 md:block" />
+            <div aria-hidden="true" className="absolute -bottom-6 -left-6 hidden h-40 w-40 border border-brand/50 md:block" />
           </div>
         </div>
       </section>
@@ -86,7 +83,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       )}
 
       {/* Services */}
-      <section className="bg-ink py-28 md:py-36">
+      <section className="bg-alt py-28 md:py-36">
         <div className="container-bk">
           <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
             <SectionHeading eyebrow={t.home.servicesEyebrow} title={t.home.servicesTitle} />
@@ -136,17 +133,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* Why choose us */}
-      <section className="relative overflow-hidden bg-ink py-28 md:py-36">
+      <section className="relative overflow-hidden bg-alt py-28 md:py-36">
         <div aria-hidden="true" className="blueprint pointer-events-none absolute inset-0 opacity-50" />
         <div className="container-bk relative">
           <SectionHeading eyebrow={t.home.whyEyebrow} title={t.home.whyTitle} />
           <div className="mt-16 grid border-t hairline md:grid-cols-2 lg:grid-cols-4">
             {t.home.why.map((w, i) => (
               <Reveal key={w.title} delay={i * 0.08} className="group relative border-b hairline p-8 lg:border-b-0 lg:border-r lg:last:border-r-0">
-                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-gold transition-transform duration-700 group-hover:scale-x-100" />
-                <span className="font-display text-5xl text-gold/30 transition-colors duration-500 group-hover:text-gold">{String(i + 1).padStart(2, "0")}</span>
+                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-brand transition-transform duration-700 group-hover:scale-x-100" />
+                <span className="font-display text-5xl text-accent/30 transition-colors duration-500 group-hover:text-accent">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="display-md mt-6">{w.title}</h3>
-                <p className="mt-4 text-stone/75">{w.body}</p>
+                <p className="mt-4 text-muted/75">{w.body}</p>
               </Reveal>
             ))}
           </div>
@@ -164,7 +161,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {testimonials.length > 0 && (
-        <section className="bg-ink py-28">
+        <section className="bg-alt py-28">
           <div className="container-bk">
             <SectionHeading eyebrow={t.home.testimonialsEyebrow} title={t.home.testimonialsTitle} />
             <div className="mt-14 grid gap-6 md:grid-cols-2">
@@ -172,7 +169,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <Reveal key={q.name}>
                   <figure className="glass h-full rounded-sm p-8">
                     <blockquote className="font-display text-2xl italic leading-snug">“{tr(q.quote, locale)}”</blockquote>
-                    <figcaption className="mt-6 text-sm uppercase tracking-[0.2em] text-gold">
+                    <figcaption className="mt-6 text-sm uppercase tracking-[0.2em] text-accent">
                       {q.name}
                       {q.project ? ` · ${tr(q.project, locale)}` : ""}
                     </figcaption>
@@ -186,7 +183,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* Contact & enquiry */}
       <section id="enquiry" className="relative overflow-hidden border-t hairline py-28 md:py-36">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 h-[520px] w-[520px] rounded-full bg-gold/10 blur-[120px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 h-[520px] w-[520px] rounded-full bg-brand/10 blur-[120px]" />
         <div className="container-bk relative grid gap-16 lg:grid-cols-[1fr_1.3fr]">
           <div>
             <SectionHeading eyebrow={t.home.ctaEyebrow} title={tr(company.cta, locale)} body={t.home.ctaBody} />

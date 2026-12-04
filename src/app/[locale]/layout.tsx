@@ -44,6 +44,7 @@ function businessJsonLd(locale: "en" | "ta") {
     slogan: tr(company.tagline, locale),
     url: `${SITE_URL}/${locale}`,
     image: `${SITE_URL}/images/og-image.jpg`,
+    logo: `${SITE_URL}/brand/logo.png`,
     telephone: company.phones,
     ...(company.email ? { email: company.email } : {}),
     address: { "@type": "PostalAddress", addressLocality: company.city, addressRegion: company.region, addressCountry: company.country },
@@ -75,7 +76,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={fontVars}>
       <body>
-        <a href="#main" className="sr-only z-[60] rounded bg-gold px-4 py-2 text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+        <a href="#main" className="sr-only z-[60] rounded bg-brand px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           {t.nav.skip}
         </a>
         <IntroLoader />

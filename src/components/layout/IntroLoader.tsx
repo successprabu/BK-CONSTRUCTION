@@ -2,6 +2,8 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
+import Image from "next/image";
+import mark from "../../../public/brand/mark-on-dark.png";
 
 /** Brief branded loader on the first page view of a session. */
 export function IntroLoader() {
@@ -29,22 +31,25 @@ export function IntroLoader() {
       {show && (
         <motion.div
           aria-hidden="true"
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black"
+          className="theme-dark fixed inset-0 z-[100] flex items-center justify-center bg-[#0f1216]"
           exit={{ clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
         >
-          <svg viewBox="0 0 120 120" className="h-24 w-24">
-            <motion.rect
-              x="4" y="4" width="112" height="112" fill="none" stroke="var(--color-gold)" strokeWidth="1.5"
-              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.1, ease: "easeInOut" }}
-            />
-            <motion.text
-              x="60" y="76" textAnchor="middle" fontSize="44" fontFamily="var(--font-display)" fill="var(--color-gold)"
-              initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, duration: 0.6 }}
+          <div className="flex flex-col items-center gap-6">
+            <motion.div
+              initial={{ clipPath: "inset(100% 0 0 0)" }}
+              animate={{ clipPath: "inset(0% 0 0 0)" }}
+              transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
             >
-              BK
-            </motion.text>
-          </svg>
+              <Image src={mark} alt="" priority className="h-28 w-auto" />
+            </motion.div>
+            <motion.span
+              className="gold-bar"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ delay: 0.6, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            />
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

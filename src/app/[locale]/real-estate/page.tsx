@@ -21,7 +21,7 @@ export default async function RealEstatePage({ params }: { params: Promise<{ loc
 
   return (
     <>
-      <PageHero eyebrow={t.nav.realEstate} title={r.title} intro={r.intro} image="/images/placeholders/plot-1.webp" />
+      <PageHero eyebrow={t.nav.realEstate} title={r.title} intro={r.intro} />
       <section className="pb-28">
         <div className="container-bk">
           <FilterGrid

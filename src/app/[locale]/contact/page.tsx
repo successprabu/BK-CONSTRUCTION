@@ -64,7 +64,7 @@ export default async function ContactPage({
             href={mapsLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="glass absolute bottom-6 left-6 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm text-ivory hover:text-gold"
+            className="glass absolute bottom-6 left-6 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm text-fg hover:text-accent"
           >
             <ExternalLink className="h-4 w-4" aria-hidden="true" /> {t.contact.openMaps}
           </a>

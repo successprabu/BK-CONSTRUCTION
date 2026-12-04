@@ -35,23 +35,23 @@ export default async function EnquiryDetail({ params }: { params: Promise<{ id: 
     <>
       <AdminBar user={session.u} />
       <main className="container-bk py-10">
-        <Link href="/admin" className="inline-flex items-center gap-2 text-sm text-ivory/70 hover:text-gold">
+        <Link href="/admin" className="inline-flex items-center gap-2 text-sm text-fg/70 hover:text-accent">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All enquiries
         </Link>
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <h1 className="display-md">{e.name}</h1>
           <StatusBadge status={e.status} />
-          <span className="font-mono text-sm text-gold">{e.id}</span>
+          <span className="font-mono text-sm text-accent">{e.id}</span>
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
-          <a href={`tel:+91${e.mobile}`} className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-black">
+          <a href={`tel:+91${e.mobile}`} className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-white">
             <Phone className="h-4 w-4" aria-hidden="true" /> Call +91 {e.mobile}
           </a>
-          <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-medium text-black">
+          <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-medium text-white">
             <WhatsAppIcon className="h-4 w-4" /> WhatsApp
           </a>
           {e.email && (
-            <a href={`mailto:${e.email}?subject=${encodeURIComponent(`Your enquiry ${e.id}`)}`} className="inline-flex items-center gap-2 rounded-full border border-ivory/20 px-5 py-2.5 text-sm">
+            <a href={`mailto:${e.email}?subject=${encodeURIComponent(`Your enquiry ${e.id}`)}`} className="inline-flex items-center gap-2 rounded-full border border-fg/20 px-5 py-2.5 text-sm">
               <Mail className="h-4 w-4" aria-hidden="true" /> Email
             </a>
           )}
@@ -59,13 +59,13 @@ export default async function EnquiryDetail({ params }: { params: Promise<{ id: 
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
           <section className="rounded-sm border hairline p-6 md:p-8">
-            <h2 className="text-xs uppercase tracking-[0.2em] text-stone/60">Requirements</h2>
-            <p className="mt-3 whitespace-pre-wrap text-lg leading-relaxed text-ivory">{e.requirements}</p>
+            <h2 className="text-xs uppercase tracking-[0.2em] text-muted/60">Requirements</h2>
+            <p className="mt-3 whitespace-pre-wrap text-lg leading-relaxed text-fg">{e.requirements}</p>
             <dl className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
               {rows.map(([k, v]) => (
                 <div key={k}>
-                  <dt className="text-xs uppercase tracking-[0.18em] text-stone/60">{k}</dt>
-                  <dd className="mt-1 text-ivory">{v || "—"}</dd>
+                  <dt className="text-xs uppercase tracking-[0.18em] text-muted/60">{k}</dt>
+                  <dd className="mt-1 text-fg">{v || "—"}</dd>
                 </div>
               ))}
             </dl>
@@ -75,15 +75,15 @@ export default async function EnquiryDetail({ params }: { params: Promise<{ id: 
               <EnquiryActions id={e.id} status={e.status} />
             </div>
             <div>
-              <h2 className="text-xs uppercase tracking-[0.2em] text-stone/60">Remarks</h2>
+              <h2 className="text-xs uppercase tracking-[0.2em] text-muted/60">Remarks</h2>
               {e.remarks.length === 0 ? (
-                <p className="mt-3 text-stone/60">No remarks yet.</p>
+                <p className="mt-3 text-muted/60">No remarks yet.</p>
               ) : (
                 <ol className="mt-4 space-y-4 border-l hairline pl-5">
                   {[...e.remarks].reverse().map((r) => (
                     <li key={r.at}>
-                      <p className="text-xs text-stone/60">{fmt(r.at)}</p>
-                      <p className="mt-1 whitespace-pre-wrap text-ivory/90">{r.text}</p>
+                      <p className="text-xs text-muted/60">{fmt(r.at)}</p>
+                      <p className="mt-1 whitespace-pre-wrap text-fg/90">{r.text}</p>
                     </li>
                   ))}
                 </ol>

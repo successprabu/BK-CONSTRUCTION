@@ -38,11 +38,11 @@ export function Gallery({ images, alt, labels }: { images: string[]; alt: string
   }, [full, close]);
 
   if (!images.length) return null;
-  const navBtn = "flex h-12 w-12 items-center justify-center rounded-full border border-ivory/25 bg-black/50 text-ivory backdrop-blur transition-colors hover:border-gold hover:bg-gold hover:text-black disabled:opacity-30";
+  const navBtn = "flex h-12 w-12 items-center justify-center rounded-full border border-fg/25 bg-page/50 text-fg backdrop-blur transition-colors hover:border-brand hover:bg-brand hover:text-white disabled:opacity-30";
 
   return (
     <div>
-      <div className="relative overflow-hidden rounded-sm">
+      <div className="theme-dark relative overflow-hidden rounded-md">
         <Swiper
           modules={[Navigation, Keyboard, A11y]}
           onSwiper={(s) => (main.current = s)}
@@ -61,7 +61,7 @@ export function Gallery({ images, alt, labels }: { images: string[]; alt: string
           ))}
         </Swiper>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-between p-5">
-          <span className="pointer-events-auto rounded-full bg-black/60 px-4 py-2 text-sm tabular-nums text-ivory backdrop-blur">
+          <span className="pointer-events-auto rounded-full bg-page/60 px-4 py-2 text-sm tabular-nums text-fg backdrop-blur">
             {String(index + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
           </span>
           <div className="pointer-events-auto flex gap-2">
@@ -87,7 +87,7 @@ export function Gallery({ images, alt, labels }: { images: string[]; alt: string
               aria-label={`${alt} — ${i + 1}`}
               aria-current={i === index}
               onClick={() => main.current?.slideTo(i)}
-              className={`relative aspect-[4/3] overflow-hidden rounded-sm border transition-all ${i === index ? "border-gold" : "border-transparent opacity-55 hover:opacity-100"}`}
+              className={`relative aspect-[4/3] overflow-hidden rounded-sm border transition-all ${i === index ? "border-brand" : "border-transparent opacity-55 hover:opacity-100"}`}
             >
               <Image src={src} alt="" fill sizes="160px" className="object-cover" />
             </button>
@@ -97,9 +97,9 @@ export function Gallery({ images, alt, labels }: { images: string[]; alt: string
 
       {full &&
         createPortal(
-          <div role="dialog" aria-modal="true" aria-label={alt} className="fixed inset-0 z-[90] flex flex-col bg-black/97">
+          <div role="dialog" aria-modal="true" aria-label={alt} className="theme-dark fixed inset-0 z-[90] flex flex-col bg-page/97">
             <div className="flex items-center justify-between p-4 md:p-6">
-              <span className="text-sm tabular-nums text-ivory/80">
+              <span className="text-sm tabular-nums text-fg/80">
                 {index + 1} / {images.length}
               </span>
               <button ref={closeBtn} type="button" aria-label={labels.close} className={navBtn} onClick={close}>

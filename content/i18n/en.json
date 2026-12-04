@@ -9,20 +9,35 @@
     "contactDescription": "Contact BK Construction and Real Estate, Coimbatore. Call +91 87786 54725 or +91 95007 60949, WhatsApp us or send an enquiry."
   },
   "nav": {
-    "home": "Home", "about": "About Us", "services": "Services", "projects": "Projects",
-    "realEstate": "Real Estate", "contact": "Contact", "menu": "Menu", "close": "Close",
-    "switchLanguage": "தமிழ்", "skip": "Skip to content"
+    "home": "Home",
+    "about": "About Us",
+    "services": "Services",
+    "projects": "Projects",
+    "realEstate": "Real Estate",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "switchLanguage": "தமிழ்",
+    "skip": "Skip to content"
   },
   "common": {
-    "placeholder": "Placeholder", "learnMore": "Learn more", "callUs": "Call us",
-    "whatsappUs": "WhatsApp us", "viewDetails": "View details", "back": "Back",
-    "rights": "All rights reserved.", "optional": "optional",
+    "placeholder": "Placeholder",
+    "learnMore": "Learn more",
+    "callUs": "Call us",
+    "whatsappUs": "WhatsApp us",
+    "viewDetails": "View details",
+    "back": "Back",
+    "rights": "All rights reserved.",
+    "optional": "optional",
     "footerAbout": "Construction, building works and real estate in Coimbatore, Tamil Nadu.",
-    "quickLinks": "Explore", "reachUs": "Reach us", "followUs": "Follow us",
+    "quickLinks": "Explore",
+    "reachUs": "Reach us",
+    "followUs": "Follow us",
     "whatsappLabel": "Chat with BK Construction on WhatsApp"
   },
   "hero": {
     "eyebrow": "Construction & Real Estate · Coimbatore",
+    "subtitle": "Homes, villas and commercial buildings across Coimbatore — planned clearly, built carefully and handed over with pride. Construction and real estate from one team.",
     "explore": "Explore Projects",
     "consult": "Get a Free Consultation",
     "scroll": "Scroll"
@@ -41,19 +56,46 @@
     "whyEyebrow": "Why BK",
     "whyTitle": "Why families and businesses choose us",
     "why": [
-      { "title": "Clear communication", "body": "A single point of contact and regular updates on progress, cost and timelines." },
-      { "title": "Quality at every stage", "body": "Materials and workmanship checked as the building rises, not only at the end." },
-      { "title": "Safety on site", "body": "Safe working practices for our team and everyone around the site." },
-      { "title": "Local knowledge", "body": "Based in Coimbatore and familiar with local approvals, soil and climate." }
+      {
+        "title": "Clear communication",
+        "body": "A single point of contact and regular updates on progress, cost and timelines."
+      },
+      {
+        "title": "Quality at every stage",
+        "body": "Materials and workmanship checked as the building rises, not only at the end."
+      },
+      {
+        "title": "Safety on site",
+        "body": "Safe working practices for our team and everyone around the site."
+      },
+      {
+        "title": "Local knowledge",
+        "body": "Based in Coimbatore and familiar with local approvals, soil and climate."
+      }
     ],
     "processEyebrow": "How we work",
     "processTitle": "From first conversation to keys in hand",
     "process": [
-      { "title": "Consultation", "body": "We listen to your needs, site details and budget." },
-      { "title": "Planning & design", "body": "Plans, elevations and estimates agreed before work begins." },
-      { "title": "Construction", "body": "Structured stages with quality checks and progress updates." },
-      { "title": "Finishing", "body": "Interiors, fixtures and final detailing." },
-      { "title": "Handover", "body": "A walkthrough, documentation and support after handover." }
+      {
+        "title": "Consultation",
+        "body": "We listen to your needs, site details and budget."
+      },
+      {
+        "title": "Planning & design",
+        "body": "Plans, elevations and estimates agreed before work begins."
+      },
+      {
+        "title": "Construction",
+        "body": "Structured stages with quality checks and progress updates."
+      },
+      {
+        "title": "Finishing",
+        "body": "Interiors, fixtures and final detailing."
+      },
+      {
+        "title": "Handover",
+        "body": "A walkthrough, documentation and support after handover."
+      }
     ],
     "testimonialsEyebrow": "Testimonials",
     "testimonialsTitle": "What our customers say",
@@ -75,10 +117,22 @@
     "customer": "You always know what is happening on your site, what it costs and what comes next.",
     "valuesTitle": "Our values",
     "values": [
-      { "title": "Integrity", "body": "Transparent estimates and honest advice." },
-      { "title": "Craftsmanship", "body": "Attention to the details that last." },
-      { "title": "Responsibility", "body": "Safety, quality and timelines taken seriously." },
-      { "title": "Partnership", "body": "We build with you, not just for you." }
+      {
+        "title": "Integrity",
+        "body": "Transparent estimates and honest advice."
+      },
+      {
+        "title": "Craftsmanship",
+        "body": "Attention to the details that last."
+      },
+      {
+        "title": "Responsibility",
+        "body": "Safety, quality and timelines taken seriously."
+      },
+      {
+        "title": "Partnership",
+        "body": "We build with you, not just for you."
+      }
     ]
   },
   "services": {
@@ -88,38 +142,62 @@
   "projects": {
     "title": "Projects",
     "intro": "A selection of residential and commercial work, completed and ongoing.",
-    "all": "All", "residential": "Residential", "commercial": "Commercial",
-    "completed": "Completed", "ongoing": "Ongoing",
-    "location": "Location", "status": "Status", "category": "Category",
-    "gallery": "Gallery", "enquire": "Enquire about a similar project",
+    "all": "All",
+    "residential": "Residential",
+    "commercial": "Commercial",
+    "completed": "Completed",
+    "ongoing": "Ongoing",
+    "location": "Location",
+    "status": "Status",
+    "category": "Category",
+    "gallery": "Gallery",
+    "enquire": "Enquire about a similar project",
     "empty": "No projects in this category yet.",
-    "openGallery": "Open full-screen gallery", "closeGallery": "Close gallery",
-    "prev": "Previous image", "next": "Next image"
+    "openGallery": "Open full-screen gallery",
+    "closeGallery": "Close gallery",
+    "prev": "Previous image",
+    "next": "Next image"
   },
   "realEstate": {
     "title": "Real Estate",
     "intro": "Residential properties, commercial spaces and plots in and around Coimbatore.",
-    "all": "All", "residential": "Residential", "commercial": "Commercial", "plot": "Land & Plots",
-    "price": "Price", "enquire": "Enquire about this property",
+    "all": "All",
+    "residential": "Residential",
+    "commercial": "Commercial",
+    "plot": "Land & Plots",
+    "price": "Price",
+    "enquire": "Enquire about this property",
     "empty": "No listings in this category yet."
   },
   "contact": {
     "title": "Contact us",
     "intro": "Call, WhatsApp or send us your requirements. We usually respond within one working day.",
-    "phones": "Phone", "whatsapp": "WhatsApp", "location": "Location",
-    "mapTitle": "BK Construction location map", "formTitle": "Send an enquiry",
+    "phones": "Phone",
+    "whatsapp": "WhatsApp",
+    "location": "Location",
+    "mapTitle": "BK Construction location map",
+    "formTitle": "Send an enquiry",
     "openMaps": "Open in Google Maps"
   },
   "form": {
-    "name": "Your name", "mobile": "Mobile number", "email": "Email address",
-    "projectType": "Project type", "choose": "Choose…",
+    "name": "Your name",
+    "mobile": "Mobile number",
+    "email": "Email address",
+    "projectType": "Project type",
+    "choose": "Choose…",
     "projectTypes": {
-      "residential": "Residential construction", "commercial": "Commercial construction",
-      "building-works": "Building works / renovation", "real-estate": "Buy or sell property", "other": "Other"
+      "residential": "Residential construction",
+      "commercial": "Commercial construction",
+      "building-works": "Building works / renovation",
+      "real-estate": "Buy or sell property",
+      "other": "Other"
     },
-    "location": "Project location", "budget": "Estimated budget", "area": "Construction area (sq.ft)",
+    "location": "Project location",
+    "budget": "Estimated budget",
+    "area": "Construction area (sq.ft)",
     "requirements": "Tell us about your requirements",
-    "submit": "Send enquiry", "sending": "Sending…",
+    "submit": "Send enquiry",
+    "sending": "Sending…",
     "successTitle": "Thank you — we've received your enquiry.",
     "successBody": "Your enquiry ID is {id}. Our team will call you shortly.",
     "another": "Send another enquiry",

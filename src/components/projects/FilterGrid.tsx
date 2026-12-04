@@ -34,13 +34,13 @@ export function FilterGrid({
               aria-pressed={on}
               onClick={() => setActive(f.key)}
               className={`relative rounded-full border px-5 py-2.5 text-sm tracking-wide transition-colors ${
-                on ? "border-gold text-black" : "border-ivory/20 text-ivory/80 hover:border-gold/60 hover:text-ivory"
+                on ? "border-brand text-white" : "border-fg/20 text-fg/80 hover:border-brand/60 hover:text-fg"
               }`}
             >
               {on && (
                 <motion.span
                   layoutId={`chip-${label}`}
-                  className="absolute inset-0 -z-0 rounded-full bg-gold"
+                  className="absolute inset-0 -z-0 rounded-full bg-brand"
                   transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }}
                 />
               )}
@@ -66,7 +66,7 @@ export function FilterGrid({
           ))}
         </AnimatePresence>
       </motion.ul>
-      {shown.length === 0 && <p className="mt-10 text-stone/70">{emptyLabel}</p>}
+      {shown.length === 0 && <p className="mt-10 text-muted/70">{emptyLabel}</p>}
     </div>
   );
 }

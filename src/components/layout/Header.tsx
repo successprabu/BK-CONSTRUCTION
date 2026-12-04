@@ -10,6 +10,9 @@ import { Logo } from "./Logo";
 
 type NavItem = { href: string; label: string };
 
+/** Pages that open with a dark photographic banner: the header starts transparent over them. */
+const DARK_HERO = /^\/(en|ta)(\/(about|services|projects|real-estate|contact))?\/?$/;
+
 export function Header({
   locale,
   items,
@@ -53,29 +56,32 @@ export function Header({
   }, [open]);
 
   const isActive = (href: string) => (href === `/${locale}` ? pathname === href : pathname.startsWith(href));
+  const overHero = open || (DARK_HERO.test(pathname) && !scrolled);
 
   return (
     <>
       <motion.header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
-          scrolled || open ? "glass border-x-0 border-t-0" : "border-b border-transparent bg-transparent"
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-500 ${
+          overHero
+            ? "theme-dark border-b border-transparent bg-transparent"
+            : "border-b border-line bg-white/95 shadow-[0_6px_24px_-16px_rgb(16_24_40/.35)] backdrop-blur-md"
         }`}
         animate={{ y: hidden && !reduce ? "-100%" : "0%" }}
         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="container-bk flex h-[var(--header-h)] items-center justify-between gap-6">
-          <Link href={`/${locale}`} className="relative z-10 min-w-0 shrink" aria-label="BK Construction — home">
-            <Logo />
+        <div className="container-bk grid h-[var(--header-h)] grid-cols-[auto_1fr_auto] items-center gap-6">
+          <Link href={`/${locale}`} className="relative z-10 min-w-0" aria-label="BK Real Estate & Construction — home">
+            <Logo tone={overHero ? "dark" : "light"} priority className="h-11 w-auto sm:h-14" />
           </Link>
 
-          <nav aria-label="Main" className={`hidden items-center lg:flex ${locale === "ta" ? "gap-5" : "gap-8"}`}>
+          <nav aria-label="Main" className={`hidden items-center justify-center lg:flex ${locale === "ta" ? "gap-5" : "gap-8"}`}>
             {items.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={`link-underline whitespace-nowrap tracking-wide transition-colors ${locale === "ta" ? "text-[0.84rem]" : "text-[0.92rem]"} ${
-                  isActive(item.href) ? "text-gold" : "text-ivory/80 hover:text-ivory"
+                className={`link-underline whitespace-nowrap transition-colors ${locale === "ta" ? "text-[0.86rem]" : "text-[0.95rem]"} ${
+                  isActive(item.href) ? "font-bold text-accent" : "text-fg/80 hover:text-fg"
                 }`}
               >
                 {item.label}
@@ -83,20 +89,22 @@ export function Header({
             ))}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="col-start-3 flex shrink-0 items-center gap-2 sm:gap-3">
             <Link
               href={switchHref}
               hrefLang={locale === "en" ? "ta" : "en"}
-              className="whitespace-nowrap rounded-full border border-ivory/20 px-3 py-1.5 text-xs text-ivory/85 transition-colors hover:border-gold hover:text-gold sm:px-3.5 sm:text-sm"
+              className="whitespace-nowrap rounded-md border border-fg/25 px-3 py-1.5 text-xs text-fg/85 transition-colors hover:border-brand hover:text-accent sm:text-sm"
             >
               {switchLabel}
             </Link>
             <div className={locale === "ta" ? "hidden min-[1680px]:block" : "hidden xl:block"}>
-              <PointButton href={ctaHref}>{ctaLabel}</PointButton>
+              <PointButton href={ctaHref} size="sm">
+                {ctaLabel}
+              </PointButton>
             </div>
             <button
               type="button"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-ivory/20 text-ivory lg:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-md border border-fg/25 text-fg lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? closeLabel : menuLabel}
@@ -112,7 +120,7 @@ export function Header({
         {open && (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-0 z-40 flex flex-col bg-black/95 px-6 pb-10 pt-[calc(var(--header-h)+2rem)] backdrop-blur-xl lg:hidden"
+            className="theme-dark fixed inset-0 z-40 flex flex-col bg-page/97 px-6 pb-10 pt-[calc(var(--header-h)+2rem)] backdrop-blur-xl lg:hidden"
             initial={reduce ? false : { clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={reduce ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }}
@@ -127,19 +135,16 @@ export function Header({
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.25 + i * 0.06, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <Link
-                    href={item.href}
-                    className={`block py-2 font-display text-4xl ${isActive(item.href) ? "text-gold" : "text-ivory"}`}
-                  >
+                  <Link href={item.href} className={`block py-2 font-display text-4xl font-bold ${isActive(item.href) ? "text-accent" : "text-fg"}`}>
                     {item.label}
                   </Link>
                 </motion.div>
               ))}
             </nav>
-            <div className="relative mt-auto flex flex-col gap-4">
+            <div className="relative mt-auto flex flex-col items-start gap-4">
               <PointButton href={ctaHref}>{ctaLabel}</PointButton>
-              <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="flex items-center gap-2 text-ivory/80">
-                <Phone className="h-4 w-4 text-gold" /> {phone}
+              <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="flex items-center gap-2 text-fg/80">
+                <Phone className="h-4 w-4 text-accent" /> {phone}
               </a>
             </div>
           </motion.div>

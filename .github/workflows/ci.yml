@@ -14,7 +14,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
     env:
       NEXT_TELEMETRY_DISABLED: "1"
       NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://www.example.com' }}
@@ -58,3 +58,12 @@ jobs:
             tail -n 40 "$RUNNER_TEMP/server.log" | while IFS= read -r line; do echo "::warning title=server log::$line"; done
             exit 1
           fi
+
+      - name: Publish preview bundle (temporary; commit message contains [preview])
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[preview]')
+        run: |
+          cd .next/standalone
+          git init -q -b ci-preview
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "preview build ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-preview

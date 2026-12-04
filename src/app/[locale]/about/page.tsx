@@ -30,7 +30,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
   return (
     <>
-      <PageHero eyebrow={company.name} title={a.title} intro={a.intro} image="/images/placeholders/commercial-2.webp" />
+      <PageHero eyebrow={company.name} title={a.title} intro={a.intro} />
 
       <section className="py-24 md:py-32">
         <div className="container-bk grid gap-8 md:grid-cols-2">
@@ -39,7 +39,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             { title: a.missionTitle, body: a.mission },
           ].map((b, i) => (
             <Reveal key={b.title} delay={i * 0.1} className="glass relative overflow-hidden rounded-sm p-10 md:p-14">
-              <span aria-hidden="true" className="absolute right-6 top-4 font-display text-[7rem] leading-none text-gold/10">{i + 1}</span>
+              <span aria-hidden="true" className="absolute right-6 top-4 font-display text-[7rem] leading-none text-accent/10">{i + 1}</span>
               <span className="eyebrow">{b.title}</span>
               <p className="display-md mt-6 text-balance">{b.body}</p>
             </Reveal>
@@ -47,7 +47,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </div>
       </section>
 
-      <section className="bg-ink py-24 md:py-32">
+      <section className="bg-alt py-24 md:py-32">
         <div className="container-bk grid items-center gap-16 lg:grid-cols-2">
           <ImageReveal className="aspect-[5/4] rounded-sm">
             <Image src="/images/placeholders/building-works-1.webp" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
@@ -56,10 +56,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             {pillars.map((p, i) => (
               <Reveal key={p.title} delay={i * 0.08}>
                 <h2 className="display-md flex items-baseline gap-4">
-                  <span className="font-display text-lg text-gold">0{i + 1}</span>
+                  <span className="font-display text-lg text-accent">0{i + 1}</span>
                   {p.title}
                 </h2>
-                <p className="mt-4 max-w-xl text-lg text-stone/80">{p.body}</p>
+                <p className="mt-4 max-w-xl text-lg text-muted/80">{p.body}</p>
               </Reveal>
             ))}
           </div>
@@ -69,12 +69,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       <section className="py-24 md:py-32">
         <div className="container-bk">
           <SectionHeading eyebrow={company.shortName} title={a.valuesTitle} />
-          <div className="mt-14 grid gap-px overflow-hidden rounded-sm border hairline bg-ivory/10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-px overflow-hidden rounded-sm border hairline bg-fg/10 sm:grid-cols-2 lg:grid-cols-4">
             {a.values.map((v, i) => (
-              <Reveal key={v.title} delay={i * 0.07} className="group bg-black p-8 transition-colors duration-500 hover:bg-charcoal">
-                <span aria-hidden="true" className="block h-px w-10 bg-gold transition-all duration-500 group-hover:w-20" />
+              <Reveal key={v.title} delay={i * 0.07} className="group bg-page p-8 transition-colors duration-500 hover:bg-raised">
+                <span aria-hidden="true" className="block h-px w-10 bg-brand transition-all duration-500 group-hover:w-20" />
                 <h3 className="display-md mt-6">{v.title}</h3>
-                <p className="mt-3 text-stone/75">{v.body}</p>
+                <p className="mt-3 text-muted/75">{v.body}</p>
               </Reveal>
             ))}
           </div>

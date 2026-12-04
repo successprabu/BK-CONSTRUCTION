@@ -1,15 +1,11 @@
-import { Cormorant_Garamond, Manrope, Noto_Sans_Tamil } from "next/font/google";
+import { Arimo, Noto_Sans_Tamil, Tinos } from "next/font/google";
 
-export const display = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
+/** Bold classic serif for headlines (Times-style, as in the reference design). */
+export const display = Tinos({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-tinos", display: "swap" });
 
-export const sans = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+/** Clean sans for body text and navigation. */
+export const sans = Arimo({ subsets: ["latin"], variable: "--font-arimo", display: "swap" });
 
-export const tamil = Noto_Sans_Tamil({ subsets: ["tamil"], weight: ["400", "500", "600"], variable: "--font-tamil", display: "swap" });
+export const tamil = Noto_Sans_Tamil({ subsets: ["tamil"], weight: ["400", "500", "700"], variable: "--font-tamil", display: "swap" });
 
 export const fontVars = `${display.variable} ${sans.variable} ${tamil.variable}`;

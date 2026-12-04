@@ -12,8 +12,8 @@ export function Process({ steps }: { steps: { title: string; body: string }[] })
 
   return (
     <ol ref={ref} className="relative mt-14 grid gap-0 lg:mt-0">
-      <span aria-hidden="true" className="absolute bottom-0 left-[19px] top-0 w-px bg-ivory/10 md:left-0" />
-      <motion.span aria-hidden="true" style={{ scaleY }} className="absolute bottom-0 left-[19px] top-0 w-px origin-top bg-gold md:left-0" />
+      <span aria-hidden="true" className="absolute bottom-0 left-[19px] top-0 w-px bg-fg/10 md:left-0" />
+      <motion.span aria-hidden="true" style={{ scaleY }} className="absolute bottom-0 left-[19px] top-0 w-px origin-top bg-brand md:left-0" />
       {steps.map((s, i) => (
         <motion.li
           key={s.title}
@@ -23,12 +23,12 @@ export function Process({ steps }: { steps: { title: string; body: string }[] })
           viewport={{ once: true, margin: "0px 0px -20% 0px" }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-gold bg-black font-display text-gold md:absolute md:-left-5 md:top-0">
+          <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-brand bg-page font-display text-accent md:absolute md:-left-5 md:top-0">
             {i + 1}
           </span>
           <div>
             <h3 className="display-md">{s.title}</h3>
-            <p className="mt-3 max-w-md text-stone/75">{s.body}</p>
+            <p className="mt-3 max-w-md text-muted/75">{s.body}</p>
           </div>
         </motion.li>
       ))}

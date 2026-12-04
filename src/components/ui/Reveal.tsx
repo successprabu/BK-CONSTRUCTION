@@ -86,7 +86,7 @@ export function ImageReveal({ children, className, delay = 0 }: { children: Reac
       {!reduce && (
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 origin-right bg-gold"
+          className="pointer-events-none absolute inset-0 origin-right bg-brand"
           initial={{ scaleX: 1 }}
           whileInView={{ scaleX: 0 }}
           viewport={{ once: true, margin: "0px 0px -10% 0px" }}
