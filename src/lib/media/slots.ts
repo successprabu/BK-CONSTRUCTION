@@ -28,6 +28,8 @@ export async function mediaSlots(): Promise<MediaSlot[]> {
     { id: "home.build", group: "Home page", label: "“Build with BK” card", kind: "single", defaults: [P + "residential-1.webp"], page: "/" },
     { id: "home.buy", group: "Home page", label: "“Buy from BK” card", kind: "single", defaults: [P + "commercial-2.webp"], page: "/" },
 
+    { id: "about.expertise", group: "About Us page", label: "“Construction expertise” photo (next to 01 · 02 · 03)", kind: "single", defaults: [P + "building-works-1.webp"], page: "/about", hint: "Landscape 5:4, about 1600 × 1280 px. A building site or finished work; keep the subject in the centre." },
+
     ...(
       [
         ["about", "About Us"],

@@ -128,6 +128,12 @@ for (const path of ["/en/projects/sample-villa-for-client", "/ta/projects/sample
   const html = await pr.text();
   ok(`${path} still works after uploads`, pr.status === 200 && (!path.includes("villa-for-client") || html.includes(gal.items?.[0]?.file ?? "@@")), `${pr.status}`);
 }
+r = await fetch(`${BASE}/api/admin/media`, { method: "POST", body: mediaForm("about.expertise"), headers: { cookie, Origin: BASE } });
+const aboutUp = await r.json().catch(() => ({}));
+ok("admin uploads About expertise photo", r.status === 200 && aboutUp.items?.length === 1, `${r.status}`);
+let aboutHtml = "";
+for (let i = 0; i < 5 && !aboutHtml.includes(aboutUp.items?.[0]?.file ?? "@@"); i++) { aboutHtml = await (await get("/en/about")).text(); if (!aboutHtml.includes(aboutUp.items?.[0]?.file ?? "@@")) await new Promise((res) => setTimeout(res, 800)); }
+ok("About page shows the uploaded expertise photo", aboutHtml.includes(aboutUp.items?.[0]?.file ?? "@@"), "");
 ok("unknown project still 404 after uploads", (await get("/en/projects/no-such-project")).status === 404, "");
 r = await fetch(`${BASE}/api/admin/media`, { method: "POST", body: mediaForm("not.a.place"), headers: { cookie, Origin: BASE } });
 ok("unknown image place rejected", r.status === 400, `${r.status}`);

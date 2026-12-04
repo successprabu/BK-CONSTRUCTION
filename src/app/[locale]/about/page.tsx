@@ -23,6 +23,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const t = getDictionary(locale);
   const a = t.about;
 
+  const expertiseImg = await siteImage("about.expertise");
+
   const pillars = [
     { title: a.expertiseTitle, body: a.expertise },
     { title: a.qualityTitle, body: a.quality },
@@ -51,7 +53,15 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       <section className="bg-alt py-24 md:py-32">
         <div className="container-bk grid items-center gap-16 lg:grid-cols-2">
           <ImageReveal className="aspect-[5/4] rounded-sm">
-            <Image src="/images/placeholders/building-works-1.webp" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            <Image
+              src={expertiseImg?.src ?? "/images/placeholders/building-works-1.webp"}
+              alt={expertiseImg?.alt ?? ""}
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              placeholder={expertiseImg?.blur ? "blur" : "empty"}
+              blurDataURL={expertiseImg?.blur}
+              className="object-cover"
+            />
           </ImageReveal>
           <div className="space-y-12">
             {pillars.map((p, i) => (
