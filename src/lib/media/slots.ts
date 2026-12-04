@@ -60,7 +60,7 @@ export function mediaSlots(): MediaSlot[] {
       kind: "gallery" as const,
       defaults: p.gallery,
       page: `/projects/${p.slug}`,
-      hint: "The first photo is the cover on cards and listings. Use the arrows to reorder.",
+      hint: "Use the arrows to choose the cover.",
     })),
 
     ...properties.map((p) => ({
@@ -70,7 +70,7 @@ export function mediaSlots(): MediaSlot[] {
       kind: "gallery" as const,
       defaults: p.gallery,
       page: `/real-estate/${p.slug}`,
-      hint: "The first photo is the cover on cards and listings.",
+      hint: "Use the arrows to choose the cover.",
     })),
   ];
 }
