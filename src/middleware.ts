@@ -10,9 +10,9 @@ export function middleware(req: NextRequest) {
 
   const accept = req.headers.get("accept-language") || "";
   const locale = /(^|,)\s*ta\b/i.test(accept) ? "ta" : "en";
-  const url = req.nextUrl.clone();
-  url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
-  return NextResponse.redirect(url);
+  // Relative Location: behind a reverse proxy an absolute URL could point at the internal host.
+  const target = `/${locale}${pathname === "/" ? "" : pathname}${req.nextUrl.search}`;
+  return new NextResponse(null, { status: 307, headers: { Location: target, Vary: "Accept-Language" } });
 }
 
 export const config = {

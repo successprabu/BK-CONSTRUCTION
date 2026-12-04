@@ -109,15 +109,28 @@ export async function requireAdmin() {
   return session;
 }
 
-/** CSRF guard for admin route handlers: the request must come from this site. */
+/**
+ * CSRF guard for admin route handlers: the request must come from this site.
+ * Browsers send Sec-Fetch-Site, which is reliable behind proxies that rewrite Host (e.g. Hostinger, Azure).
+ * Without it, the Origin must match the Host, X-Forwarded-Host or NEXT_PUBLIC_SITE_URL.
+ */
 export async function isSameOrigin(req: Request): Promise<boolean> {
+  const site = req.headers.get("sec-fetch-site");
+  if (site) return site === "same-origin";
   const origin = req.headers.get("origin");
-  if (!origin) return req.headers.get("sec-fetch-site") === "same-origin";
-  const h = await headers();
-  const host = h.get("x-forwarded-host") || h.get("host");
+  if (!origin) return false;
+  let originHost: string;
   try {
-    return new URL(origin).host === host;
+    originHost = new URL(origin).host;
   } catch {
     return false;
   }
+  const h = await headers();
+  const allowed = [h.get("x-forwarded-host"), h.get("host")];
+  try {
+    if (process.env.NEXT_PUBLIC_SITE_URL) allowed.push(new URL(process.env.NEXT_PUBLIC_SITE_URL).host);
+  } catch {
+    /* ignore malformed */
+  }
+  return allowed.some((a) => a && a.split(",")[0].trim() === originHost);
 }

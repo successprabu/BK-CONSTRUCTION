@@ -1,49 +1,89 @@
-# Deployment and maintenance
+# Deployment and maintenance — Hostinger
 
-## Azure App Service (Linux, Node 22)
+The site is a Next.js server app (pages, API routes, middleware, admin). On Hostinger it runs on the
+**managed Node.js Web Apps** hosting, available on **Business Web Hosting** and **Cloud** plans.
+Shared Single/Premium plans without Node.js will not run it.
 
-1. **Create the Web App**: Runtime stack *Node 22 LTS*, OS *Linux*. B1 or higher.
-2. **Configuration → General settings → Startup command**: `node server.js`
-3. **Configuration → Application settings**:
+## 1. Create the web app
+
+1. hPanel → **Websites** → **Add Website** → **Node.js Web App**, choose the domain.
+2. **Import from GitHub** → connect GitHub → pick `successprabu/BK-CONSTRUCTION`, branch `main`.
+3. Check the detected build settings:
+
+   | Field | Value |
+   |---|---|
+   | Framework preset | **Next.js** (`next`) |
+   | Node.js version | **22** |
+   | Package manager | npm |
+   | Build command | `build` / `npm run build` |
+   | Output directory | `.next` |
+   | Entry file | leave empty (ignored for Next.js) |
+
+   Hostinger adds standalone output itself; `next.config.ts` (an object config) is supported.
+
+4. **Environment variables** — Hostinger pre-fills the names from `.env.example`; enter the values:
 
    | Name | Value |
    |---|---|
    | `ADMIN_USERNAME` | admin user name |
-   | `ADMIN_PASSWORD_HASH` | output of `npm run hash-password -- "…"` |
-   | `SESSION_SECRET` | 48+ random characters |
-   | `ENQUIRY_DATA_DIR` | `/home/data/bk-construction` |
-   | `NEXT_PUBLIC_SITE_URL` | `https://your-domain` |
-   | `WEBSITES_ENABLE_APP_SERVICE_STORAGE` | `true` |
-   | `SCM_DO_BUILD_DURING_DEPLOYMENT` | `false` |
-   | `HOSTNAME` | `0.0.0.0` |
+   | `ADMIN_PASSWORD_HASH` | output of `npm run hash-password -- "your password"` (run on any computer with Node) |
+   | `SESSION_SECRET` | 48+ random characters, e.g. from `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"` |
+   | `NEXT_PUBLIC_SITE_URL` | `https://www.your-domain.com` |
+   | `ENQUIRY_DATA_DIR` | optional — see below |
 
-   `/home` is persistent, shared storage on App Service: enquiries survive restarts, scaling and redeployments. Deployments replace `/home/site/wwwroot` only, so keep `ENQUIRY_DATA_DIR` **outside** `wwwroot`.
+5. **Deploy.** Every push to `main` redeploys automatically.
 
-4. **GitHub**: in the repository *Settings → Secrets and variables → Actions*:
-   - Secret `AZURE_WEBAPP_PUBLISH_PROFILE`: contents of the publish profile (Web App → *Download publish profile*; enable *SCM Basic Auth* under Configuration if the download is disabled).
-   - Variable `AZURE_WEBAPP_NAME`: the Web App name.
-   - Variable `SITE_URL`: the public URL (used at build time for sitemap and metadata).
+## 2. Where enquiries are stored (important)
 
-   Every push to `main` then builds (type check + `next build`), packages the standalone server and deploys it. Without `AZURE_WEBAPP_NAME` the workflow only builds.
+Hostinger rebuilds the app folder (`~/domains/<domain>/hbuilds/current/nodejs`) on every deploy, so
+anything written inside it is lost. Enquiries are therefore stored **outside** it:
 
-5. **Custom domain + HTTPS**: Web App → *Custom domains* → add domain → *Add binding* with a free managed certificate.
+- Default in production: `~/bk-construction-data/` in your hosting account's home folder
+  (`/home/<username>/bk-construction-data`). Nothing to configure.
+- Or set `ENQUIRY_DATA_DIR` to another folder outside `domains/<domain>/hbuilds` and outside `public_html`.
 
-## Enquiry data
+If the storage folder is ever inside the app folder, `/admin` shows a red warning.
 
-- File: `$ENQUIRY_DATA_DIR/enquiries.json` (never in Git, never under `public/`).
-- Automatic backups in `$ENQUIRY_DATA_DIR/backups/`: `enquiries.previous.json` before every write, and one dated copy per day (30 kept; change with `ENQUIRY_BACKUP_KEEP`).
-- Manual backup over SSH (Web App → *SSH*): `cp /home/data/bk-construction/enquiries.json /home/data/bk-construction/backups/enquiries-manual-$(date +%F).json`, or download the file through Kudu (`https://<app>.scm.azurewebsites.net/newui/fileManager`). Locally, `npm run backup-enquiries` does the same.
-- Off-site copy: export CSV from `/admin` regularly, or enable App Service *Backups* (Standard tier and up), which includes `/home`.
-- If the file is ever damaged, the app moves it aside as `enquiries.corrupt-<time>.json` and continues from the newest backup.
+Files there:
 
-## Scaling note
+| File | |
+|---|---|
+| `enquiries.json` | all enquiries (never served on the web) |
+| `backups/enquiries.previous.json` | the version before the last change |
+| `backups/enquiries-YYYY-MM-DD.json` | one copy per day, 30 kept (`ENQUIRY_BACKUP_KEEP`) |
 
-The rate limiter is in memory per instance. Run a single instance, or move rate limiting to a shared store (e.g. Azure Cache for Redis) before scaling out. The file lock works across instances because `/home` is shared.
+Download them any time from hPanel **File Manager**, or export CSV from `/admin`. A regular CSV export
+kept off the server is the simplest off-site backup. If `enquiries.json` is ever damaged, the app moves
+it aside as `enquiries.corrupt-<time>.json` and continues from the newest backup.
+
+## 3. After the first deploy
+
+1. Open `https://your-domain/en` — the site; `/` redirects to `/en` (or `/ta` for Tamil browsers).
+2. Open `/admin`, sign in, send a test enquiry from `/en/contact`, and check it appears.
+3. Point the domain's DNS to Hostinger if it is registered elsewhere; SSL is issued automatically.
+4. Submit `https://your-domain/sitemap.xml` in Google Search Console and create a Google Business Profile for Coimbatore.
+
+## Logs and troubleshooting
+
+- Build and runtime logs: hPanel → the web app → **Deployments** / **Logs**.
+- Build fails while downloading fonts: the build fetches Google Fonts (Cormorant Garamond, Manrope, Noto Sans Tamil). Redeploy; if it persists, switch `src/app/fonts.ts` to `next/font/local` with the font files committed.
+- Requests are stopped after 120 seconds on Hostinger; nothing in this site comes close.
+- Rate limits (5 enquiries / 10 min, 5 logins / 15 min per visitor) are kept in memory and reset when the app restarts.
+
+## GitHub Actions
+
+`.github/workflows/ci.yml` runs on every push and pull request: install, type check, production build,
+then starts the built server and runs `scripts/smoke-test.mjs` (all pages in both languages, enquiry
+validation, spam and rate limits, admin login, status update, CSV export). It does not deploy —
+Hostinger pulls from GitHub itself. A red ✗ on a commit means: don't expect that deploy to work.
 
 ## Updating content
 
 Edit files in `content/` and images in `public/images/`, commit, push to `main`. See `content/README.md`.
 
-## Other Node hosts
+## Other hosts
 
-Any host with persistent disk works: `npm ci && npm run build`, then run `node .next/standalone/server.js` after copying `public/` and `.next/static/` into `.next/standalone/` (the workflow shows the exact steps). Set the same environment variables and point `ENQUIRY_DATA_DIR` at a persistent volume.
+Any Node.js host with a persistent disk works (Hostinger VPS, Azure App Service, a plain VPS):
+`npm ci && npm run build`, copy `public/` and `.next/static/` into `.next/standalone/`, run
+`node .next/standalone/server.js` with the same environment variables, and point `ENQUIRY_DATA_DIR`
+at persistent storage outside the app folder.

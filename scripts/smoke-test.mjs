@@ -20,7 +20,9 @@ const json = (path, body, init = {}) =>
 
 // --- public pages ---
 const root = await get("/", { headers: { "accept-language": "en-IN,en;q=0.9" } });
-ok("/ redirects to /en", [307, 308].includes(root.status) && root.headers.get("location")?.endsWith("/en"), `${root.status} ${root.headers.get("location")}`);
+ok("/ redirects to /en (relative, proxy-safe)", root.status === 307 && root.headers.get("location") === "/en", `${root.status} ${root.headers.get("location")}`);
+const deep = await get("/projects?x=1");
+ok("/projects keeps path and query on redirect", deep.headers.get("location") === "/en/projects?x=1", `${deep.headers.get("location")}`);
 const rootTa = await get("/", { headers: { "accept-language": "ta-IN,ta;q=0.9" } });
 ok("/ redirects Tamil browsers to /ta", rootTa.headers.get("location")?.endsWith("/ta"), `${rootTa.headers.get("location")}`);
 
@@ -81,6 +83,10 @@ r = await json("/api/admin/login", { username: process.env.ADMIN_USERNAME, passw
 ok("cross-site login blocked", r.status === 403, `${r.status}`);
 r = await json("/api/admin/login", { username: process.env.ADMIN_USERNAME, password: process.env.ADMIN_PASSWORD }, { headers: { "x-forwarded-for": "10.1.1.3" } });
 const setCookie = r.headers.get("set-cookie") || "";
+const viaProxy = await json("/api/admin/login", { username: process.env.ADMIN_USERNAME, password: process.env.ADMIN_PASSWORD }, { headers: { Origin: "https://bk-construction.example", "sec-fetch-site": "same-origin", "x-forwarded-for": "10.1.1.4" } });
+ok("login works when a proxy rewrites Host (Sec-Fetch-Site)", viaProxy.status === 200, `${viaProxy.status}`);
+const crossSite = await json("/api/admin/login", { username: process.env.ADMIN_USERNAME, password: process.env.ADMIN_PASSWORD }, { headers: { "sec-fetch-site": "cross-site", "x-forwarded-for": "10.1.1.5" } });
+ok("cross-site login blocked (Sec-Fetch-Site)", crossSite.status === 403, `${crossSite.status}`);
 const cookie = setCookie.split(";")[0];
 ok("admin login works", r.status === 200 && cookie.startsWith("bk_admin=") && /httponly/i.test(setCookie) && /samesite=strict/i.test(setCookie), `${r.status}`);
 

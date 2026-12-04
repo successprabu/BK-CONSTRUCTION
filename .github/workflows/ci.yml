@@ -1,4 +1,4 @@
-name: Build and deploy
+name: CI (build + smoke test)
 
 on:
   push:
@@ -58,30 +58,3 @@ jobs:
             tail -n 40 "$RUNNER_TEMP/server.log" | while IFS= read -r line; do echo "::warning title=server log::$line"; done
             exit 1
           fi
-
-      - name: Package release
-        run: cd .next/standalone && zip -qr ../../release.zip .
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: release
-          path: release.zip
-          retention-days: 7
-
-  deploy:
-    # Runs only on main and only once the Azure settings exist (see docs/DEPLOYMENT.md)
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.AZURE_WEBAPP_NAME != ''
-    needs: build
-    runs-on: ubuntu-latest
-    environment: production
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: release
-
-      - name: Deploy to Azure App Service
-        uses: azure/webapps-deploy@v3
-        with:
-          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
-          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
-          package: release.zip

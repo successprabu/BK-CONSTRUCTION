@@ -18,7 +18,9 @@ npm run hash-password -- "a-strong-admin-password"   # paste output into ADMIN_P
 npm run dev                          # http://localhost:3000  (redirects to /en)
 ```
 
-`.env.local` needs `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET` (32+ random characters) and optionally `ENQUIRY_DATA_DIR` (default `./data`, git-ignored).
+`.env.local` needs `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET` (32+ random characters) and optionally `ENQUIRY_DATA_DIR` (default `./data` in development, `~/bk-construction-data` in production).
+
+**Hosting:** Hostinger Node.js Web Apps (Business or Cloud plan), deployed from GitHub — see `docs/DEPLOYMENT.md`.
 
 | Command | |
 |---|---|
@@ -40,7 +42,7 @@ src/app/api/             enquiry submission + admin route handlers
 src/components/          ui/ (PointButton, Reveal…), layout/, home/, projects/, enquiry/, admin/
 src/lib/                 i18n, content loading, auth, rate limiting, enquiry store, CSV
 src/styles/point-button.css   signature hover button (see .reanimate/point-button/spec.md)
-docs/DEPLOYMENT.md       Azure App Service + GitHub Actions + backups
+docs/DEPLOYMENT.md       Hostinger deployment, enquiry storage, backups, CI
 ```
 
 ## Design system
@@ -68,7 +70,7 @@ Motion: masked word reveals (`RevealText`), fade-up (`Reveal`), gold curtain ima
 
 ## Enquiries
 
-Form → `POST /api/enquiries` → validated (Indian 10-digit mobile, required fields), spam-checked (honeypot, minimum fill time, link count), rate-limited (5 per 10 min per IP) → appended to `ENQUIRY_DATA_DIR/enquiries.json` with an ID like `BK-20261204-7K3QF` and status *New*.
+Form → `POST /api/enquiries` → validated (Indian 10-digit mobile, required fields), spam-checked (honeypot, minimum fill time, link count), rate-limited (5 per 10 min per IP) → appended to `enquiries.json` in the private data folder with an ID like `BK-20261204-7K3QF` and status *New*.
 
 Storage is atomic (temp file + fsync + rename), serialised across requests and processes with a lock file, keeps the previous version plus 30 daily backups, and recovers automatically from a damaged file. The file is outside `public/` and never served.
 

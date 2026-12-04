@@ -12,12 +12,26 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import os from "node:os";
 import type { Enquiry, EnquiryInput, EnquiryStatus } from "./types";
 
 type StoreFile = { version: 1; enquiries: Enquiry[] };
 
+/**
+ * Where enquiries live. ENQUIRY_DATA_DIR wins. Otherwise, in production, a folder in the hosting
+ * account's home directory — outside the app folder, which hosts such as Hostinger replace on every
+ * deploy. In development, ./data in the project (git-ignored).
+ */
 export function dataDir() {
-  return path.resolve(process.env.ENQUIRY_DATA_DIR || path.join(process.cwd(), "data"));
+  if (process.env.ENQUIRY_DATA_DIR) return path.resolve(process.env.ENQUIRY_DATA_DIR);
+  if (process.env.NODE_ENV === "production") return path.join(os.homedir(), "bk-construction-data");
+  return path.join(process.cwd(), "data");
+}
+
+/** True when enquiries would be written inside the deployed app folder and lost on the next deploy. */
+export function storageAtRisk(): boolean {
+  const rel = path.relative(process.cwd(), dataDir());
+  return process.env.NODE_ENV === "production" && !rel.startsWith("..") && !path.isAbsolute(rel);
 }
 const filePath = () => path.join(dataDir(), "enquiries.json");
 const lockPath = () => path.join(dataDir(), "enquiries.json.lock");

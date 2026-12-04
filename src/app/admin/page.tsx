@@ -1,5 +1,5 @@
 import { requireAdmin } from "@/lib/auth";
-import { countByStatus, listEnquiries } from "@/lib/enquiries/store";
+import { countByStatus, dataDir, listEnquiries, storageAtRisk } from "@/lib/enquiries/store";
 import { AdminBar } from "@/components/admin/AdminBar";
 import { EnquiryTable } from "@/components/admin/EnquiryTable";
 
@@ -18,6 +18,12 @@ export default async function AdminDashboard() {
     <>
       <AdminBar user={session.u} />
       <main className="container-bk py-10">
+        {storageAtRisk() && (
+          <p role="alert" className="mb-8 rounded-sm border border-[#f0a37a]/60 bg-[#f0a37a]/10 p-4 text-sm text-[#f6c9b1]">
+            Enquiries are being saved inside the app folder ({dataDir()}), which is replaced on every deployment.
+            Set ENQUIRY_DATA_DIR to a folder outside it — see docs/DEPLOYMENT.md.
+          </p>
+        )}
         <h1 className="display-md">Customer enquiries</h1>
         <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-sm border hairline bg-ivory/10 md:grid-cols-5">
           {tiles.map((t) => (
