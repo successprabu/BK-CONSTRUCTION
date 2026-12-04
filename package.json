@@ -2,7 +2,7 @@
   "name": "bk-construction",
   "version": "0.1.0",
   "private": true,
-  "description": "BK Construction and Real Estate — corporate website and enquiry management (Coimbatore)",
+  "description": "BK Construction and Real Estate \u2014 corporate website and enquiry management (Coimbatore)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -11,8 +11,13 @@
     "hash-password": "node scripts/hash-password.mjs",
     "backup-enquiries": "node scripts/backup-enquiries.mjs"
   },
-  "engines": { "node": ">=20.9" },
+  "engines": {
+    "node": ">=20.9"
+  },
   "dependencies": {
+    "@fontsource/arimo": "^5.1.0",
+    "@fontsource/noto-sans-tamil": "^5.1.0",
+    "@fontsource/tinos": "^5.1.0",
     "lucide-react": "^0.468.0",
     "motion": "^12.4.0",
     "next": "~15.5.0",

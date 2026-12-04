@@ -66,7 +66,7 @@ it aside as `enquiries.corrupt-<time>.json` and continues from the newest backup
 ## Logs and troubleshooting
 
 - Build and runtime logs: hPanel → the web app → **Deployments** / **Logs**.
-- Build fails while downloading fonts: the build fetches Google Fonts (Cormorant Garamond, Manrope, Noto Sans Tamil). Redeploy; if it persists, switch `src/app/fonts.ts` to `next/font/local` with the font files committed.
+- Fonts (Tinos, Arimo, Noto Sans Tamil) are bundled from npm (@fontsource), so the build never downloads fonts.
 - Requests are stopped after 120 seconds on Hostinger; nothing in this site comes close.
 - Rate limits (5 enquiries / 10 min, 5 logins / 15 min per visitor) are kept in memory and reset when the app restarts.
 
