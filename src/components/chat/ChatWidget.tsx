@@ -187,7 +187,7 @@ export function ChatWidget({ locale }: { locale: Lang }) {
           <motion.div
             role="dialog"
             aria-label={t(bot.title)}
-            className="fixed inset-x-0 bottom-0 z-[70] flex h-[86svh] flex-col overflow-hidden rounded-t-2xl border border-line bg-white shadow-[0_30px_80px_-20px_rgb(11_36_71/.45)] sm:inset-x-auto sm:bottom-24 sm:right-6 sm:h-[min(640px,calc(100svh-8rem))] sm:w-[400px] sm:rounded-2xl"
+            className="chat-panel fixed inset-x-0 bottom-0 z-[70] flex h-[86svh] flex-col overflow-hidden rounded-t-2xl border border-line bg-white shadow-[0_30px_80px_-20px_rgb(11_36_71/.45)] sm:inset-x-auto sm:bottom-24 sm:right-6 sm:h-[min(640px,calc(100svh-8rem))] sm:w-[400px] sm:rounded-2xl"
             style={{ transformOrigin: "bottom right" }}
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -330,7 +330,7 @@ export function ChatWidget({ locale }: { locale: Lang }) {
         aria-expanded={open}
         aria-label={open ? t(bot.close) : t(bot.launcher)}
         title={t(bot.launcher)}
-        className={`fixed bottom-5 right-5 z-[71] h-14 w-14 items-center justify-center rounded-full bg-[#0b2447] text-brand shadow-[0_12px_30px_-8px_rgb(11_36_71/.6)] ring-2 ring-brand/70 transition-transform duration-300 hover:scale-105 motion-reduce:transition-none sm:bottom-8 sm:right-8 ${
+        className={`float-chat fixed bottom-5 right-5 z-[71] h-14 w-14 items-center justify-center rounded-full bg-[#0b2447] text-brand shadow-[0_12px_30px_-8px_rgb(11_36_71/.6)] ring-2 ring-brand/70 transition-transform duration-300 hover:scale-105 motion-reduce:transition-none sm:bottom-8 sm:right-8 ${
           open ? "hidden sm:flex" : "flex"
         }`}
       >

@@ -57,7 +57,7 @@ export function Header({
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-500 ${
+        className={`site-header fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-500 ${
           overHero
             ? "theme-dark border-b border-transparent bg-transparent"
             : "border-b border-line bg-white/95 shadow-[0_6px_24px_-16px_rgb(16_24_40/.35)] backdrop-blur-md"

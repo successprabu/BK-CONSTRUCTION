@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { IntroLoader } from "@/components/layout/IntroLoader";
 import { ChatWidget } from "@/components/chat/ChatWidget";
+import { PageTransitions } from "@/components/layout/PageTransitions";
 import { company } from "@/lib/content";
 import { getDictionary, href, isLocale, locales, otherLocale, tr } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
@@ -81,6 +82,7 @@ export default async function LocaleLayout({
           {t.nav.skip}
         </a>
         <IntroLoader />
+        <PageTransitions />
         <Header
           locale={locale}
           items={items}
