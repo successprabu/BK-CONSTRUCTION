@@ -71,7 +71,7 @@ export function Header({
       >
         <div className="container-bk grid h-[var(--header-h)] grid-cols-[auto_1fr_auto] items-center gap-6">
           <Link href={`/${locale}`} className="relative z-10 min-w-0" aria-label="BK Real Estate & Construction — home">
-            <Logo tone={overHero ? "dark" : "light"} priority className="h-11 w-auto sm:h-14" />
+            <Logo tone={overHero ? "dark" : "light"} priority className="h-12 w-auto sm:h-16" />
           </Link>
 
           <nav aria-label="Main" className={`hidden items-center justify-center lg:flex ${locale === "ta" ? "gap-5" : "gap-8"}`}>

@@ -41,8 +41,8 @@ export function Hero({
         <Image src="/images/placeholders/hero.webp" alt="" fill priority sizes="100vw" className="object-cover" />
       </motion.div>
       {/* legibility: overall dim + stronger on the left, then fade into the white page */}
-      <div aria-hidden="true" className="absolute inset-0 bg-[#0d1117]/35" />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#0d1117]/75 via-[#0d1117]/35 to-transparent" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[#0d1117]/20" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#0d1117]/70 via-[#0d1117]/30 to-transparent" />
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#0d1117]/60 to-transparent" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[22vh] bg-gradient-to-b from-transparent via-white/40 to-white" />
 
@@ -74,6 +74,7 @@ export function Hero({
           </PointButton>
         </motion.div>
       </motion.div>
+      <span className="badge-placeholder absolute bottom-[24vh] right-6 md:right-10">Placeholder photo · replace</span>
     </section>
   );
 }

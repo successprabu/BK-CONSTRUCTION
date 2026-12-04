@@ -32,7 +32,7 @@
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-:root { color-scheme: light; --header-h: 88px; }
+:root { color-scheme: light; --header-h: 92px; }
 
 .theme-dark {
   color-scheme: dark;
