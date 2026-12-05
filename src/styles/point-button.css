@@ -116,3 +116,16 @@
 @media (prefers-reduced-motion: reduce) {
   .bk-btn, .bk-btn__dot { transition: none; }
 }
+
+/* Small screens (and long Tamil labels): let the label wrap instead of pushing the button — and its card — off screen */
+@media (max-width: 639px) {
+  .bk-btn {
+    max-width: 100%;
+    height: auto;
+    min-height: 52px;
+    padding: 12px 22px 12px 48px;
+    white-space: normal;
+  }
+  .bk-btn__label { font-size: 16px; line-height: 1.35; }
+  .bk-btn__dot { left: 26px; }
+}

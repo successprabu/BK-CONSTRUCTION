@@ -25,7 +25,7 @@ export function BuildOrBuy({ t, locale, buildImage, buyImage }: { t: Dictionary;
 
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
           {cards.map((c, i) => (
-            <Reveal key={c.key} delay={i * 0.1} className="h-full">
+            <Reveal key={c.key} delay={i * 0.1} className="h-full min-w-0">
               <article
                 className={`group flex h-full flex-col overflow-hidden rounded-xl border shadow-[0_24px_60px_-30px_rgb(11_36_71/.45)] ${
                   c.dark ? "theme-dark border-transparent bg-[#0b2447]" : "border-line bg-white"
