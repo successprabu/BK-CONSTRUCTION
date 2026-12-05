@@ -25,7 +25,11 @@ export function PageHero({
       <div aria-hidden="true" className="absolute inset-0 bg-[#0a62d0]/45 mix-blend-multiply" />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#0540b0]/85 via-[#0a62d0]/50 to-[#83b7e6]/15" />
       <div aria-hidden="true" className="absolute right-0 top-0 h-full w-1/2 bg-[radial-gradient(ellipse_at_top_right,rgb(183_216_250/.3),transparent_70%)]" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white" />
+      {/* long eased fade into the page, so the banner melts into the content instead of ending in a white band */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(to_bottom,rgb(255_255_255/0)_0%,rgb(255_255_255/.12)_30%,rgb(255_255_255/.45)_58%,rgb(255_255_255/.82)_82%,#fff_100%)] md:h-56"
+      />
       <div className="container-bk relative">
         <Reveal>
           <span className="eyebrow">{eyebrow}</span>

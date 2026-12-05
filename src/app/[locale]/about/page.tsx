@@ -35,7 +35,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     <>
       <PageHero image={await bannerOf("about")} eyebrow={company.name} title={a.title} intro={a.intro} />
 
-      <section className="py-24 md:py-32">
+      {/* the Vision / Mission cards rise into the banner's fade, so there is no empty white gap */}
+      <section className="relative z-10 -mt-16 pb-24 md:-mt-24 md:pb-32">
         <div className="container-bk grid gap-8 md:grid-cols-2">
           {[
             { title: a.visionTitle, body: a.vision },
