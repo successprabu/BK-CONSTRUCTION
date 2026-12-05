@@ -27,7 +27,11 @@ ok("/projects keeps path and query on redirect", loc(deep) === "/en/projects?x=1
 const proxied = await get("/contact", { headers: { host: "127.0.0.1:3100", "x-forwarded-host": "www.bkconstruction.example", "x-forwarded-proto": "https" } });
 ok("redirect uses the public host behind a proxy", proxied.headers.get("location") === "https://www.bkconstruction.example/en/contact", `${proxied.headers.get("location")}`);
 const rootTa = await get("/", { headers: { "accept-language": "ta-IN,ta;q=0.9" } });
-ok("/ redirects Tamil browsers to /ta", new URL(rootTa.headers.get("location") || "/", BASE).pathname === "/ta", `${rootTa.headers.get("location")}`);
+ok("/ opens in English by default, even for Tamil browsers", new URL(rootTa.headers.get("location") || "/", BASE).pathname === "/en", `${rootTa.headers.get("location")}`);
+const taVisit = await get("/ta");
+ok("visiting /ta remembers Tamil", (taVisit.headers.get("set-cookie") || "").includes("bk_lang=ta"), `${taVisit.headers.get("set-cookie")}`);
+const rootSaved = await get("/", { headers: { cookie: "bk_lang=ta" } });
+ok("/ keeps a visitor's saved Tamil choice", new URL(rootSaved.headers.get("location") || "/", BASE).pathname === "/ta", `${rootSaved.headers.get("location")}`);
 
 const pages = ["", "/about", "/services", "/projects", "/projects/sample-villa-for-client", "/real-estate", "/real-estate/sample-bk-villa", "/contact"];
 for (const locale of ["en", "ta"]) {
