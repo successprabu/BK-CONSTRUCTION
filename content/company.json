@@ -1,0 +1,38 @@
+{
+  "name": "BK Construction and Real Estate",
+  "shortName": "BK Construction",
+  "tagline": {
+    "en": "Building Dreams. Creating Landmarks.",
+    "ta": "கனவுகளை கட்டுகிறோம். அடையாளங்களை உருவாக்குகிறோம்."
+  },
+  "cta": {
+    "en": "Let's Build Your Dream Project.",
+    "ta": "உங்கள் கனவு திட்டத்தை சேர்ந்து கட்டுவோம்."
+  },
+  "city": "Coimbatore",
+  "region": "Tamil Nadu",
+  "country": "IN",
+  "address": {
+    "en": "Coimbatore, Tamil Nadu, India",
+    "ta": "கோயம்புத்தூர், தமிழ்நாடு, இந்தியா"
+  },
+  "phones": [
+    "+91 87786 54725",
+    "+91 95007 60949"
+  ],
+  "whatsapp": "918778654725",
+  "email": "",
+  "mapQuery": "Coimbatore, Tamil Nadu",
+  "geo": {
+    "lat": 11.0168,
+    "lng": 76.9558
+  },
+  "social": {
+    "facebook": "",
+    "instagram": "https://www.instagram.com/bk_constructionn/",
+    "linkedin": "",
+    "youtube": ""
+  },
+  "stats": [],
+  "_notes": "stats: add only verified figures, e.g. { \"value\": 120, \"suffix\": \"+\", \"label\": { \"en\": \"Homes delivered\", \"ta\": \"…\" } }. Leave empty to hide the section. email and social links are hidden while empty."
+}

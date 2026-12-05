@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/[locale]/layout,_N_T_/[locale]/real-estate/layout,_N_T_/[locale]/real-estate/page,_N_T_/ta/real-estate"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/7bc4df7e94917ff615278b8fc8dc358200ea9023ae6cecbff064db65b9779218/$/ta/real-estate",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/[locale]/real-estate/page"
+    },
+    "isFallback": false
+  }
+}

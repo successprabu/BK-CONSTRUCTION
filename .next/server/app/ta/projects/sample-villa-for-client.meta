@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/[locale]/layout,_N_T_/[locale]/projects/layout,_N_T_/[locale]/projects/[slug]/layout,_N_T_/[locale]/projects/[slug]/page,_N_T_/ta/projects/sample-villa-for-client"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/d85bd1ca65f2059763a8be1aaa593c9fce3f6b56f4b660df7f9da61e44379b87/$/ta/projects/sample-villa-for-client",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/[locale]/projects/[slug]/page"
+    },
+    "isFallback": false
+  }
+}

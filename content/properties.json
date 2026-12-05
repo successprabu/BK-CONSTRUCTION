@@ -1,0 +1,139 @@
+[
+  {
+    "slug": "sample-bk-apartment",
+    "placeholder": true,
+    "type": "apartment",
+    "builtByBK": true,
+    "title": {
+      "en": "Sample 2 & 3 BHK Apartment by BK",
+      "ta": "BK மாதிரி 2 & 3 BHK அடுக்குமாடி"
+    },
+    "location": {
+      "en": "Coimbatore (placeholder)",
+      "ta": "கோயம்புத்தூர் (மாதிரி)"
+    },
+    "price": {
+      "en": "Price on request",
+      "ta": "விலைக்கு தொடர்பு கொள்ளவும்"
+    },
+    "summary": {
+      "en": "Placeholder listing for an apartment built by BK. Replace with the real size, price and photos.",
+      "ta": "BK கட்டிய அடுக்குமாடிக்கான மாதிரி பட்டியல். உண்மையான அளவு, விலை, படங்களுடன் மாற்றவும்."
+    },
+    "facts": [],
+    "cover": "/images/placeholders/commercial-2.webp",
+    "gallery": [
+      "/images/placeholders/commercial-2.webp",
+      "/images/placeholders/interior-1.webp"
+    ]
+  },
+  {
+    "slug": "sample-bk-villa",
+    "placeholder": true,
+    "type": "villa",
+    "builtByBK": true,
+    "title": {
+      "en": "Sample Villa by BK",
+      "ta": "BK மாதிரி வில்லா"
+    },
+    "location": {
+      "en": "Coimbatore (placeholder)",
+      "ta": "கோயம்புத்தூர் (மாதிரி)"
+    },
+    "price": {
+      "en": "Price on request",
+      "ta": "விலைக்கு தொடர்பு கொள்ளவும்"
+    },
+    "summary": {
+      "en": "Placeholder listing for a villa built by BK.",
+      "ta": "BK கட்டிய வில்லாவுக்கான மாதிரி பட்டியல்."
+    },
+    "facts": [],
+    "cover": "/images/placeholders/residential-1.webp",
+    "gallery": [
+      "/images/placeholders/residential-1.webp",
+      "/images/placeholders/interior-1.webp"
+    ]
+  },
+  {
+    "slug": "sample-bk-house",
+    "placeholder": true,
+    "type": "house",
+    "builtByBK": true,
+    "title": {
+      "en": "Sample Independent House by BK",
+      "ta": "BK மாதிரி தனி வீடு"
+    },
+    "location": {
+      "en": "Coimbatore (placeholder)",
+      "ta": "கோயம்புத்தூர் (மாதிரி)"
+    },
+    "price": {
+      "en": "Price on request",
+      "ta": "விலைக்கு தொடர்பு கொள்ளவும்"
+    },
+    "summary": {
+      "en": "Placeholder listing for an independent house built by BK.",
+      "ta": "BK கட்டிய தனி வீட்டுக்கான மாதிரி பட்டியல்."
+    },
+    "facts": [],
+    "cover": "/images/placeholders/residential-2.webp",
+    "gallery": [
+      "/images/placeholders/residential-2.webp"
+    ]
+  },
+  {
+    "slug": "sample-plot",
+    "placeholder": true,
+    "type": "plot",
+    "builtByBK": false,
+    "title": {
+      "en": "Sample Residential Plot",
+      "ta": "மாதிரி குடியிருப்பு மனை"
+    },
+    "location": {
+      "en": "Coimbatore (placeholder)",
+      "ta": "கோயம்புத்தூர் (மாதிரி)"
+    },
+    "price": {
+      "en": "Price on request",
+      "ta": "விலைக்கு தொடர்பு கொள்ளவும்"
+    },
+    "summary": {
+      "en": "Placeholder land and plot listing.",
+      "ta": "நிலம் மற்றும் மனைக்கான மாதிரி பட்டியல்."
+    },
+    "facts": [],
+    "cover": "/images/placeholders/plot-1.webp",
+    "gallery": [
+      "/images/placeholders/plot-1.webp"
+    ]
+  },
+  {
+    "slug": "sample-commercial-property",
+    "placeholder": true,
+    "type": "commercial",
+    "builtByBK": false,
+    "title": {
+      "en": "Sample Commercial Space",
+      "ta": "மாதிரி வணிக இடம்"
+    },
+    "location": {
+      "en": "Coimbatore (placeholder)",
+      "ta": "கோயம்புத்தூர் (மாதிரி)"
+    },
+    "price": {
+      "en": "Price on request",
+      "ta": "விலைக்கு தொடர்பு கொள்ளவும்"
+    },
+    "summary": {
+      "en": "Placeholder listing for a shop or office space.",
+      "ta": "கடை அல்லது அலுவலக இடத்திற்கான மாதிரி பட்டியல்."
+    },
+    "facts": [],
+    "cover": "/images/placeholders/commercial-1.webp",
+    "gallery": [
+      "/images/placeholders/commercial-1.webp"
+    ]
+  }
+]

@@ -1,0 +1,293 @@
+{
+  "meta": {
+    "homeTitle": "BK Construction and Real Estate | Builders in Coimbatore",
+    "homeDescription": "BK Construction and Real Estate, Coimbatore: we build apartments, independent houses and villas on your land — or sell homes we build ourselves. Commercial construction and building works too.",
+    "aboutDescription": "About BK Construction and Real Estate, Coimbatore — our vision, mission, quality and safety commitments.",
+    "servicesDescription": "Residential construction, commercial construction, building works and real estate services in Coimbatore.",
+    "projectsDescription": "Residential and commercial projects by BK Construction and Real Estate in Coimbatore.",
+    "realEstateDescription": "Apartments, independent houses and villas built by BK for sale, plus plots and commercial spaces in Coimbatore.",
+    "contactDescription": "Contact BK Construction and Real Estate, Coimbatore. Call +91 87786 54725 or +91 95007 60949, WhatsApp us or send an enquiry."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "services": "Services",
+    "projects": "Projects",
+    "realEstate": "Real Estate",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "switchLanguage": "தமிழ்",
+    "skip": "Skip to content"
+  },
+  "common": {
+    "placeholder": "Placeholder",
+    "learnMore": "Learn more",
+    "callUs": "Call us",
+    "whatsappUs": "WhatsApp us",
+    "viewDetails": "View details",
+    "back": "Back",
+    "rights": "All rights reserved.",
+    "optional": "optional",
+    "footerAbout": "Construction, building works and real estate in Coimbatore, Tamil Nadu.",
+    "quickLinks": "Explore",
+    "reachUs": "Reach us",
+    "followUs": "Follow us",
+    "whatsappLabel": "Chat with BK Construction on WhatsApp",
+    "softwareBy": "Software by"
+  },
+  "hero": {
+    "eyebrow": "Construction & Real Estate · Coimbatore",
+    "subtitle": "Apartments, independent houses and villas across Coimbatore — built on your land for your own use, or built by BK for you to buy.",
+    "explore": "Explore Projects",
+    "consult": "Get a Free Consultation",
+    "scroll": "Scroll"
+  },
+  "home": {
+    "introEyebrow": "Who we are",
+    "introTitle": "Homes and commercial spaces, built with care from plan to handover.",
+    "introBody": "BK Construction and Real Estate is a Coimbatore company working across residential construction, commercial construction, building works and real estate. We keep you informed at every stage, so the finished building matches the one you imagined.",
+    "servicesEyebrow": "What we do",
+    "servicesTitle": "One team for building and real estate",
+    "allServices": "All services",
+    "featuredEyebrow": "Portfolio",
+    "featuredTitle": "Featured projects",
+    "allProjects": "All projects",
+    "statsEyebrow": "In numbers",
+    "whyEyebrow": "Why BK",
+    "whyTitle": "Why families and businesses choose us",
+    "why": [
+      {
+        "title": "Clear communication",
+        "body": "A single point of contact and regular updates on progress, cost and timelines."
+      },
+      {
+        "title": "Quality at every stage",
+        "body": "Materials and workmanship checked as the building rises, not only at the end."
+      },
+      {
+        "title": "Safety on site",
+        "body": "Safe working practices for our team and everyone around the site."
+      },
+      {
+        "title": "Local knowledge",
+        "body": "Based in Coimbatore and familiar with local approvals, soil and climate."
+      }
+    ],
+    "processEyebrow": "How we work",
+    "processTitle": "From first conversation to keys in hand",
+    "process": [
+      {
+        "title": "Consultation",
+        "body": "We listen to your needs, site details and budget."
+      },
+      {
+        "title": "Planning & design",
+        "body": "Plans, elevations and estimates agreed before work begins."
+      },
+      {
+        "title": "Construction",
+        "body": "Structured stages with quality checks and progress updates."
+      },
+      {
+        "title": "Finishing",
+        "body": "Interiors, fixtures and final detailing."
+      },
+      {
+        "title": "Handover",
+        "body": "A walkthrough, documentation and support after handover."
+      }
+    ],
+    "testimonialsEyebrow": "Testimonials",
+    "testimonialsTitle": "What our customers say",
+    "ctaEyebrow": "Start a conversation",
+    "ctaBody": "Tell us about your plot, your home or your business. We will call you back to discuss the next steps.",
+    "buildBuyEyebrow": "Two ways to work with us",
+    "buildBuyTitle": "Build on your land — or buy a home built by BK",
+    "buildBuyBody": "We build apartments, independent houses and villas for families who own their land, and we also build homes ourselves and sell them directly.",
+    "build": {
+      "tag": "For your own use",
+      "title": "Build with BK",
+      "body": "You own the land, we build your apartment block, independent house or villa — designed around your needs and budget.",
+      "points": [
+        "Plan, elevation and estimate agreed upfront",
+        "Regular site updates and quality checks",
+        "Handover with documents and support"
+      ],
+      "cta": "Plan my build"
+    },
+    "buy": {
+      "tag": "Ready & upcoming homes",
+      "title": "Buy from BK",
+      "body": "Apartments, independent houses and villas built by BK — choose a home that's ready or reserve one under construction.",
+      "points": [
+        "Homes built to BK's own standards",
+        "Buy directly from the builder",
+        "See plans, progress and photos"
+      ],
+      "cta": "See homes for sale"
+    },
+    "typesEyebrow": "What we build",
+    "typesTitle": "Homes and buildings, for you or for sale",
+    "types": [
+      {
+        "key": "apartment",
+        "title": "Apartments",
+        "body": "Apartment blocks for land owners, and BK apartments for sale."
+      },
+      {
+        "key": "house",
+        "title": "Independent houses",
+        "body": "Single-family homes on your plot, or ready houses built by BK."
+      },
+      {
+        "key": "villa",
+        "title": "Villas",
+        "body": "Spacious villas built to order, or in BK villa communities."
+      },
+      {
+        "key": "commercial",
+        "title": "Commercial",
+        "body": "Shops, offices and mixed-use buildings for businesses."
+      }
+    ],
+    "forYou": "Build for me",
+    "forSale": "Homes for sale"
+  },
+  "about": {
+    "title": "About us",
+    "intro": "BK Construction and Real Estate builds homes and commercial spaces and helps people buy and sell property in and around Coimbatore.",
+    "visionTitle": "Vision",
+    "vision": "To create buildings in Coimbatore that people are proud to live and work in, and that stand the test of time.",
+    "missionTitle": "Mission",
+    "mission": "To deliver every project with honest communication, sound engineering and careful workmanship, from the first plan to handover.",
+    "expertiseTitle": "Construction expertise",
+    "expertise": "Residential houses and villas, commercial buildings, extensions, additional floors and renovation — planned, built and finished by one coordinated team.",
+    "qualityTitle": "Quality and safety",
+    "quality": "Materials and workmanship are checked at each stage, and our sites follow safe working practices to protect workers, neighbours and visitors.",
+    "customerTitle": "Customer-focused approach",
+    "customer": "You always know what is happening on your site, what it costs and what comes next.",
+    "valuesTitle": "Our values",
+    "values": [
+      {
+        "title": "Integrity",
+        "body": "Transparent estimates and honest advice."
+      },
+      {
+        "title": "Craftsmanship",
+        "body": "Attention to the details that last."
+      },
+      {
+        "title": "Responsibility",
+        "body": "Safety, quality and timelines taken seriously."
+      },
+      {
+        "title": "Partnership",
+        "body": "We build with you, not just for you."
+      }
+    ]
+  },
+  "services": {
+    "title": "Services",
+    "intro": "Construction, building works and real estate services in Coimbatore. Additional services will be listed here as they are confirmed."
+  },
+  "projects": {
+    "title": "Projects",
+    "intro": "A selection of residential and commercial work, completed and ongoing.",
+    "all": "All",
+    "residential": "Residential",
+    "commercial": "Commercial",
+    "completed": "Completed",
+    "ongoing": "Ongoing",
+    "location": "Location",
+    "status": "Status",
+    "category": "Category",
+    "gallery": "Gallery",
+    "enquire": "Enquire about a similar project",
+    "empty": "No projects in this category yet.",
+    "openGallery": "Open full-screen gallery",
+    "closeGallery": "Close gallery",
+    "prev": "Previous image",
+    "next": "Next image",
+    "apartment": "Apartments",
+    "house": "Independent houses",
+    "villa": "Villas",
+    "client": "Built for clients",
+    "sale": "Built & sold by BK",
+    "type": "Type",
+    "purpose": "Built for",
+    "filterType": "Type of building",
+    "filterPurpose": "Who it was built for",
+    "purposeClient": "A client, on their land",
+    "purposeSale": "Sale — built by BK",
+    "enquireSale": "Enquire about buying here"
+  },
+  "realEstate": {
+    "title": "Real Estate",
+    "intro": "Apartments, independent houses and villas built by BK and ready to buy — plus plots and commercial spaces in and around Coimbatore.",
+    "all": "All",
+    "residential": "Residential",
+    "commercial": "Commercial",
+    "plot": "Plots & land",
+    "price": "Price",
+    "enquire": "Enquire about this property",
+    "empty": "No listings in this category yet.",
+    "apartment": "Apartments",
+    "house": "Independent houses",
+    "villa": "Villas",
+    "builtByBK": "Built by BK"
+  },
+  "contact": {
+    "title": "Contact us",
+    "intro": "Call, WhatsApp or send us your requirements. We usually respond within one working day.",
+    "phones": "Phone",
+    "whatsapp": "WhatsApp",
+    "location": "Location",
+    "mapTitle": "BK Construction location map",
+    "formTitle": "Send an enquiry",
+    "openMaps": "Open in Google Maps"
+  },
+  "form": {
+    "name": "Your name",
+    "mobile": "Mobile number",
+    "email": "Email address",
+    "projectType": "Type of property",
+    "choose": "Choose…",
+    "projectTypes": {
+      "apartment": "Apartment",
+      "house": "Independent house",
+      "villa": "Villa",
+      "commercial": "Commercial building",
+      "building-works": "Renovation / extra floor",
+      "plot": "Plot / land",
+      "other": "Other"
+    },
+    "location": "Project location",
+    "budget": "Estimated budget",
+    "area": "Construction area (sq.ft)",
+    "requirements": "Tell us about your requirements",
+    "submit": "Send enquiry",
+    "sending": "Sending…",
+    "successTitle": "Thank you — we've received your enquiry.",
+    "successBody": "Your enquiry ID is {id}. Our team will call you shortly.",
+    "another": "Send another enquiry",
+    "consent": "We use your details only to respond to this enquiry.",
+    "errors": {
+      "name": "Please enter your name.",
+      "mobile": "Please enter a valid 10-digit mobile number.",
+      "email": "Please enter a valid email address.",
+      "projectType": "Please choose a project type.",
+      "location": "Please enter the project location.",
+      "requirements": "Please describe your requirements (at least 10 characters).",
+      "rate": "Too many enquiries from this connection. Please try again later or call us.",
+      "generic": "Something went wrong. Please try again or call us directly.",
+      "intent": "Please choose what you would like to do."
+    },
+    "intent": "I want to",
+    "intents": {
+      "build": "Build on my land / for my own use",
+      "buy": "Buy a home built by BK",
+      "other": "Something else"
+    }
+  }
+}

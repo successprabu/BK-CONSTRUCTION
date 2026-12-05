@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "functions": {
+    "/api/admin/catalog/[kind]": {},
+    "/api/admin/export": {},
+    "/api/admin/login": {},
+    "/api/admin/enquiries/[id]": {},
+    "/api/admin/logout": {},
+    "/api/admin/media": {},
+    "/api/enquiries": {},
+    "/media/[...path]": {}
+  }
+}
