@@ -57,8 +57,8 @@ export function RevealText({
         {...(immediate ? { animate: "show" } : { whileInView: "show", viewport: { once: true, margin: "0px 0px -10% 0px" } })}
       >
         {words.map((w, i) => (
-          <span key={i} aria-hidden="true" className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-            <motion.span className="inline-block" variants={lineVariants} custom={i + delay * 12}>
+          <span key={i} aria-hidden="true" className="inline-block max-w-full overflow-hidden pb-[0.08em] align-bottom">
+            <motion.span className="inline-block max-w-full [overflow-wrap:anywhere]" variants={lineVariants} custom={i + delay * 12}>
               {w}
               {i < words.length - 1 ? "\u00A0" : ""}
             </motion.span>
